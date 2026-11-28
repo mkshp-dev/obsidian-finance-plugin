@@ -856,6 +856,28 @@
 
 /* --- Bank Import Modal --- */
 
+/* Formula type-ahead (rendered by Obsidian's suggest popover, outside the modal) */
+.beancount-formula-suggestion {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.beancount-formula-suggestion-label {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-small);
+}
+
+.beancount-formula-suggestion.is-column .beancount-formula-suggestion-label {
+	color: var(--text-accent);
+}
+
+.beancount-formula-suggestion-detail {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	white-space: normal;
+}
+
 .import-step {
 	display: flex;
 	flex-direction: column;

@@ -67,6 +67,8 @@ Above the form, the insert panel has tabs of buttons that insert into the field 
 | **Text / Number / Date** | Functions, like `SPLIT`, `ROUND` or `FORMAT_DATE`. Hover a button to see what it does. |
 | **Aliases** | Shows which accounts have aliases, and a **Manage aliases** button (see [Account Aliases](./account-aliases.md)). |
 
+You can also type formulas directly. A field starting with `=` suggests as you type: column names after `{` or `{{`, functions and keywords like `IF` or `CONTAINS` while you type a word, and your accounts inside quotes in an account field. Press **Ctrl+Space** to see everything that fits at the cursor.
+
 Next to each field's label, a count like **19/20** shows how many rows got a value from it.
 
 ### Required pieces

@@ -10,7 +10,11 @@
 	import FieldCount from './FieldCount.svelte';
 	import HelpTip from '../../common/HelpTip.svelte';
 	import TabBar from '../../common/TabBar.svelte';
+	import type { App } from 'obsidian';
+	import { FormulaSuggest } from './FormulaSuggest';
 
+	/** For formula type-ahead; without it fields work as plain inputs. */
+	export let app: App | null = null;
 	export let labels: string[] = [];
 	export let dataRows: string[][] = [];
 	export let accounts: string[] = [];
@@ -40,13 +44,17 @@
 	let lastFocused = 'narration';
 	const elements: Record<string, HTMLInputElement> = {};
 
+	/** Remembers the field for the insert buttons, and adds formula type-ahead (not to tags and links, where Enter adds the entry). */
 	function track(node: HTMLInputElement, key: string) {
 		elements[key] = node;
 		const onFocus = () => (lastFocused = key);
 		node.addEventListener('focus', onFocus);
+		const suggest = app && key !== 'tags' && key !== 'links'
+			? new FormulaSuggest(app, node, () => ({ columns: chipLabels, accounts, wantsAccount: /^posting-\d+-account$/.test(key) }))
+			: null;
 		return {
 			update(next: string) { key = next; elements[key] = node; },
-			destroy() { node.removeEventListener('focus', onFocus); },
+			destroy() { node.removeEventListener('focus', onFocus); suggest?.destroy(); },
 		};
 	}
 
