@@ -8,6 +8,7 @@ import { atomicFileWrite, createBackupFile, convertWslPathToWindows, getNewlineC
 import { runQuery } from '../queryRunner';
 import { Logger } from '../logger';
 import { quote } from './directiveText';
+import { todayISO } from '../formatters';
 
 export function generateTransactionText(transactionData: TransactionData, newline = '\n'): string {
 	const date = transactionData.date;
@@ -75,7 +76,7 @@ export async function createTransaction(
 	transactionData: TransactionData
 ): Promise<{ success: boolean; error?: string }> {
 	try {
-		const transactionDate = transactionData.date || new Date().toISOString().split('T')[0];
+		const transactionDate = transactionData.date || todayISO();
 		const folderName = plugin.settings.structuredFolderName || 'Finances';
 		await ensureTransactionFile(plugin, folderName, transactionDate);
 

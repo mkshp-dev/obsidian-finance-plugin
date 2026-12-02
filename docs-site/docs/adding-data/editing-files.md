@@ -68,6 +68,8 @@ In addition to the built-in system snippets above, you can define your own reusa
 *   **Autocompletion Trigger**: Start typing the name of a custom snippet at the beginning of any empty line in a `.beancount` file to trigger the autocomplete suggestion popup. Selecting a snippet will populate it instantly.
 *   **Real-time Cache Reloading**: The plugin watches `snippets.beancount` for changes. Any updates or new templates saved to the file are automatically loaded in memory without requiring a plugin reload or Obsidian restart.
 *   **Command Integration**: You can open the command palette (`Ctrl/Cmd + P`) and execute the **"Open Beancount snippets file"** command to quickly open your snippets file for editing.
+*   **Today's Date**: The date written in the file is ignored; a snippet is always inserted with today's date.
+*   **Quick Add**: Add any snippet to your ledger without opening a file, from the ⚡ ribbon icon or the **"Quick add transaction from a snippet"** command. See [Quick Add](./quick-add.md).
 
 ---
 

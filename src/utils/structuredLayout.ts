@@ -219,6 +219,19 @@ option "operating_currency" "${operatingCurrency}"
 }
 
 /**
+ * Year and zero-padded month of a YYYY-MM-DD date — the period whose
+ * transaction file it belongs in — or of today (local time) when no date is
+ * given. Read from the string itself: `new Date('2027-01-01')` is UTC
+ * midnight, which local getters report as Dec 31 west of UTC.
+ */
+export function transactionPeriod(date?: string): { year: string; month: string } {
+    const match = date?.match(/^(\d{4})-(\d{2})/);
+    if (match) return { year: match[1], month: match[2] };
+    const now = new Date();
+    return { year: `${now.getFullYear()}`, month: `${now.getMonth() + 1}`.padStart(2, '0') };
+}
+
+/**
  * Ensure a year file exists in the transactions folder.
  * Creates the file if it doesn't exist and updates the main ledger's includes.
  * 
@@ -231,14 +244,12 @@ export async function ensureTransactionFile(
     folderName: string,
     date?: string
 ): Promise<void> {
-    const now = date ? new Date(date) : new Date();
-    const year = now.getFullYear();
+    const { year, month } = transactionPeriod(date);
     let filePath: string;
     let fileContent: string;
     let title: string;
 
     if (plugin.settings.fileOrganization === 'monthly') {
-        const month = (now.getMonth() + 1).toString().padStart(2, '0');
         const yearFolder = path.join(folderName, 'transactions', `${year}`).replace(/\\/g, '/');
 
         // Ensure year folder exists
@@ -270,7 +281,7 @@ export async function ensureTransactionFile(
             await new Promise(resolve => window.setTimeout(resolve, 100));
 
             // Update ledger.beancount to include this file
-            await updateLedgerIncludes(plugin, folderName, year); // Keep year for compatibility, but we rely on file scan
+            await updateLedgerIncludes(plugin, folderName, Number(year)); // Keep year for compatibility, but we rely on file scan
 
             new Notice(`Created ${title} transaction file and updated ledger includes`);
         } catch (e: unknown) {
@@ -437,24 +448,11 @@ export function getTargetFile(
 
     switch (operationType) {
         case 'transaction':
-            if (date) {
-                const year = new Date(date).getFullYear();
-                if (plugin.settings.fileOrganization === 'monthly') {
-                    const month = (new Date(date).getMonth() + 1).toString().padStart(2, '0');
-                    relativePath = path.join(folderName, 'transactions', `${year}`, `${year}-${month}.beancount`);
-                } else {
-                    relativePath = path.join(folderName, 'transactions', `${year}.beancount`);
-                }
-            } else {
-                // Default to current year/month
-                const now = new Date();
-                const currentYear = now.getFullYear();
-                if (plugin.settings.fileOrganization === 'monthly') {
-                    const currentMonth = (now.getMonth() + 1).toString().padStart(2, '0');
-                    relativePath = path.join(folderName, 'transactions', `${currentYear}`, `${currentYear}-${currentMonth}.beancount`);
-                } else {
-                    relativePath = path.join(folderName, 'transactions', `${currentYear}.beancount`);
-                }
+            {
+                const { year, month } = transactionPeriod(date);
+                relativePath = plugin.settings.fileOrganization === 'monthly'
+                    ? path.join(folderName, 'transactions', `${year}`, `${year}-${month}.beancount`)
+                    : path.join(folderName, 'transactions', `${year}.beancount`);
             }
             break;
         case 'account':

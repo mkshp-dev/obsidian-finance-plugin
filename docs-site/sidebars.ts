@@ -29,6 +29,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'adding-data/using-plus-button',
+        'adding-data/quick-add',
         'adding-data/editing-files',
         'adding-data/adding-account-commodity',
         'adding-data/adding-price-metadata',

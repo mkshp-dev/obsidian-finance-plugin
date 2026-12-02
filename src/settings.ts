@@ -417,7 +417,7 @@ export class BeancountSettingTab extends PluginSettingTab {
                 break;
             case 'enableUserSnippets':
                 if (value) await this.plugin.loadSnippets();
-                else this.plugin.snippetCompletions = [];
+                else this.plugin.setSnippets([]);
                 break;
         }
     }

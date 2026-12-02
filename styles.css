@@ -1140,3 +1140,27 @@
 .beancount-mono {
 	font-family: var(--font-monospace);
 }
+
+/* Quick add picker (QuickAddModal) */
+.beancount-quick-add-item {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-2);
+}
+
+.beancount-quick-add-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.beancount-quick-add-summary {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.beancount-quick-add-review {
+	flex-shrink: 0;
+}

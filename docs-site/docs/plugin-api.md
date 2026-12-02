@@ -4,7 +4,7 @@ sidebar_position: 6
 
 # Plugin API
 
-The Beancount Ledger plugin exposes a public JavaScript API so that other Obsidian plugins can run Beancount queries programmatically, without needing to invoke `bean-query` themselves.
+The Beancount Ledger plugin exposes a public JavaScript API so that other Obsidian plugins (and scripts run by plugins like Buttons, QuickAdd or Templater) can run Beancount queries and add transactions, without needing to invoke `bean-query` or edit ledger files themselves.
 
 ---
 
@@ -58,7 +58,104 @@ The promise rejects with an `Error` if:
 
 ---
 
+## `api.addTransaction(transaction)`
+
+Appends one transaction to your ledger, in the same file the Add Transaction form would use for its date, then refreshes the Journal.
+
+### Signature
+
+```typescript
+addTransaction(transaction: string | TransactionData): Promise<void>
+```
+
+### Parameters
+
+| Parameter     | Type                          | Description |
+|:---|:---|:---|
+| `transaction` | `string \| TransactionData`   | Either the Beancount text of a single transaction, or an object (see [TypeScript types](#typescript-types)). |
+
+### Errors
+
+The promise rejects, and nothing is written, if:
+*   The date is not `YYYY-MM-DD`.
+*   There are no postings, or an account name is malformed.
+*   A posting has an amount without a currency (or the reverse), or more than one posting leaves its amount blank.
+
+Balancing and whether accounts are open are not checked here. As with any edit, `bean-check` reports those afterwards in the Snapshot's Errors tab.
+
+---
+
+## `api.listSnippets()`
+
+Returns the names of the user's [transaction snippets](./adding-data/quick-add.md), in file order. Returns an empty array when snippets are turned off.
+
+```typescript
+listSnippets(): string[]
+```
+
+---
+
+## `api.addSnippetTransaction(name, options?)`
+
+Appends the snippet called `name` as a transaction, the same as pressing Enter on it in the [Quick add](./adding-data/quick-add.md) picker. The name is matched exactly first, then ignoring case.
+
+### Signature
+
+```typescript
+addSnippetTransaction(name: string, options?: { date?: string }): Promise<void>
+```
+
+### Parameters
+
+| Parameter      | Type     | Default | Description |
+|:---|:---|:---|:---|
+| `name`         | `string` | _(required)_ | The snippet's `Snippet:` name. |
+| `options.date` | `string` | Today | The transaction date, `YYYY-MM-DD`. |
+
+### Errors
+
+The promise rejects if snippets are turned off, no snippet has that name, the date is invalid, or the snippet has `${…}` fill-in fields (those need a value, so they can't be written as-is).
+
+---
+
 ## Examples
+
+### Add a frequent transaction from a button in a note
+
+With the [Buttons](https://github.com/shabegom/buttons) plugin, or any plugin that runs JavaScript:
+
+```javascript
+const api = app.plugins.plugins['beancount-finance']?.api;
+try {
+  await api.addSnippetTransaction('Coffee');
+  new Notice('Coffee added');
+} catch (e) {
+  new Notice(e.message);
+}
+```
+
+### Add a transaction from text
+
+```typescript
+await api.addTransaction(`2026-12-01 * "Corner Cafe" "Coffee"
+  Expenses:Food:Coffee   4.50 USD
+  Assets:Cash`);
+```
+
+### Add a transaction from data
+
+```typescript
+await api.addTransaction({
+  date: '2026-12-01',
+  payee: 'Corner Cafe',
+  narration: 'Coffee',
+  tags: ['food'],
+  postings: [
+    { account: 'Expenses:Food:Coffee', amount: '4.50', currency: 'USD' },
+    { account: 'Assets:Cash' }, // amount left blank: Beancount balances it
+  ],
+});
+```
 
 ### Fetch account balances (CSV)
 
@@ -95,12 +192,37 @@ const text = await api.runQuery(
 If you are writing a plugin in TypeScript and want full type safety, you can copy the interface below into your project:
 
 ```typescript
+interface PostingData {
+  account: string;
+  amount?: string | number;   // omit amount and currency to auto-balance
+  currency?: string;
+  flag?: string;
+  cost?: { number?: string | number; currency?: string; isTotal?: boolean; date?: string; label?: string };
+  price?: { amount?: string | number; currency?: string; isTotal?: boolean };
+  comment?: string;
+  metadata?: Record<string, string>;
+}
+
+interface TransactionData {
+  date: string;               // YYYY-MM-DD
+  flag?: string;              // '*' (default) or '!'
+  payee?: string;
+  narration?: string;
+  tags?: string[];
+  links?: string[];
+  metadata?: Record<string, string>;
+  postings?: PostingData[];
+}
+
 interface BeancountPluginApi {
   runQuery(
     query: string,
     filepath?: string,
     format?: 'csv' | 'text' | 'beancount'
   ): Promise<string>;
+  addTransaction(transaction: string | TransactionData): Promise<void>;
+  listSnippets(): string[];
+  addSnippetTransaction(name: string, options?: { date?: string }): Promise<void>;
 }
 ```
 

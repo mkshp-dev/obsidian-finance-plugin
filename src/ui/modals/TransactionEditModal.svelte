@@ -25,9 +25,12 @@
 	// Ignored whenever an existing entry/transaction is being edited.
 	export let initialTab: "transaction" | "balance" | "note" | "query" | null = null;
 	export let initialAccount: string | null = null;
+	// Pre-fill the transaction form from a snippet (sidebar Quick add's "review" action).
+	export let initialSnippet: SnippetDefinition | null = null;
 
 	import { SnippetSuggestModal } from "./SnippetSuggestModal";
 	import { parseTransactionText } from "../../utils/transactionText";
+	import { resolvePlaceholders, type SnippetDefinition } from "../../utils/snippets";
 	import { Notice } from "obsidian";
 
 	import PostingRow from "./transaction-edit/PostingRow.svelte";
@@ -739,6 +742,32 @@
 		};
 	}
 
+	// Snippet → form fields. Fill-in fields (${…}) become the text the editor
+	// would insert for them; the date stays as the form's own (today).
+	function applySnippet(item: SnippetDefinition) {
+		const parsed = parseBeancountTransaction(resolvePlaceholders(item.text));
+
+		payee = parsed.payee;
+		narration = parsed.narration;
+		flag = parsed.flag;
+		postings = parsed.postings;
+		selectedTags = parsed.tags;
+		selectedLinks = parsed.links;
+		transactionMetadata = parsed.metadata;
+		showTransactionMetadata = Object.keys(transactionMetadata).length > 0;
+
+		// Refresh Svelte reactive expandable lists
+		showCost = postings.map(p => p.cost && (p.cost.number || p.cost.date || p.cost.label));
+		showPrice = postings.map(p => p.price && p.price.amount);
+		showPostingFlag = postings.map(p => !!p.flag);
+		showPostingComment = postings.map(p => !!p.comment);
+		showPostingMetadata = postings.map(p => p.metadata && Object.keys(p.metadata).length > 0);
+	}
+
+	onMount(() => {
+		if (mode === "add" && initialSnippet) applySnippet(initialSnippet);
+	});
+
 	// Open load snippet suggest modal
 	function openLoadSnippetModal() {
 		if (!plugin) {
@@ -746,37 +775,15 @@
 			return;
 		}
 
-		const snippets = plugin.snippetCompletions || [];
+		const snippets: SnippetDefinition[] = plugin.snippetDefinitions || [];
 		if (snippets.length === 0) {
 			new Notice("No snippets found. Please enable snippets and define them in snippets.beancount first.");
 			return;
 		}
 
 		new SnippetSuggestModal(plugin.app, snippets, (item) => {
-			const infoStr = item.info as string;
-			const doubleNewlineIdx = infoStr.indexOf('\n\n');
-			if (doubleNewlineIdx >= 0) {
-				const templateText = infoStr.substring(doubleNewlineIdx + 2);
-				const parsed = parseBeancountTransaction(templateText);
-
-				payee = parsed.payee;
-				narration = parsed.narration;
-				flag = parsed.flag;
-				postings = parsed.postings;
-				selectedTags = parsed.tags;
-				selectedLinks = parsed.links;
-				transactionMetadata = parsed.metadata;
-				showTransactionMetadata = Object.keys(transactionMetadata).length > 0;
-
-				// Refresh Svelte reactive expandable lists
-				showCost = postings.map(p => p.cost && (p.cost.number || p.cost.date || p.cost.label));
-				showPrice = postings.map(p => p.price && p.price.amount);
-				showPostingFlag = postings.map(p => !!p.flag);
-				showPostingComment = postings.map(p => !!p.comment);
-				showPostingMetadata = postings.map(p => p.metadata && Object.keys(p.metadata).length > 0);
-
-				new Notice(`Loaded snippet: ${item.label}`);
-			}
+			applySnippet(item);
+			new Notice(`Loaded snippet: ${item.name}`);
 		}).open();
 	}
 
