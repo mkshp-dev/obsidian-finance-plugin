@@ -95,7 +95,7 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Help',
       collapsed: false,
-      items: ['troubleshooting', 'changelog'],
+      items: ['faq', 'troubleshooting', 'changelog'],
     },
     {
       type: 'category',

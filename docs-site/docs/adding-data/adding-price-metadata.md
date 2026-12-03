@@ -43,6 +43,7 @@ CURRENCY:source/TICKER
 | US shares and ETFs | `USD:yahoo/AAPL`, `USD:yahoo/VTI` |
 | Shares on other exchanges | add the exchange suffix, e.g. `INR:yahoo/RELIANCE.NS`, `CAD:yahoo/SHOP.TO` |
 | Crypto | `USD:coinbase/BTC-USD`, `USD:coinbase/ETH-USD` |
+| Currencies | `USD:yahoo/EURUSD=X` (one euro in dollars) |
 
 The full list of sources is in [Automatic price fetching](../advanced/bean-price-support.md#price-sources).
 
