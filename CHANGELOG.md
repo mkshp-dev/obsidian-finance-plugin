@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Fixed: Transactions help tip** — The tip no longer says filters need Refresh; they apply as you type.
 
+- **Fixed: price source hints** — The commodity forms now show the format bean-price accepts (`USD:yahoo/AAPL`), and **Test** no longer rejects `=` in tickers such as `USD:yahoo/EURUSD=X`.
+
 ## 2.7.0 - 2026-12-03
 
 - **Quick add for frequent transactions** — A new ⚡ ribbon icon and "Quick add transaction" command open a searchable list of your transaction snippets: Enter adds one dated today, Shift+Enter opens it in the form to review first, and the API gains `addTransaction`, `listSnippets` and `addSnippetTransaction` ([#296](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/296)).
