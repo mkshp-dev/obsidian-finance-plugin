@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
-- **Quick add buttons for frequent transactions** — A new ⚡ ribbon icon and "Quick add transaction" command open a searchable list of your transaction snippets: Enter adds one dated today, Shift+Enter opens it in the form to review first, and the API gains `addTransaction`, `listSnippets` and `addSnippetTransaction` ([#296](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/296)).
+- **Quick add for frequent transactions** — A new ⚡ ribbon icon and "Quick add transaction" command open a searchable list of your transaction snippets: Enter adds one dated today, Shift+Enter opens it in the form to review first, and the API gains `addTransaction`, `listSnippets` and `addSnippetTransaction` ([#296](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/296)).
 
 - **Fixed: snippet dates** — Snippets inserted by autocomplete now use today's date even when Obsidian has been open since an earlier day.
 
