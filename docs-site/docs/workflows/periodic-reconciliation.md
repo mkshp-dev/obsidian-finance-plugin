@@ -42,7 +42,7 @@ Pick a cadence — monthly, right before you'd consider "closing the books" for 
 
 Click the account name (plain click → **Transactions** tab, `Ctrl`/`Cmd`+click → **Journal** tab), both filtered to that account since your last successful reconciliation — see [Inter-Tab Navigation](../advanced/inter-tab-navigation.md). Look for the obvious culprits first: a transaction you forgot to enter, a duplicate, or a typo'd amount.
 
-Only reach for **Force reconcile** once you're confident the gap is genuine and unrecoverable (e.g. an old, untracked transaction you can't fully reconstruct) — it plugs the gap with a `pad` directive rather than explaining it. See [Reconciliation → Actions](../reconciliation.md#actions) for the full warning on when this is and isn't appropriate.
+Only reach for **Force reconcile** once you're confident the gap is genuine and unrecoverable (e.g. an old, untracked transaction you can't fully reconstruct) — it plugs the gap with a `pad` directive rather than explaining it. See [Reconciliation → Force reconcile](../reconciliation.md#force-reconcile) for the full warning on when this is and isn't appropriate.
 
 ---
 

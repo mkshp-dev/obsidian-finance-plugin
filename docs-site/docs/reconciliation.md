@@ -1,70 +1,84 @@
 ---
 sidebar_position: 6
+title: Reconciliation
 ---
 
 # Reconciliation
 
-The **Reconciliation** tab, in the [Snapshot sidebar](./snapshot-view.md), shows the health of every account you've configured with a reconciliation interval — and lets you act on it directly, without leaving the sidebar.
+Reconciling means checking that an account in your ledger matches the real account at your bank. The **Reconciliation** tab in the [Snapshot sidebar](./snapshot-view.md) reminds you which accounts are due a check and helps you record it.
+
+For a regular routine using this tab, see [Reconcile your accounts](./workflows/periodic-reconciliation.md).
 
 ---
 
-## How It Works
+## Choose which accounts to track
 
-For any account where you have set a `reconcile: <days>` metadata key on its `open` directive, the plugin tracks the date of the most recent *passing* `balance` assertion for that account. If the gap since the last passing assertion exceeds the configured interval — or if the account has never had one — it is flagged as overdue.
+Set a **reconciliation interval** on each account you want reminders for: how many days can pass between checks. For example, use `30` for a checking account or credit card you reconcile monthly.
 
-This mirrors the real Beancount reconciliation workflow: you check the real-world balance, add a `balance` directive, and if it fails, you go find and fix the missing or wrong transactions until it passes. The plugin's job is to remind you which accounts need that check, and to shortcut the everyday steps of that workflow.
+Set it in any of these places:
 
----
+- when opening the account: the **Reconciliation interval (days)** field in **Open Account**
+- on an existing account: **Edit** on its row in this tab, or right-click it on the [Accounts & Balances tab](./dashboards/accounts-balances.md#see-whats-in-an-account)
+- in `accounts.beancount`: add `reconcile: 30` under the account's `open` line:
 
-## What You See
+  ```beancount
+  2020-01-01 open Assets:Checking USD
+    reconcile: 30
+  ```
 
-*   A summary line at the top — **"N overdue · N up to date"** — with an **Only overdue** toggle to filter the list down to just the accounts that need attention.
-*   A **per-account list** below, each entry showing:
-    *   ✅ **Up to date** — Last reconciled within the configured interval.
-    *   ⚠️ **Overdue** — Last reconciliation was more than `<days>` ago, with the overdue duration shown.
-    *   ⚠️ **Never reconciled** — No `balance` assertion has ever been recorded for this account.
-    *   🔴 **Failing** — The account's most recent `balance` assertion exists but didn't pass, shown with the discrepancy amount.
+## Check an account
 
-**Click the account name** to open the dashboard's Transactions tab, filtered to that account and to the date range since its last successful `balance` directive (so you see exactly what's changed since you last reconciled). `Ctrl`/`Cmd`+click opens the Journal tab with the same filters instead. If the account has never been reconciled, the filter is left open-ended. See [Inter-Tab Navigation](./advanced/inter-tab-navigation.md) for the full picture of how these connections work across the plugin.
+1. Find an account marked **Overdue** or **Never reconciled**.
+2. Get its balance from your bank app or statement, along with the date.
+3. Click **Balance** on its row. The [Add form](./adding-data/using-plus-button.md#check-a-balance-against-your-bank) opens with the account filled in. Enter the date and amount, and save.
+4. Click **Refresh** at the top of the sidebar.
 
----
+If your ledger matches, the account turns ✅ **Up to date** until its interval runs out again.
 
-## Actions
+## When a check fails
 
-Each account row has three buttons:
+If the account shows 🔴 **Failing** with an amount it's off by, something in your ledger doesn't match the bank:
 
-### Edit
-Opens the **Account details** modal: view open/close dates, currencies, and reconciliation status, and change the account's `reconcile` interval (or clear it) without hand-editing the `.beancount` file. Also reachable by right-clicking an account row in the [Accounts & Balances](./dashboards/accounts-balances.md#see-whats-in-an-account) tab.
-
-### Balance
-Opens the Add Transaction modal directly on its Balance tab with the account pre-filled — the everyday "check the real balance, record it" step of reconciling.
+1. Click the **account name**. The [Transactions tab](./dashboards/transactions.md) opens showing everything since its last successful check.
+2. Compare the list with your statement. Look for a missing transaction, a mistyped amount or a wrong sign.
+3. Fix it with the [Journal](./dashboards/journal.md), or add what's missing. Then click **Refresh**.
 
 ### Force reconcile
-Only enabled when the account's most recent balance assertion is actually *failing*. Inserts a Beancount `pad` directive so Beancount auto-generates a transaction covering the difference, making the assertion pass.
 
-> **This is a plug, not a fix.** Use it only when you're confident the gap is genuine — for example, an untracked historical transaction — not as a shortcut past a data-entry mistake you haven't tracked down yet. You'll be asked to pick which account absorbs the difference (commonly an `Equity:Opening-Balances`-style account).
+If you can't find the difference and want to accept the bank's figure, click **Force reconcile**. Choose a **Pad account** to absorb the difference, usually `Equity:Opening-Balances`, then click **Insert pad directive**. Beancount adds an automatic adjustment so the check passes.
 
----
-
-## Setting Up Reconciliation Intervals
-
-You can configure the interval for any account in three ways:
-
-1.  **Via the Open Account modal**: When opening a new account from the **Accounts & Balances** tab, fill in the optional **"Reconciliation interval (days)"** field.
-2.  **Via Edit** (see [Actions](#actions) above): change or clear the interval on an already-open account at any time.
-3.  **Manually in your `.beancount` file**: Add the metadata key directly to the `open` directive:
-
-```beancount
-2020-01-01 open Assets:Checking USD
-  reconcile: 30
-```
-
-This tells the plugin to flag the account if it has not been reconciled within 30 days.
+:::caution Use this sparingly
+A failing check usually means a real transaction is missing. Forcing it hides the gap rather than explaining it. It's the right tool when setting starting balances (see [Set up your accounts](./workflows/first-time-account-setup.md#4-record-opening-balances)), or when a difference is truly old and untraceable.
+:::
 
 ---
 
-## 💡 Usage Tips
+## Reference
 
-*   Use the Reconciliation tab as a checklist to know which accounts need a balance assertion before closing the month.
-*   Turn on **Only overdue** when you're doing a monthly reconciliation pass, so cleared accounts don't clutter the list.
-*   Reach for **Force reconcile** sparingly — a failing assertion is often telling you about a real missing transaction, and papering over it with a pad directive just defers finding it.
+### Statuses
+
+| Status | Meaning |
+|---|---|
+| ✅ **Up to date** | The last passing check is within the interval. |
+| ⚠️ **Overdue** | The last passing check is older than the interval. Shows by how long. |
+| ⚠️ **Never reconciled** | The account has no balance check yet. |
+| 🔴 **Failing** | The latest balance check doesn't match your ledger. Shows by how much. |
+
+### Controls
+
+| Control | What it does |
+|---|---|
+| **Only overdue** | Hides accounts that are up to date. |
+| **Account name** | Opens its transactions since the last passing check. Ctrl/Cmd + click opens the Journal instead. |
+| **Edit** | Opens Account details, where you can change or clear the interval. |
+| **Balance** | Opens the Add form's Balance tab for this account. |
+| **Force reconcile** | Adds a `pad` entry that plugs the gap. Only available when the account is failing. |
+
+The summary at the top shows how many accounts are overdue and how many are up to date.
+
+---
+
+## Related
+
+- [Reconcile your accounts](./workflows/periodic-reconciliation.md): a monthly routine.
+- [Beancount basics: balance checks](./getting-started/beancount-basics.md#5-balance-checks): what a balance check is.

@@ -44,7 +44,7 @@ Opening an account with `open` doesn't give it a balance — it starts at zero. 
 ### Recommended: let the plugin do it for you
 1. Open `Equity:Opening-Balances` like any other account (step 3 above).
 2. For each account, use **+ → Balance tab** to record a `balance` assertion for today with the real-world amount from your bank/statement. See [Using the + Button](../adding-data/using-plus-button.md#check-a-balance-against-your-bank). Since the account is still at zero, this assertion will *fail* — that's expected.
-3. Open the **Snapshot sidebar → Reconciliation** tab. The account will show up as **Failing**. Click **Force reconcile**, and pick `Equity:Opening-Balances` as the account that absorbs the difference. See [Reconciliation](../reconciliation.md#actions) for details on what this does under the hood (it's a Beancount `pad` directive).
+3. Open the **Snapshot sidebar → Reconciliation** tab. The account will show up as **Failing**. Click **Force reconcile**, and pick `Equity:Opening-Balances` as the account that absorbs the difference. See [Reconciliation](../reconciliation.md#force-reconcile) for details on what this does under the hood (it's a Beancount `pad` directive).
 
 ### Manual alternative
 If you'd rather write it directly: open the file and type `pad` at the start of a line to expand the built-in snippet (`pad Assets:Checking Equity:Opening-Balances`), then on the next line type `bal` to expand a `balance` assertion with the real amount. This is exactly what Force Reconcile does for you automatically.

@@ -1,147 +1,90 @@
 ---
 sidebar_position: 8
+title: Settings
 ---
 
 # Settings
 
-The Settings page is where you configure the plugin to work with your Beancount ledger. Settings are organized into six tabs for easy navigation and configuration.
+Open **Settings → Community plugins → Beancount Ledger**. The settings are split into six pages: General, Connection, File organization, Editor, BQL and Performance. On Obsidian 1.13 and later, you can also find any setting by typing its name into Obsidian's settings search.
 
 ---
 
-## 📋 Overview
+## Common changes
 
-Settings are accessible via **Settings → Community Plugins → Beancount Ledger**. The interface is organized into these tabs:
-
-1. **General** - Currency, dashboard defaults, automatic price fetching, and debug settings
-2. **Connection** - Beancount executable and system configuration
-3. **File Organization** - Structured layout options
-4. **Editor** - Autocomplete, snippets, formatting, and linting
-5. **BQL** - Query display preferences
-6. **Performance** - Data fetch limits and backups
-
----
-
-## ⚙️ General Tab
-
-### Operating Currency
-*   **Purpose**: The primary currency for reporting and as the default in transaction forms.
-*   **Examples**: `USD`, `EUR`, `INR`, `GBP`, `BTC`
-*   **Impact**: All balance calculations and Net Worth displays use this currency as the base.
-*   **Validation**: Must start with an uppercase letter, followed by any combination of uppercase letters, digits, or `' . _ -` (not limited to 3 characters, to support tickers like `BTC` or `GOLD`).
-*   **Save to ledger**: A button next to the field writes the `operating_currency` option directly into your `ledger.beancount` file.
-
-### Default Dashboard Period
-*   **Purpose**: The period shown by dashboard summaries when the Unified Dashboard first loads.
-*   **Options**: `This month`, `Last month`, `This year`, `Last year`.
-
-### Debug Mode
-*   **Purpose**: Enable detailed logging to the browser console for troubleshooting.
-*   **When to Enable**: If you encounter issues and need to inspect what the plugin is doing.
-*   **Access Logs**: Open Obsidian's Developer Console with `Ctrl+Shift+I` (Windows/Linux) or `Cmd+Option+I` (macOS).
-*   **Output Prefix**: Plugin logs are prefixed with `[Beancount]` for easy filtering.
-
-### Automatic Price Fetching
-This section controls how the plugin runs `bean-price` to keep your commodity prices up to date.
-
-*   **Enable automatic price fetching**: When enabled, the plugin runs `bean-price <ledger>` at a regular interval, extracts price directives from stdout, and appends any new ones to `prices.beancount` (duplicates are skipped automatically).
-*   **Fetch interval (hours)**: How frequently the automatic fetch runs (default: 24 hours).
-*   **Last automatic fetch**: Displays when the most recent automatic fetch ran, shown as a relative time (e.g., *2 hours ago*).
-
-> **Tip**: You can also trigger a manual fetch at any time via Command Palette → **"Fetch commodity prices"**.
->
-> See the [Automated Price Fetching](./adding-data/adding-price-metadata.md) guide for details on annotating commodities with price sources.
+| I want to… | Go to |
+|---|---|
+| Report everything in a different currency | General → **Operating currency**, then **Save to ledger** |
+| Open the dashboard on this year instead of this month | General → **Default dashboard period** |
+| Fetch share and crypto prices every day | General → **Enable automatic price fetching**. See [Automatic price fetching](./advanced/bean-price-support.md). |
+| Fix "bean-query not found" | Connection → edit and **Verify** the Bean Query command. See [Troubleshooting](./troubleshooting.md). |
+| Rename the `Finances` folder | File organization → **Folder name** |
+| Turn off the red error underlines | Editor → **Inline lint mode** → Off |
+| Make the dashboard faster on a big ledger | Performance → lower **Max transaction results** |
+| Hide the ⓘ help icons | General → **Show help icons** |
 
 ---
 
-## 🔌 Connection Tab
+## General
 
-This tab manages the connection between the plugin and your Beancount installation.
+| Setting | What it does |
+|---|---|
+| **Operating currency** | Your main currency, e.g. `USD` or `EUR`. Totals and net worth are shown in it, and new transactions default to it. **Save to ledger** also writes it into `ledger.beancount`. |
+| **Default dashboard period** | The period the [Overview tab](./dashboards/overview.md) opens on: This month, Last month, This year or Last year. |
+| **Show help icons** | Shows the ⓘ icon on each sidebar and dashboard section. Hover or click it for a short explanation. |
+| **Debug mode** | Writes detailed logs to the developer console (`Ctrl+Shift+I`, or `Cmd+Option+I` on macOS). Logs start with `[Beancount]`. Turn this on when reporting a bug. |
+| **Enable automatic price fetching** | Runs `bean-price` on a timer and adds new prices to `prices.beancount`. Needs `bean-price` set up under Connection. |
+| **Fetch interval (hours)** | How often automatic fetching runs. Default 24. |
+| **Last automatic fetch** | When prices were last fetched automatically. |
 
-### Automatic System Detection
-On startup, the plugin automatically detects:
-*   **Python Executable**: Searches PATH and standard installation locations for Python 3.
-*   **Beancount Installation**: Verifies `bean-query` command is available.
-*   **Beancount File**: Finds your main ledger file (if it was previously configured).
-*   **WSL Availability**: Checks if Windows Subsystem for Linux is running (for Windows users).
+You can also fetch prices any time with the command **Beancount Ledger: Fetch commodity prices**, or **Update Prices** on the [Commodities tab](./dashboards/commodities.md).
 
-### Manual Configuration
-If automatic detection fails, you can:
-1.  **Set Beancount Command Path**: Enter the full path to `bean-query` (or `wsl bean-query`).
-2.  **Set Bean-price Command Path**: Enter the full path to `bean-price`, for price fetching.
+## Connection
 
-Each field has its own **Verify** button, which runs the command against a trivial query and shows ✅ on success or ❌ with the error output on failure.
+How the plugin reaches Beancount on your computer.
 
----
+| Setting | What it does |
+|---|---|
+| **Bean Query Command** | The command used to read your ledger. Usually `bean-query`, a full path to it, or `wsl bean-query` on Windows with WSL. Click **Edit** to change it and **Verify** to test it. Required. |
+| **Bean Price Command** | The command used to fetch prices, usually `bean-price`. Optional. |
+| **System Information** | Your platform and whether WSL was detected. Useful when asking for help. |
 
-## 📁 File Organization Tab
+For installing these tools on each system, see [Requirements](./getting-started/requirements.md).
 
-Configure how your Beancount ledger is organized.
+## File organization
 
-### Structured Layout
-The plugin organizes your finances using a structured folder layout with multiple files by type:
-```
-Finances/
-├── ledger.beancount          # Main file with includes
-├── accounts.beancount        # Account opening directives
-├── commodities.beancount     # Commodity declarations
-├── prices.beancount          # Price directives
-├── pads.beancount            # Pad directives
-├── balances.beancount        # Balance assertions
-├── queries.beancount         # Named query directives
-├── notes.beancount           # Note directives
-├── events.beancount          # Event directives
-└── transactions/             # Folder for transaction files
-    ├── 2024.beancount        # Transactions by year (or by year/month, see below)
-    ├── 2025.beancount
-    └── 2026.beancount
-```
+| Setting | What it does |
+|---|---|
+| **Folder name** | The vault folder holding your ledger (default `Finances`). Click **Edit** to rename it. The folder itself is renamed for you. |
+| **Transaction file organization** | **Yearly**: one file per year, `transactions/2026.beancount`. **Monthly**: one per month, `transactions/2026/2026-03.beancount`. |
+| **Structured layout files** | Lists the files in your ledger folder. |
+| **Main ledger file path** | The file that ties the others together, `Finances/ledger.beancount`. Point other Beancount tools, such as Fava, at this file. |
 
-### Configuration Options
-*   **Folder Name**: Name of the root folder for structured layout (default: `Finances`). Click **Edit** to rename it — the plugin renames the physical vault folder and reloads dependent caches (snippets, journal) automatically.
-*   **Transaction File Organization**: `Yearly` (e.g. `transactions/2025.beancount`) or `Monthly` (e.g. `transactions/2025/2025-01.beancount`).
-*   **Importing Existing Ledgers**: If you have an existing single-file ledger, the plugin can import and organize it into this structured layout via the onboarding wizard.
+To bring an existing single-file ledger into this layout, run the setup wizard again: **Beancount Ledger: Run setup/onboarding**. See [Setup wizard](./getting-started/first-time-setup.md).
 
----
+## Editor
 
-## 📝 Editor Tab
+Applies when you open `.beancount` files. See [File editor](./adding-data/editing-files.md).
 
-*   **Editor Autocomplete**: A single toggle that enables context-aware completions in `.beancount` files — account names, payees, narrations, currencies/commodities, tags (`#`), and links (`^`). Reopen the file to apply changes.
-*   **User-defined snippets**: Enable loading custom transaction templates from a standalone `snippets.beancount` file inside your structured layout folder. Start typing at the beginning of a line to autocomplete a snippet.
-*   **Format on Save**: Automatically format `.beancount` files on save — normalizes indentation to 2 spaces, right-aligns amounts, and fixes `@`/`@@` price annotation spacing. Off by default.
-*   **Inline Lint Mode**: Select between *Off*, *On save* (default, ~500ms delay), or *On change* (2s debounce) for inline `bean-check` validation squiggles. Reopen the file to apply changes.
+| Setting | What it does |
+|---|---|
+| **Editor autocomplete** | Suggests accounts, payees, narrations, currencies, tags and links as you type. Reopen the file to apply. |
+| **User-defined snippets** | Loads your own transaction templates from `snippets.beancount`, for autocomplete and [Quick add](./adding-data/quick-add.md). |
+| **Format on save** | Tidies indentation and lines up amounts each time you save. Off by default. |
+| **Inline lint mode** | When to underline errors: **Off**, **On save** (default) or **On change**. Reopen the file to apply. |
 
----
+## BQL
 
-## 📊 BQL Tab
+How [BQL query](./queries/bql.md) blocks look in your notes.
 
-Customize how Beancount Query Language results are displayed in your notes.
+| Setting | What it does |
+|---|---|
+| **Show query tools** | Shows Refresh, Copy and Export buttons above each result. On by default. |
+| **Show query text** | Shows the query itself above the result, in a section you can fold. Off by default. |
 
-### Show Query Tools
-*   **Default**: Enabled ✅
-*   **Purpose**: Displays toolbar buttons above BQL code block results:
-    *   **Refresh (⟳)**: Re-run the query with fresh data.
-    *   **Copy (📋)**: Copy raw CSV results to clipboard.
-    *   **Export (📤)**: Export results as a CSV file.
+## Performance
 
-### Show Query Text
-*   **Default**: Disabled ❌
-*   **Purpose**: Shows the original BQL query above results.
-
----
-
-## ⚡ Performance Tab
-
-Optimize plugin performance for your hardware and ledger size, and configure backups.
-
-### Max Transaction Results
-*   **Default**: 2000
-*   **Purpose**: Limits the number of transactions fetched for the Transactions tab. Lower this if the Dashboard feels sluggish.
-
-### Max Journal Results
-*   **Default**: 1000
-*   **Purpose**: Limits entries displayed per page in the Journal tab.
-
-### Create Backups
-*   **Default**: Enabled ✅
-*   **Purpose**: Before modifying a Beancount file, the plugin copies it to `<filename>.bak` in the same folder. This is a single backup that gets overwritten on each subsequent edit — not a rotating or timestamped history — so treat it as a last-edit safety net, not a substitute for version control (e.g. git) if you want a full history of changes.
-
+| Setting | What it does |
+|---|---|
+| **Max transaction results** | The most rows the [Transactions tab](./dashboards/transactions.md) loads. Default 2000. Lower it if the dashboard feels slow. |
+| **Max journal results** | The most entries the [Journal tab](./dashboards/journal.md) loads at once. Default 1000. |
+| **Create backups** | Before changing a file, saves a copy as `<filename>.bak` next to it. On by default. Only the most recent copy is kept, so for a full history, keep your vault in git or another backup. |

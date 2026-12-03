@@ -31,7 +31,7 @@ Repeat for each subscription. See [Upcoming Transactions](../upcoming-transactio
 
 ## 3. Process dues as they come up
 
-Whenever you're catching up on bookkeeping, click **Process dues** in the Upcoming tab. For each subscription that's come due, choose **Insert** (record it as-is), **Skip** (dismiss without recording — e.g. a free trial month), or **Hold** (deal with it later). See [Processing Due Occurrences](../upcoming-transactions.md#processing-due-occurrences) for the full behavior, including what happens if you've fallen behind by more than one cycle.
+Whenever you're catching up on bookkeeping, click **Process dues** in the Upcoming tab. For each subscription that's come due, choose **Insert** (record it as-is), **Skip** (dismiss without recording — e.g. a free trial month), or **Hold** (deal with it later). See [Add what's due](../upcoming-transactions.md#add-whats-due) for the full behavior, including what happens if you've fallen behind by more than one cycle.
 
 ---
 
