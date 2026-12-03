@@ -68,6 +68,12 @@ const config: Config = {
   themeConfig: {
     // Social card shown when a docs link is shared (1200x630).
     image: 'img/social-card.jpg',
+    docs: {
+      sidebar: {
+        // Adds a "Collapse sidebar" button at the bottom of the left sidebar.
+        hideable: true,
+      },
+    },
     colorMode: {
       defaultMode: 'dark',
       respectPrefersColorScheme: true,

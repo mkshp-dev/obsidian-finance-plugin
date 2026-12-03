@@ -1,0 +1,103 @@
+/* Copied from @docusaurus/theme-classic DocItem/Layout, plus TOC toggle styles. */
+
+.docItemContainer header + *,
+.docItemContainer article > *:first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 997px) {
+  .docItemCol {
+    max-width: 75% !important;
+  }
+}
+
+/* The button and the TOC scroll together; the TOC's own stickiness is
+   moved up to this wrapper. */
+.tocSticky {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.tocSticky :global(.theme-doc-toc-desktop) {
+  position: static;
+  max-height: calc(100vh - (var(--ifm-navbar-height) + 4.5rem));
+  padding-top: 0;
+}
+
+/* Header row: reads as the TOC's title, sharing its left rail and the
+   items' text indent (rail + 0.5rem padding + 0.5rem item margin). */
+.tocToggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.25rem 0.25rem calc(2 * var(--ifm-toc-padding-horizontal));
+  border: 0;
+  border-left: 1px solid var(--ifm-toc-border-color);
+  background: none;
+  color: var(--ifm-color-emphasis-600);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: var(--ifm-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.tocToggle:hover,
+.tocToggle:focus-visible {
+  color: var(--ifm-color-primary);
+}
+
+.icon {
+  flex-shrink: 0;
+  transition: transform var(--ifm-transition-fast);
+}
+
+.tocToggle:hover .icon {
+  transform: translateX(2px);
+}
+
+.iconFlipped,
+.tocToggle:hover .iconFlipped {
+  transform: rotate(180deg);
+}
+
+[dir='rtl'] .icon {
+  transform: rotate(180deg);
+}
+
+[dir='rtl'] .iconFlipped {
+  transform: none;
+}
+
+/* Thin column holding the "show contents" button when the TOC is collapsed. */
+.tocCollapsedCol {
+  flex: 0 0 auto;
+  padding: 0 var(--ifm-spacing-horizontal) 0 0;
+}
+
+.tocExpand {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1rem);
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: var(--ifm-global-radius);
+}
+
+.tocExpand:hover,
+.tocExpand:focus-visible {
+  border-color: var(--ifm-color-primary);
+}
+
+@media (max-width: 996px) {
+  .tocCollapsedCol {
+    display: none;
+  }
+}
