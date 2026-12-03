@@ -1,93 +1,107 @@
 import type { SidebarsConfig } from '@docusaurus/plugin-content-docs';
 
 /**
- * Creating a sidebar enables you to:
- - create an ordered group of docs
- - render a sidebar for each doc of that group
- - provide next/previous navigation
-
- The sidebars can be generated from the filesystem, or explicitly defined here.
-
- Create as many sidebars as you want.
+ * The sidebar is grouped by what a reader is trying to do, not by where files
+ * live: page URLs come from the file paths under docs/, so pages can move
+ * between sections here without breaking links.
+ *
+ * - Get started: install, first run, the ideas you need.
+ * - Guides: task walkthroughs, labelled as tasks.
+ * - Reference: one page per screen, form or feature, to look things up.
+ * - Help, then developer material last.
  */
+const doc = (id: string, label: string) => ({ type: 'doc' as const, id, label });
+
 const sidebars: SidebarsConfig = {
   tutorialSidebar: [
-    'intro',
+    doc('intro', 'Welcome'),
     {
       type: 'category',
-      label: 'Getting Started',
+      label: 'Get started',
       collapsed: false,
       items: [
         'getting-started/quickstart',
         'getting-started/beancount-basics',
         'getting-started/requirements',
         'getting-started/installation',
-        'getting-started/first-time-setup',
+        doc('getting-started/first-time-setup', 'Setup wizard'),
       ],
     },
     {
       type: 'category',
-      label: 'Adding Financial Data',
+      label: 'Guides',
       collapsed: false,
       items: [
-        'adding-data/using-plus-button',
-        'adding-data/quick-add',
-        'adding-data/editing-files',
-        'adding-data/adding-account-commodity',
-        'adding-data/adding-price-metadata',
-        'adding-data/importing-statements',
-        'adding-data/account-aliases',
+        doc('workflows/first-time-account-setup', 'Set up your accounts'),
+        doc('adding-data/importing-statements', 'Import a bank statement'),
+        doc('workflows/periodic-reconciliation', 'Reconcile your accounts'),
+        doc('workflows/tracking-subscriptions', 'Track subscriptions and bills'),
+        doc('workflows/loans-and-amortization', 'Track a loan'),
       ],
     },
     {
       type: 'category',
-      label: 'Dashboards',
+      label: 'Reference',
       collapsed: false,
       items: [
-        'dashboards/overview',
-        'dashboards/transactions',
-        'dashboards/journal',
-        'dashboards/accounts-balances',
-        'dashboards/income-statement',
-        'dashboards/commodities',
+        {
+          type: 'category',
+          label: 'Adding data',
+          items: [
+            doc('adding-data/using-plus-button', 'Add form (+ button)'),
+            doc('adding-data/quick-add', 'Quick add'),
+            doc('adding-data/editing-files', 'File editor'),
+            doc('adding-data/adding-account-commodity', 'Accounts and commodities'),
+            doc('adding-data/adding-price-metadata', 'Prices'),
+            doc('advanced/bean-price-support', 'Automatic price fetching'),
+            doc('adding-data/account-aliases', 'Account aliases'),
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Dashboard',
+          items: [
+            doc('dashboards/overview', 'Overview'),
+            doc('dashboards/transactions', 'Transactions'),
+            doc('dashboards/journal', 'Journal'),
+            doc('dashboards/accounts-balances', 'Accounts & Balances'),
+            doc('dashboards/income-statement', 'Income Statement'),
+            doc('dashboards/commodities', 'Commodities'),
+            doc('advanced/inter-tab-navigation', 'Jumping between tabs'),
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Snapshot sidebar',
+          items: [
+            doc('snapshot-view', 'Snapshot view'),
+            doc('reconciliation', 'Reconciliation'),
+            doc('upcoming-transactions', 'Upcoming transactions'),
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Queries in notes',
+          items: [
+            doc('queries/bql', 'BQL queries'),
+            doc('advanced/advanced-queries', 'Query recipes'),
+          ],
+        },
+        doc('advanced/beancount-syntax', 'Beancount syntax'),
+        'settings',
       ],
     },
-    'queries/bql',
     {
       type: 'category',
-      label: 'Snapshot View',
+      label: 'Help',
       collapsed: false,
-      items: [
-        'snapshot-view',
-        'reconciliation',
-        'upcoming-transactions',
-      ],
+      items: ['troubleshooting', 'changelog'],
     },
     {
       type: 'category',
-      label: 'Workflows',
-      collapsed: false,
-      items: [
-        'workflows/first-time-account-setup',
-        'workflows/loans-and-amortization',
-        'workflows/tracking-subscriptions',
-        'workflows/periodic-reconciliation',
-      ],
+      label: 'For developers',
+      items: [doc('plugin-api', 'Plugin API')],
     },
-    'plugin-api',
-    'settings',
-    {
-      type: 'category',
-      label: 'Advanced',
-      items: [
-        'advanced/beancount-syntax',
-        'advanced/advanced-queries',
-        'advanced/bean-price-support',
-        'advanced/inter-tab-navigation',
-      ],
-    },
-    'troubleshooting',
-    'changelog',
   ],
 };
 
