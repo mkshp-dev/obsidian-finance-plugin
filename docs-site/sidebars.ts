@@ -18,6 +18,8 @@ const sidebars: SidebarsConfig = {
       label: 'Getting Started',
       collapsed: false,
       items: [
+        'getting-started/quickstart',
+        'getting-started/beancount-basics',
         'getting-started/requirements',
         'getting-started/installation',
         'getting-started/first-time-setup',

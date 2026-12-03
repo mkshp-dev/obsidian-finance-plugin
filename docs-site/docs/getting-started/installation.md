@@ -6,8 +6,9 @@ sidebar_position: 2
 
 This guide covers how to install the **Beancount Ledger** plugin in your Obsidian vault. 
 
-> [!NOTE]
-> Before running the plugin, ensure you have set up Python and Beancount on your machine. See the [Requirements](./requirements.md) guide for details.
+:::note
+Before running the plugin, ensure you have set up Python and Beancount on your machine. See the [Requirements](./requirements.md) guide for details.
+:::
 
 ---
 

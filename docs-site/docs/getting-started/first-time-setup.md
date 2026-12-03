@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # First-Time Setup
 
-This guide walks you through the **3-step onboarding wizard** that appears when you first enable the plugin.
+This page explains each screen of the **3-step setup wizard** that opens when you first enable the plugin. Want the short version? See the [Quickstart](./quickstart.md).
 
 ## 🚀 Launching the Onboarding
 
@@ -157,62 +157,8 @@ After onboarding completes:
 
 ---
 
-## 🎓 Learning Path
+## Next steps
 
-### For New Beancount Users
-
-1. **Start with Demo Data**: Explore the sample ledger
-2. **Open Dashboard**: See your financial overview
-3. **Examine Transactions**: Look at the demo entries in the Journal tab
-4. **Try Editing**: Modify a demo transaction to understand the workflow
-5. **Learn BQL**: Execute some sample queries
-6. **Read Beancount Docs**: Visit [Beancount Documentation](https://beancount.github.io/docs/)
-
-### For Existing Beancount Users
-
-1. **Point to Your Ledger**: Use existing file option
-2. **Test Connection**: Ensure `bean-query` works
-3. **Explore Dashboard**: See your real data visualized
-4. **Try Features**: Test transaction editing, BQL queries
-5. **Consider Migration**: Optionally migrate to structured layout
-6. **Customize Settings**: Adjust to your preferences
-
----
-
-## 💡 Tips
-
-**Demo Data:**
-- Safe to experiment with - can't hurt your real finances
-- Delete the demo folder anytime: just remove `Finances/` folder
-- Great reference for Beancount syntax examples
-
-**File Paths:**
-- Use absolute paths for reliability
-- WSL users: use `wsl bean-query` command and Linux-style paths
-- Inside vault: plugin handles path conversion automatically
-
-**Structured Layout:**
-- Organized by directive type for better maintainability
-- Recommended for all ledgers, especially those with > 500 transactions
-- Easy to navigate and version control
-
----
-
-## 🆘 Troubleshooting Onboarding
-
-### Onboarding Modal Doesn't Appear
-- Check if onboarding is already completed in settings
-- Manually run: Command Palette → **"Beancount Ledger: Run setup/onboarding"**
-
-### File Path Invalid
-- Ensure the file exists and has `.beancount` extension
-- Check file permissions (readable by Obsidian)
-- For WSL: verify path format is correct
-
-### Bean-query Not Found
-- Install Beancount & beanquery: `pip install beancount beanquery`
-- Verify installation: `bean-query --version` in terminal
-- Set manual path in Connection settings or Step 1 manual command input if auto-detect fails
-- If using Flatpak, grant filesystem permission via `flatpak override --filesystem=...`
-
-For more help, see the [Troubleshooting Guide](../troubleshooting.md).
+- New to Beancount? Read [Beancount basics](./beancount-basics.md).
+- Moving from the demo to your real accounts: [Set up your accounts](../workflows/first-time-account-setup.md).
+- Something not working: see [Troubleshooting](../troubleshooting.md).
