@@ -1,26 +1,26 @@
 import { App, FuzzySuggestModal } from 'obsidian';
-import type { Completion } from '@codemirror/autocomplete';
+import type { SnippetDefinition } from '../../utils/snippets';
 
-export class SnippetSuggestModal extends FuzzySuggestModal<Completion> {
-    private items: Completion[];
-    private onSelect: (item: Completion) => void;
+export class SnippetSuggestModal extends FuzzySuggestModal<SnippetDefinition> {
+    private items: SnippetDefinition[];
+    private onSelect: (item: SnippetDefinition) => void;
 
-    constructor(app: App, items: Completion[], onSelect: (item: Completion) => void) {
+    constructor(app: App, items: SnippetDefinition[], onSelect: (item: SnippetDefinition) => void) {
         super(app);
         this.items = items;
         this.onSelect = onSelect;
         this.setPlaceholder("Search transaction snippet...");
     }
 
-    getItems(): Completion[] {
+    getItems(): SnippetDefinition[] {
         return this.items;
     }
 
-    getItemText(item: Completion): string {
-        return item.label;
+    getItemText(item: SnippetDefinition): string {
+        return item.name;
     }
 
-    onChooseItem(item: Completion, evt: MouseEvent | KeyboardEvent): void {
+    onChooseItem(item: SnippetDefinition, evt: MouseEvent | KeyboardEvent): void {
         this.onSelect(item);
     }
 }

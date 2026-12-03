@@ -3,10 +3,12 @@
 import { Plugin, Notice, TFile } from 'obsidian';
 import { BeancountSettingTab, type BeancountPluginSettings, DEFAULT_SETTINGS } from './settings';
 import type { Completion } from '@codemirror/autocomplete';
-import { parseSnippetsFile } from './lang/beancount-snippets';
+import { snippetCompletionsFor } from './lang/beancount-snippets';
+import { parseSnippetDefinitions, SNIPPETS_CHANGED_EVENT, type SnippetDefinition } from './utils/snippets';
 import { BeancountView, BEANCOUNT_VIEW_TYPE } from './ui/views/sidebar/sidebar-view';
 import { BeancountFileView, BEANCOUNT_FILE_VIEW_TYPE } from './ui/views/beancount-file-view';
 import { UnifiedTransactionModal } from './ui/modals/UnifiedTransactionModal';
+import { openQuickAdd } from './ui/modals/QuickAddModal';
 import { ImportModal } from './ui/modals/ImportModal';
 import { AccountAliasesModal } from './ui/modals/AccountAliasesModal';
 import { runQuery, type BQLFormat } from './utils/index';
@@ -38,7 +40,9 @@ export default class BeancountPlugin extends Plugin {
 	private bqlProcessor: BQLCodeBlockProcessor;
 	public inlineBqlProcessor: InlineBQLProcessor;
 
-	/** Cached user-defined transaction snippets. */
+	/** User-defined transaction snippets from snippets.beancount — set only via setSnippets(). */
+	public snippetDefinitions: SnippetDefinition[] = [];
+	/** The same snippets as editor autocomplete entries. */
 	public snippetCompletions: Completion[] = [];
 
 	/** Public API surface for inter-plugin access. */
@@ -127,6 +131,9 @@ export default class BeancountPlugin extends Plugin {
 		this.addRibbonIcon('plus-circle', 'Add transaction', () => {
 			new UnifiedTransactionModal(this.app, this, null, this.getDashboardRefreshCallback()).open();
 		});
+		this.addRibbonIcon('zap', 'Quick add transaction', () => {
+			openQuickAdd(this.app, this);
+		});
 		this.addRibbonIcon('layout-dashboard', 'Open Beancount dashboard', () => {
 			void this.activateView(UNIFIED_DASHBOARD_VIEW_TYPE, 'tab'); // Open the NEW view
 		});
@@ -136,6 +143,11 @@ export default class BeancountPlugin extends Plugin {
 			id: 'add-beancount-transaction',
 			name: 'Add Beancount transaction',
 			callback: () => { new UnifiedTransactionModal(this.app, this, null, this.getDashboardRefreshCallback()).open(); }
+		});
+		this.addCommand({
+			id: 'quick-add-transaction',
+			name: 'Quick add transaction from a snippet',
+			callback: () => { openQuickAdd(this.app, this); }
 		});
 		this.addCommand({
 			id: 'import-csv-statement',
@@ -243,7 +255,7 @@ export default class BeancountPlugin extends Plugin {
 				if (!this.settings.enableUserSnippets) return;
 				const folderName = this.settings.structuredFolderName || 'Finances';
 				if (file instanceof TFile && file.path === `${folderName}/snippets.beancount`) {
-					this.snippetCompletions = [];
+					this.setSnippets([]);
 				}
 			})
 		);
@@ -256,7 +268,7 @@ export default class BeancountPlugin extends Plugin {
 					if (file.path === snippetsPath) {
 						void this.loadSnippets();
 					} else if (oldPath === snippetsPath) {
-						this.snippetCompletions = [];
+						this.setSnippets([]);
 					}
 				}
 			})
@@ -266,23 +278,7 @@ export default class BeancountPlugin extends Plugin {
 		this.addCommand({
 			id: 'open-beancount-snippets',
 			name: 'Open Beancount snippets file',
-			callback: async () => {
-				const folderName = this.settings.structuredFolderName || 'Finances';
-				const snippetsFilePath = `${folderName}/snippets.beancount`;
-				const file = this.app.vault.getAbstractFileByPath(snippetsFilePath);
-				if (file && file instanceof TFile) {
-					await this.app.workspace.getLeaf(true).openFile(file);
-				} else {
-					// File does not exist yet; loadSnippets() will create it
-					await this.loadSnippets();
-					const createdFile = this.app.vault.getAbstractFileByPath(snippetsFilePath);
-					if (createdFile && createdFile instanceof TFile) {
-						await this.app.workspace.getLeaf(true).openFile(createdFile);
-					} else {
-						new Notice('Could not find or create snippets.beancount');
-					}
-				}
-			}
+			callback: () => { void this.openSnippetsFile(); }
 		});
 
 		this.addSettingTab(new BeancountSettingTab(this.app, this));
@@ -524,7 +520,7 @@ export default class BeancountPlugin extends Plugin {
 	 */
 	public async loadSnippets(): Promise<void> {
 		if (!this.settings.enableUserSnippets) {
-			this.snippetCompletions = [];
+			this.setSnippets([]);
 			return;
 		}
 
@@ -552,17 +548,40 @@ export default class BeancountPlugin extends Plugin {
 					await this.app.vault.createFolder(folderName);
 				}
 				await this.app.vault.create(snippetsFilePath, initialContent);
-				this.snippetCompletions = [];
+				this.setSnippets([]);
 				Logger.log('[Main] Created snippets.beancount with initial templates.');
 				return;
 			}
 
 			const content = await adapter.read(snippetsFilePath);
-			this.snippetCompletions = parseSnippetsFile(content);
-			Logger.log(`[Main] Loaded ${this.snippetCompletions.length} user snippet(s).`);
+			this.setSnippets(parseSnippetDefinitions(content));
+			Logger.log(`[Main] Loaded ${this.snippetDefinitions.length} user snippet(s).`);
 		} catch (error) {
 			Logger.error('[Main] Failed to load snippets:', error);
-			this.snippetCompletions = [];
+			this.setSnippets([]);
+		}
+	}
+
+	/** Replaces the loaded snippets and tells open views (sidebar Quick add) to redraw. */
+	public setSnippets(definitions: SnippetDefinition[]): void {
+		this.snippetDefinitions = definitions;
+		this.snippetCompletions = snippetCompletionsFor(definitions);
+		this.app.workspace.trigger(SNIPPETS_CHANGED_EVENT);
+	}
+
+	/** Opens snippets.beancount in a new tab, creating it first if needed. */
+	public async openSnippetsFile(): Promise<void> {
+		const folderName = this.settings.structuredFolderName || 'Finances';
+		const snippetsFilePath = `${folderName}/snippets.beancount`;
+		if (!(this.app.vault.getAbstractFileByPath(snippetsFilePath) instanceof TFile)) {
+			// loadSnippets() creates the file with a sample when it's missing.
+			await this.loadSnippets();
+		}
+		const file = this.app.vault.getAbstractFileByPath(snippetsFilePath);
+		if (file instanceof TFile) {
+			await this.app.workspace.getLeaf(true).openFile(file);
+		} else {
+			new Notice('Could not find or create snippets.beancount');
 		}
 	}
 }

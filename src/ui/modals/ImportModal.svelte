@@ -417,6 +417,7 @@
 		/>
 	{:else if step === 'mapping' && mapping && bounds}
 		<StepMapping
+			app={plugin.app}
 			{labels}
 			onStatementAccount={(account) => (statementAccount = account)}
 			{dataRows}

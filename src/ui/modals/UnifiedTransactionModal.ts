@@ -1,6 +1,7 @@
 // src/ui/modals/UnifiedTransactionModal.ts
 
 import { App, Modal, Notice } from 'obsidian';
+import type { SnippetDefinition } from '../../utils/snippets';
 import type BeancountPlugin from '../../main';
 import type { JournalTransaction, JournalEntry, JournalBalance, JournalNote } from '../../models/journal';
 // Import the component statically to avoid dynamic import delay
@@ -26,6 +27,12 @@ export interface EntryDataPayload {
     sql?: string;
 }
 
+/** What an add-mode modal opens with: the Balance tab for an account (Reconciliation's
+ * "Balance" action), or the transaction form filled from a snippet (sidebar Quick add). */
+export type TransactionModalPrefill =
+    | { tab: 'balance'; account: string }
+    | { tab: 'transaction'; snippet: SnippetDefinition };
+
 export class UnifiedTransactionModal extends Modal {
     plugin: BeancountPlugin;
     private component: SvelteComponent | null = null;
@@ -33,14 +40,14 @@ export class UnifiedTransactionModal extends Modal {
     private entry: JournalEntry | null;
     private mode: 'add' | 'edit';
     private onRefreshCallback?: () => Promise<void>; // Add refresh callback
-    private prefill?: { tab: 'balance'; account: string };
+    private prefill?: TransactionModalPrefill;
 
     constructor(
         app: App,
         plugin: BeancountPlugin,
         entryOrTransaction: JournalEntry | JournalTransaction | null = null,
         onRefresh?: () => Promise<void>, // Add optional refresh callback
-        prefill?: { tab: 'balance'; account: string } // Preselect a tab + account in add mode (e.g. "Balance" quick-action)
+        prefill?: TransactionModalPrefill // Add mode only: preselect the Balance tab for an account, or fill the form from a snippet
     ) {
         super(app);
         this.plugin = plugin;
@@ -106,7 +113,8 @@ export class UnifiedTransactionModal extends Modal {
                 operatingCurrency: this.plugin.settings.operatingCurrency,
                 plugin: this.plugin,
                 initialTab: this.prefill?.tab ?? null,
-                initialAccount: this.prefill?.account ?? null
+                initialAccount: this.prefill?.tab === 'balance' ? this.prefill.account : null,
+                initialSnippet: this.prefill?.tab === 'transaction' ? this.prefill.snippet : null
             }
         });
 

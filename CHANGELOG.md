@@ -7,11 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
+- **Quick add for frequent transactions** — A new ⚡ ribbon icon and "Quick add transaction" command open a searchable list of your transaction snippets: Enter adds one dated today, Shift+Enter opens it in the form to review first, and the API gains `addTransaction`, `listSnippets` and `addSnippetTransaction` ([#296](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/296)).
+
+- **Fixed: snippet dates** — Snippets inserted by autocomplete now use today's date even when Obsidian has been open since an earlier day.
+
+- **Fixed: transactions filed in the wrong period west of UTC** — A transaction dated on the 1st could be written to the previous month's (or year's) file in timezones behind UTC; the file is now chosen from the date as written.
+
+- **Import: formula suggestions** — Formula fields on the mapping page now suggest column names, functions, keywords and (in account fields) accounts as you type; Ctrl+Space shows all that fit.
+
+## 2.6.0 - 2026-11-05
+
 - **Settings in Obsidian's search** — On Obsidian 1.13 and later, the plugin's settings are built with Obsidian's settings API, so each one shows up in the settings search, and the six sections open as pages. Older Obsidian versions keep the tabbed layout.
+
 
 ## 2.5.1 - 2026-11-05
 
-- **Fixed: Plugin failed to load on Obsidian 1.15** — The settings tab's `getSettingDefinitions()` method clashed with a new built-in Obsidian method of the same name, which made enabling the plugin fail with `TypeError: n is not iterable`; it is now `getSettingMetadata()` ([#293](../../issues/293)).
+- **Fixed: Plugin failed to load on Obsidian 1.15** — The settings tab's `getSettingDefinitions()` method clashed with a new built-in Obsidian method of the same name, which made enabling the plugin fail with `TypeError: n is not iterable`; it is now `getSettingMetadata()` ([#293](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/293)).
 
 - **Fixed: Small editing glitches** — The reconcile-days field in account details no longer resets as you type, and its dropdown is no longer hidden behind the table header. Tags and links now accept `/` and `.`, and a tag or link typed without pressing Enter is kept when you save.
 
