@@ -151,7 +151,7 @@
                     id="priceMetadata"
                     type="text"
                     bind:value={priceMetadata}
-                    placeholder="yahoo/AAPL, USD, coinbase/BTC-USD..."
+                    placeholder="e.g. USD:yahoo/AAPL"
                 />
                 <button
                     on:click={testPrice}
@@ -164,7 +164,7 @@
             {#if priceTestResult}
                 <div class="test-result">{priceTestResult}</div>
             {/if}
-            <div class="hint">Price source for automated price fetching (e.g., yahoo/AAPL)</div>
+            <div class="hint">Where bean-price fetches prices from, as CURRENCY:source/TICKER (e.g., USD:yahoo/AAPL or USD:coinbase/BTC-USD)</div>
         </div>
 
         <div class="form-group full-width">

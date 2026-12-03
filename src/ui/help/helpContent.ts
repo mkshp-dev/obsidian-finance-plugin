@@ -99,7 +99,8 @@ export const HELP_TOPICS = {
 		title: 'Transactions',
 		summary: 'A sortable table of transactions filtered by account, date range, payee and tag.',
 		items: [
-			{ label: 'Filters', text: 'Account, From/To, Payee and Tag narrow the list. Apply them with Refresh.' },
+			{ label: 'Filters', text: 'Account, From/To, Payee and Tag narrow the list as you type. Account matches names that start with what you type, e.g. Expenses:Food.' },
+			{ label: 'Refresh', text: 'Re-reads your ledger, e.g. after editing files outside the dashboard.' },
 			{ label: 'Column headers', text: 'Click to sort. Click again to reverse.' },
 			{ label: 'Balance column', text: 'Shows a running balance only when a single account is selected.' },
 			{ label: 'Payee', text: 'Click to filter by that payee. Ctrl/Cmd+click opens it in the Journal.' },

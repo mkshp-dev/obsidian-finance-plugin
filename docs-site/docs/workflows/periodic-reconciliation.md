@@ -1,8 +1,9 @@
 ---
 sidebar_position: 4
+title: Reconcile your accounts
 ---
 
-# Periodic Reconciliation
+# Reconcile your accounts
 
 Reconciliation is the habit that keeps your ledger trustworthy — regularly checking that what Beancount thinks an account holds matches what your bank (or wallet, or brokerage) actually says. This page is the practical, "do this every month" version; for the full mechanics of the feature, see [Reconciliation](../reconciliation.md).
 
@@ -33,7 +34,7 @@ Pick a cadence — monthly, right before you'd consider "closing the books" for 
 ## 3. For each overdue account
 
 1. Pull up the real-world balance (your bank's app or statement).
-2. Click **Balance** on that row — it opens **+ → Balance tab** pre-filled with the account. Enter the real balance and save.
+2. Click **Balance** on that row — it opens **+ → Balance tab** pre-filled with the account. Enter the real balance and click **Add Balance**.
 3. If it passes, you're done with that account. If it shows **Failing**, something in your ledger doesn't match reality — time to investigate.
 
 ---
@@ -42,7 +43,7 @@ Pick a cadence — monthly, right before you'd consider "closing the books" for 
 
 Click the account name (plain click → **Transactions** tab, `Ctrl`/`Cmd`+click → **Journal** tab), both filtered to that account since your last successful reconciliation — see [Inter-Tab Navigation](../advanced/inter-tab-navigation.md). Look for the obvious culprits first: a transaction you forgot to enter, a duplicate, or a typo'd amount.
 
-Only reach for **Force reconcile** once you're confident the gap is genuine and unrecoverable (e.g. an old, untracked transaction you can't fully reconstruct) — it plugs the gap with a `pad` directive rather than explaining it. See [Reconciliation → Actions](../reconciliation.md#actions) for the full warning on when this is and isn't appropriate.
+Only reach for **Force reconcile** once you're confident the gap is genuine and unrecoverable (e.g. an old, untracked transaction you can't fully reconstruct) — it plugs the gap with a `pad` directive rather than explaining it. See [Reconciliation → Force reconcile](../reconciliation.md#force-reconcile) for the full warning on when this is and isn't appropriate.
 
 ---
 

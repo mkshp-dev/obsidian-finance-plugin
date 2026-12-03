@@ -29,7 +29,7 @@ export interface CommodityInfo {
     displayName?: string | null;
     /** Whether explicit price metadata exists for this commodity. */
     hasPriceMetadata: boolean;
-    /** The price metadata string (e.g. "yahoo/AAPL") if exists. */
+    /** The price metadata string (e.g. "USD:yahoo/AAPL") if exists. */
     priceMetadata?: string;
     /** Alias for priceMetadata (for compatibility). */
     pricemetadata?: string;
@@ -482,7 +482,7 @@ export class CommoditiesController {
      * Creates a new commodity directive in the Beancount file.
      * @param {string} symbol - The commodity symbol (e.g., BTC, AAPL).
      * @param {string} date - The date in YYYY-MM-DD format.
-     * @param {string} [priceMetadata] - Optional price metadata (e.g., "yahoo/AAPL", "USD").
+     * @param {string} [priceMetadata] - Optional price metadata (e.g., "USD:yahoo/AAPL").
      * @param {string} [logoUrl] - Optional logo URL.
      * @returns {Promise<{success: boolean, error?: string}>} The result of the operation.
      */

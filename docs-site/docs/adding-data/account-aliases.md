@@ -1,14 +1,15 @@
 ---
 sidebar_position: 6
+title: Account aliases
 ---
 
-# Account Aliases
+# Account aliases
 
 An **alias** is a word or phrase from your bank statements that points to an account in your ledger, like `Uber` for `Expenses:Transport` or `CRED Club` for `Liabilities:CreditCard`. When you [import a statement](./importing-statements.md), `ACCOUNT WHERE` and `ALIAS WHERE` formulas look for these aliases in each row's text to choose its account.
 
 ---
 
-## 📝 How Aliases Are Stored
+## How aliases are stored
 
 Aliases are plain Beancount metadata on the account's `open` directive, separated by `|`:
 
@@ -26,11 +27,14 @@ You can edit the `aliases:` line by hand, or use the window below.
 
 ---
 
-## 🗂️ Managing Aliases
+## Manage aliases
 
 Run **"Beancount Ledger: Manage account aliases"** from the Command Palette (`Ctrl/Cmd + P`), or click **Manage aliases** on the **Aliases** tab of the importer's mapping page.
 
 The **Account aliases** window lists every open account with its aliases:
+
+![The Account aliases window](/img/account-aliases-window.png)
+
 
 *   **Search** finds accounts by name or alias; **Only accounts with aliases** hides the rest.
 *   **Add** an alias by typing it in the account's **+ alias** box and pressing `Enter`.

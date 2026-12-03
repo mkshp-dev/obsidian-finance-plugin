@@ -3,13 +3,13 @@
 ![Plugin Logo](logo.png)
 
 [![CI Check](https://github.com/mkshp-dev/obsidian-finance-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/mkshp-dev/obsidian-finance-plugin/actions/workflows/ci.yml)
-[![Docs Portal](https://img.shields.io/badge/docs-docusaurus-blue.svg)](https://mkshp-dev.github.io/obsidian-finance-plugin/)
+[![Docs Portal](https://img.shields.io/badge/docs-docusaurus-blue.svg)](https://docs.mkshp.dev/obsidian-finance-plugin/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Obsidian Plugin](https://img.shields.io/badge/Obsidian-v1.7.2+-purple.svg)](https://obsidian.md)
 
-A comprehensive Beancount integration for [Obsidian](https://obsidian.md) that transforms your vault into a powerful plain-text accounting dashboard.
+Track your money in plain text files, right inside [Obsidian](https://obsidian.md). See your net worth, spending and budgets on a dashboard. Add transactions from a form, import bank statements, and drop live numbers into your notes. Built on [Beancount](https://beancount.github.io/).
 
-📘 **[Full Documentation Portal](https://mkshp-dev.github.io/obsidian-finance-plugin/)** — Read the complete guide for features, configuration, and usage.
+📘 **[Documentation](https://docs.mkshp.dev/obsidian-finance-plugin/)** · 🚀 **[Quickstart](https://docs.mkshp.dev/obsidian-finance-plugin/getting-started/quickstart)**: a working dashboard with sample data in about 10 minutes.
 
 ---
 
@@ -17,8 +17,10 @@ A comprehensive Beancount integration for [Obsidian](https://obsidian.md) that t
 
 *   **📊 Unified Dashboard** — Overview, Transactions, Journal, Accounts & Balances, Income Statement, and Commodities tabs, all backed by live Beancount Query Language (BQL).
 *   **💸 Transaction Management** — Add transactions, balance assertions, and notes through a friendly modal instead of hand-writing plain text.
+*   **🎯 Budgets & Savings Goals** — Set spending limits per category (with optional roll-over) and track progress toward savings targets on the Overview tab.
+*   **🔍 Live Queries in Notes** — Write BQL in a `bql` code block or inline (`` `bql:…` ``) and the current figures appear in your note.
 *   **🏦 Bank Statement Import** *(experimental)* — Import a bank's CSV export as transactions: map its columns once per bank with formulas and account aliases, then review every row (duplicates, missing pieces, statement balances) before anything is written. Manage the aliases with the **Manage account aliases** command.
-*   **📅 Scheduled & Recurring Transactions** — Define one-time or repeating transactions (rent, subscriptions, insurance) from the Snapshot sidebar. Click Refresh to see what's due — including every occurrence a schedule has fallen behind on — and Insert, Skip, or Hold each one individually.
+*   **📅 Scheduled & Recurring Transactions** — Define one-time or repeating transactions (rent, subscriptions, insurance) from the Snapshot sidebar. Click **Process dues** to see what's due — including every occurrence a schedule has fallen behind on — and add, skip, or hold each one individually.
 *   **✅ Reconciliation Tracking** — Assign a reconciliation interval to any account and get an at-a-glance overdue/up-to-date summary in the Snapshot sidebar.
 *   **🪙 Bean Price Integration** — Automated market value updates for stocks, mutual funds, ETFs, and cryptocurrencies.
 *   **📁 Structured Layout** — Automatically split large journals into clean, organized files (accounts, prices, transactions by year, and more).
@@ -26,7 +28,7 @@ A comprehensive Beancount integration for [Obsidian](https://obsidian.md) that t
 *   **⚡ User Snippets & Quick Add** — Define your own transaction snippets in `snippets.beancount`, autocomplete them in the editor, or add them in a couple of keystrokes with Quick add (ribbon ⚡ or command).
 *   **🔒 Privacy First** — Fully local; your financial data never leaves your device.
 
-See the [Documentation Portal](https://mkshp-dev.github.io/obsidian-finance-plugin/) for the complete feature list and usage guides.
+See the [Documentation Portal](https://docs.mkshp.dev/obsidian-finance-plugin/) for the complete feature list and usage guides.
 
 ---
 
@@ -36,13 +38,13 @@ See the [Documentation Portal](https://mkshp-dev.github.io/obsidian-finance-plug
 
 This plugin integrates with your existing Beancount setup:
 
-1. **Python 3.8+**
+1. **Python 3.9+**
 2. **Beancount v3+**: Install via `pip install beancount`
 3. **bean-query**: Command-line tool for querying Beancount files (`pip install beanquery`)
 4. **bean-price** *(optional)*: For automatic commodity price fetching (`pip install beanprice`)
 5. **WSL Support** *(optional)*: Full compatibility for Windows users running Beancount in WSL
 
-> **Note:** `bean-query` and `bean-price` are separate packages from Beancount itself and require their own `pip install` commands. See the [Requirements Documentation](https://mkshp-dev.github.io/obsidian-finance-plugin/getting-started/requirements) for more details.
+> **Note:** `bean-query` and `bean-price` are separate packages from Beancount itself and require their own `pip install` commands. See the [Requirements Documentation](https://docs.mkshp.dev/obsidian-finance-plugin/getting-started/requirements) for more details.
 
 ---
 
@@ -71,7 +73,6 @@ For beta testers who want to try the latest development version:
    - Open Command Palette (`Ctrl/Cmd + P`)
    - Run: "BRAT: Add a beta plugin for testing"
    - Enter repository: `mkshp-dev/obsidian-finance-plugin`
-   - Select branch: `dev` (or `master` for stable)
 
 3. **Enable Plugin**:
    - Go to Settings → Community Plugins
@@ -87,17 +88,17 @@ BRAT will automatically check for updates and notify you of new versions. This i
 
 Beancount Ledger is a local-first plugin. It does not send ledger data, account names, query results, or prices to a project server.
 
-| Access | Current use | Direction |
+| Access | Current use | Notes |
 |---|---|---|
-| Vault file access | Reads/writes Beancount files stored inside the current Obsidian vault, including generated `prices.beancount` output. | All file I/O operations (reading, writing, backups, migration) are fully migrated to use the Obsidian Vault API. |
-| Filesystem access (`fs`) | None. Direct filesystem access via the Node.js `fs` module has been completely eliminated from the codebase. | Eliminated. Resolves community-plugin security warnings regarding direct filesystem access. |
+| Vault file access | Reads/writes Beancount files stored inside the current Obsidian vault, including generated `prices.beancount` output. | All file reads and writes (including backups and migration) go through the Obsidian Vault API. |
+| Filesystem access (`fs`) | None. | The plugin does not use the Node.js `fs` module. |
 | Shell execution (`child_process`) | Runs local Beancount tools such as `bean-query`, `bean-check`, and `bean-price`. | Required to run the local Python packages (`beancount`, `beanquery`, `beanprice`). These CLI commands are executed safely via parameterized `spawn` calls bypassing the shell, and all user input is strictly whitelisted and sanitized to eliminate shell injection vulnerabilities. |
 | Vault enumeration | Finds configured BQL/template files in the vault. | Required for plugin features. |
 | Clipboard access | Copies query results or transaction text when the user clicks a copy action. | User-initiated only. |
 
 ### Vault-only ledger requirement
 
-For compatibility with Obsidian community plugin reviews and security standards, the plugin strictly requires your main ledger and included Beancount files to live inside the current vault. If your ledger currently lives outside the vault, move it into the vault and update the plugin settings to point to the vault-local file. The plugin strictly uses vault-local file access using the Obsidian Vault API, and direct filesystem writes outside the vault are not supported.
+For compatibility with Obsidian community plugin reviews and security standards, the plugin strictly requires your main ledger and included Beancount files to live inside the current vault. If your ledger currently lives outside the vault, move it into the vault, then run the setup wizard (**Beancount Ledger: Run setup/onboarding**) and choose **Use My Existing Ledger**. The plugin strictly uses vault-local file access using the Obsidian Vault API, and direct filesystem writes outside the vault are not supported.
 
 ### Security and Command Execution
 

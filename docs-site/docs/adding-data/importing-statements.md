@@ -1,14 +1,50 @@
 ---
 sidebar_position: 5
+title: Import a bank statement
 ---
 
-# Importing CSV Bank Statements (Experimental)
+# Import a bank statement
 
 :::warning Experimental
 Statement import is experimental: it may change, and its saved mapping profiles may need redoing after an update. Keep backups of your ledger (the plugin's **Create backups** setting is on by default) and check what it adds.
 :::
 
 The **Import CSV statement (experimental)** command turns a statement downloaded from your bank or card provider into transactions in your ledger. You describe once how that bank's file is laid out and how its rows become transactions; the plugin saves this as a **mapping profile** and reuses it for that bank's next statement.
+
+---
+
+## Your first import
+
+Say your bank's CSV export looks like this:
+
+```csv
+Date,Description,Amount,Balance
+03/02/2026,UBER *TRIP,-14.20,1985.80
+04/02/2026,SALARY ACME LTD,2500.00,4485.80
+```
+
+1. **Save the file in your vault** and run **Beancount Ledger: Import CSV statement (experimental)**. Pick the file. Leave **Mapping profile** on **None**.
+2. **Check the rows and columns.** The header and transaction rows should already be highlighted. Set **Date** to day-month-year. Set **Statement account** to your bank account, e.g. `Assets:Checking`.
+3. **Fill in the mapping.** It works like the Add form. Typing `=` takes a value from the file instead of using the same text for every row:
+
+   | Field | Enter |
+   |---|---|
+   | Date | `=FORMAT_DATE({{Date}}, "YYYY-MM-DD")` |
+   | Narration | `={{Description}}` |
+   | Posting 1 amount | `={{Amount}}`, currency `USD` |
+   | Posting 2 account | `=ACCOUNT WHERE {{Description}} CONTAINS ALIAS ELSE "Expenses:Uncategorized"` |
+   | Posting 2 amount | leave empty |
+
+   Posting 2 uses [aliases](./account-aliases.md) to choose the account: if `Expenses:Transport` has the alias `Uber`, the first row goes there. Anything without a matching alias lands in `Expenses:Uncategorized` for you to sort out. Open that account first if you don't have it.
+
+   ![The mapping page, with formulas and a preview](/img/import-mapping.png)
+
+4. **Click Apply mapping.** This also saves the mapping as a profile for next time.
+5. **Review.** Click any row to fix it, untick anything you don't want, then click **Import N transactions**.
+
+**Next month**, pick the same **Mapping profile** on the first page and the setup comes back filled in. Rows you've already imported are spotted and left unticked.
+
+The rest of this page goes through each step in detail.
 
 ---
 
@@ -112,6 +148,8 @@ The preview shows one transaction at a time; use the ‹ › arrows to step thro
 ---
 
 ## 4. Review
+
+![The review page, listing each row with its status](/img/import-review.png)
 
 The review lists every row with its date, description, amount, account and a **Status**:
 

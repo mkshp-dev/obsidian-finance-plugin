@@ -1,8 +1,9 @@
 ---
 sidebar_position: 2
+title: Track a loan
 ---
 
-# Loans and Amortization
+# Track a loan
 
 Beancount (and this plugin) doesn't calculate amortization schedules for you — there's no built-in mortgage/loan calculator. What it's good at is recording the principal/interest split of each payment accurately, once you know what that split is, and keeping the running balance verifiably correct via reconciliation. This page covers that workflow.
 
@@ -33,7 +34,7 @@ Use **+ → Transaction tab** to enter this — see [Using the + Button](../addi
 
 ## 3. Record each payment, split by principal and interest
 
-Every payment reduces the liability (principal) *and* records an expense (interest). A useful trick: fill in the two amounts you know for certain — the total payment leaving your checking account, and the interest amount from your statement — and **leave the liability posting's amount blank**. The plugin's auto-balance feature (see [Postings](../adding-data/using-plus-button.md#1-transaction-tab)) computes the exact principal portion for you:
+Every payment reduces the liability (principal) *and* records an expense (interest). A useful trick: fill in the two amounts you know for certain — the total payment leaving your checking account, and the interest amount from your statement — and **leave the liability posting's amount blank**. The plugin's auto-balance feature (see [Record a purchase](../adding-data/using-plus-button.md#record-a-purchase)) computes the exact principal portion for you:
 
 ```beancount
 2026-02-01 * "Car loan payment"
@@ -48,9 +49,9 @@ This is more reliable than typing the principal figure by hand, since it can't d
 
 ## 4. Set up a reminder (with a caveat)
 
-You can add this as a recurring schedule in the [Upcoming Transactions](../upcoming-transactions.md) tab (Monthly frequency) so you're reminded when a payment is due. **Caveat:** most loans have a slightly different interest/principal split every period as the balance amortizes, so treat the scheduled postings as a starting template — before you click **Insert**, edit the amount to match that period's actual interest figure from your statement, and leave the liability posting blank as above so it auto-balances correctly.
+You can add this as a recurring schedule in the [Upcoming Transactions](../upcoming-transactions.md) tab (Monthly frequency) so you're reminded when a payment is due. **Caveat:** most loans have a slightly different interest/principal split every period as the balance amortizes, so treat the scheduled postings as a starting template. Leave the liability posting blank in the schedule so it auto-balances. After you add each payment through **Process dues**, open it from the [Journal](../dashboards/journal.md) with **✏️** and change the interest to that period's figure from your statement; the principal adjusts on its own.
 
-For an interest rate that never changes and a fixed payment, the drift period-to-period is usually small enough that reviewing before each insert takes seconds.
+With a fixed rate and a fixed payment, the change from one period to the next is small, so this check only takes a few seconds.
 
 ---
 

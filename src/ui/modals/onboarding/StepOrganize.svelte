@@ -25,8 +25,8 @@
 
 {#if !beanQueryValid}
 	<div class="onboarding-warning-callout">
-		<strong>⚠️ bean-query not configured</strong> — Dashboard features won't work until it's set up in Settings → Connection.
-		You can still create the folder structure with demo data now.
+		<strong>⚠️ bean-query not configured</strong> — Setting up your ledger needs bean-query, for demo data too.
+		Go back to connect it, or set it up later in Settings → Connection and run the setup wizard again.
 	</div>
 {/if}
 

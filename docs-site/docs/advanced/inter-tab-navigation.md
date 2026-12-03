@@ -1,8 +1,9 @@
 ---
 sidebar_position: 4
+title: Jumping between tabs
 ---
 
-# Inter-Tab Navigation
+# Jumping between tabs
 
 Most numbers, account names, tags, and date ranges shown across the dashboard — and in the [Snapshot sidebar](../snapshot-view.md) — are clickable. Instead of re-typing filters by hand, click a value to jump straight to a pre-filtered view of the underlying entries.
 
@@ -31,7 +32,7 @@ Use Transactions when you want the flat, sortable table view. Use Journal (via C
 | Overview Tab | Budget/Target card `→ View` button and account chip | Account + the **current cycle's** date range (e.g. this month, for a monthly budget) |
 | Income Statement | Trend chart column (month/week bar) | That date range |
 | Income Statement | Leaf account row in the Income/Expenses table | Account |
-| Balance Sheet | Leaf account row in the Assets/Liabilities/Equity tables | Account |
+| Accounts & Balances | Leaf account row in the Assets/Liabilities/Equity tables | Account |
 | Snapshot sidebar → Reconciliation | Account row | Account + date range starting from that account's last successful `balance` directive |
 
 ---
@@ -40,11 +41,11 @@ Use Transactions when you want the flat, sortable table view. Use Journal (via C
 
 A few clickables intentionally don't follow the plain rule above:
 
-### Category header rows (Balance Sheet & Income Statement tables)
+### Category header rows (Accounts & Balances and Income Statement tables)
 Clicking a **category** row (e.g. "Assets", "Expenses") toggles collapse/expand — it does not navigate. `Ctrl`/`Cmd`+click on a category header **jumps straight to Transactions** for that whole account subtree, skipping the Journal option. This keeps the collapse gesture unambiguous: plain click always means "fold this section," never "leave the page."
 
-### Sunburst charts (Balance Sheet & Income Statement)
-Plain click drills into the clicked segment's sub-accounts, the same as before this feature existed. `Ctrl`/`Cmd`+click jumps to the Transactions tab for that segment's account — there's no Journal route here, since the plain click is already spoken for by drilling.
+### Sunburst and Icicle charts (Accounts & Balances and Income Statement)
+Plain click zooms into the clicked segment's sub-accounts. `Ctrl`/`Cmd`+click jumps to the Transactions tab for that segment's account — there's no Journal route here, since the plain click is already spoken for by drilling.
 
 ### Payee cross-links
 Two single-purpose, one-way links exist independently of the rule above:
@@ -52,12 +53,12 @@ Two single-purpose, one-way links exist independently of the rule above:
 * **Transactions table payee cell** → click filters the Transactions table itself by that payee (in place); `Ctrl`/`Cmd`+click jumps to the Journal tab filtered by the same payee.
 
 ### Snapshot sidebar → Errors
-Each validation error is clickable, but it doesn't navigate the dashboard at all — it opens the error's source file directly in the editor and jumps to the exact line. See [Snapshot View](../snapshot-view.md) for details.
+Each validation error is clickable, but it doesn't navigate the dashboard at all — it opens the error's source file directly in the editor and jumps to the exact line. See [Snapshot sidebar](../snapshot-view.md#fix-an-error) for details.
 
 ---
 
 ## 💡 Tips
 
-* If a click seems to do nothing, check whether you're on a category header row or a Sunburst arc with children — plain click there drills/collapses by design; hold `Ctrl`/`Cmd` to navigate instead.
+* If a click seems to do nothing, check whether you're on a category header row or a chart segment with children — plain click there drills/collapses by design; hold `Ctrl`/`Cmd` to navigate instead.
 * Navigating to a tab that's already open updates its filters in place — no need to switch away and back.
 * If the dashboard isn't open yet, navigating from the Snapshot sidebar's Reconciliation tab will open it for you.

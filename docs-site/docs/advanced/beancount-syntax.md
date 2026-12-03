@@ -1,12 +1,15 @@
 ---
 sidebar_position: 1
+title: Beancount syntax
 ---
 
-# Beancount Transaction Syntax
+# Beancount syntax
 
 ## 📝 Overview
 
-While the Unified Transaction Modal simplifies data entry through a friendly interface, understanding the underlying Beancount plain-text syntax is valuable for:
+New to Beancount? Read [Beancount basics](../getting-started/beancount-basics.md) first. This page is the detailed reference for writing transactions by hand.
+
+While the [Add form](../adding-data/using-plus-button.md) lets you enter transactions without writing text, understanding the underlying Beancount plain-text syntax is valuable for:
 
 - **Direct file editing** in your preferred text editor.
 - **Power-user workflows** with scripts and automation.

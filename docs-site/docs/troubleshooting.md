@@ -1,109 +1,117 @@
 ---
 sidebar_position: 10
+title: Troubleshooting
 ---
 
 # Troubleshooting
 
-This guide addresses common issues with connectivity, queries, and data display.
+Find your symptom below. If it isn't here, see [Getting help](#getting-help) at the bottom.
 
 ---
 
-## 🔌 Connection Issues
+## Setup and connection
 
-### "bean-query: command not found"
-*   **Cause**: The plugin cannot find `bean-query` in your system's PATH. Note that `bean-query` is **not** included with Beancount and must be installed separately.
-*   **Solution**: 
-    1.  Install beanquery: `pip install beanquery` (see [Requirements](./getting-started/requirements.md)).
-    2.  Go to **Settings → Beancount Ledger → Connection**.
-    3.  If auto-detection fails, manually enter the absolute path to `bean-query`:
-        *   Windows: `C:\Users\<YourUsername>\AppData\Local\Programs\Python\Python3X\Scripts\bean-query.exe`
-        *   macOS/Linux: `/usr/local/bin/bean-query` or `~/.local/bin/bean-query`
-        *   WSL: `wsl bean-query`
-    4.  Click **Verify** next to the command field to confirm it works.
+### "bean-query: command not found", or the setup wizard can't find it
 
-### Beancount 2 is installed {#beancount-v2}
-*   **Symptom**: The plugin shows *"Beancount 3 required"* at startup or in the setup wizard, or queries fail with confusing errors.
-*   **Cause**: Beancount 2 is still installed. The plugin needs **Beancount 3** and the separate `beanquery` package; Beancount 2's bundled `bean-query` is not compatible.
-*   **Solution**:
-    1.  Upgrade both packages: `pip install -U beancount beanquery` (use the same Python/pip, venv, or WSL environment that provides your `bean-query`).
-    2.  Check with `bean-query --version` — it should report the `beanquery` version, not `Beancount 2.x`.
-    3.  If you used `python -m beancount.query`, change the command in **Settings → Connection** to `bean-query` (or `python -m beanquery`).
-    4.  Restart Obsidian or click **Re-detect** in the setup wizard.
+`bean-query` comes in its own package, separate from Beancount, so it's often missing.
 
-### "File not found" errors
-*   **Cause**: The Beancount file path in settings is incorrect or the file doesn't exist.
-*   **Solution**: Verify your **Beancount File Path** in **Settings → Connection**:
-    *   Windows: `C:\Users\YourName\Documents\finances.beancount`
-    *   macOS/Linux: `/home/username/finances.beancount`
-    *   WSL: `/mnt/c/Users/YourName/Documents/finances.beancount` (Linux-style path)
-*   **Test**: Check the file status indicator at the top of the [Snapshot sidebar](./snapshot-view.md) — it runs `bean-check` and shows ✅ or the specific errors.
+1. Install it: `pip install beancount beanquery`. See [Requirements](./getting-started/requirements.md) for each system.
+2. In a terminal, run `bean-query --version` to check it works.
+3. In **Settings → Connection**, click **Edit** next to the Bean Query command, enter `bean-query` or its full path, and click **Verify**:
+   - **Windows:** find the path with `Get-Command bean-query` in PowerShell, e.g. `C:\Users\<you>\AppData\Roaming\Python\Python313\Scripts\bean-query.exe`
+   - **macOS / Linux:** find it with `which bean-query`, e.g. `/Users/<you>/.local/bin/bean-query`
+   - **WSL:** `wsl bean-query`
 
-### WSL Path Errors
-*   **Symptom**: Commands work but file operations fail on Windows when using WSL.
-*   **Cause**: Path format mismatch between Windows and WSL.
-*   **Solution**:
-    *   If your Beancount file is in Windows, use the WSL path format: `/mnt/c/Users/YourName/...`
-    *   The plugin automatically converts paths when executing commands.
-    *   Verify in **Settings → Connection** that "🐧 WSL Environment" is detected.
+On macOS, Obsidian doesn't see the `PATH` from your shell setup, so you usually need the full path. On Linux with Flatpak or Snap, see the extra steps in [Requirements](./getting-started/requirements.md).
 
-### Python Not Found
-*   **Symptom**: All Beancount commands fail.
-*   **Cause**: Python is not installed or not in your PATH.
-*   **Solution**:
-    1.  Verify Python 3.8+ is installed: `python --version` or `python3 --version` in terminal.
-    2.  If not installed, download from [python.org](https://python.org) or use your OS package manager.
-    3.  After installing, restart Obsidian so the plugin can auto-detect Python.
+### "Beancount 3 required" {#beancount-v2}
+
+You have Beancount 2, whose built-in `bean-query` doesn't work with the plugin.
+
+1. Upgrade both packages: `pip install -U beancount beanquery`. Use the same Python, virtual environment or WSL setup that provides your `bean-query`.
+2. Check: `bean-query --version` should show the `beanquery` version, not `Beancount 2.x`.
+3. If your command in **Settings → Connection** is `python -m beancount.query`, change it to `bean-query`.
+4. Restart Obsidian, or click **Re-detect** in the setup wizard.
+
+### Python not found
+
+Install Python 3.9 or newer from [python.org](https://www.python.org/downloads/) or your system's package manager. On Windows, tick **Add Python.exe to PATH** in the installer. Restart Obsidian afterwards.
+
+### Works on Windows, but files fail with WSL
+
+Keep your vault where WSL can reach it (under `C:\` it appears as `/mnt/c/...`), and use `wsl bean-query` as the command. **Settings → Connection → System Information** shows whether WSL was detected.
 
 ---
 
-## 📊 Query Issues
+## Ledger errors
 
-### "Error: Invalid Query"
-*   **Syntax Error**: Check for typos in your BQL query.
-    *   Strings must use single quotes: `'Expenses'` not `"Expenses"`.
-    *   Regex patterns use tilde: `account ~ '^Assets'` not `account = '^Assets'`.
-    *   SQL keywords must be uppercase: `SELECT`, `WHERE`, `GROUP BY`.
-*   **Test**: Try a simple query first: `SELECT account`.
+### The Snapshot sidebar shows errors, or the dashboard is empty
 
-### Empty Results
-*   **Date Format**: Ensure dates are `YYYY-MM-DD` format (ISO 8601).
-    *   ✅ Correct: `date >= 2026-01-01`
-    *   ❌ Wrong: `date >= 01/01/2026`
-*   **Currency Conversion**: `convert()` functions return 0 if no price data exists for that date.
-    *   Solution: Add price directives to your ledger or check the date range (see [Adding Price Metadata](./adding-data/adding-price-metadata.md)).
+The dashboard can't read a ledger that has errors. Open the **Errors** tab in the [Snapshot sidebar](./snapshot-view.md) and click an error to jump to its line. The most common ones:
 
-### Slow Query Performance
-*   **Large Ledgers**: Queries on large files (>10k transactions) may run slowly.
-*   **Solutions**:
-    1.  Reduce date ranges in queries: `WHERE date >= 2026-01-01`.
-    2.  Lower **Max Transaction Results** in **Settings → Performance**.
-    3.  Use more specific `WHERE` clauses to reduce result sets.
+| Error says | Fix |
+|---|---|
+| Invalid reference to unknown account | Open the account first (**Open Account** on the [Accounts & Balances tab](./dashboards/accounts-balances.md#open-an-account)), or fix its spelling. |
+| Transaction does not balance | The amounts don't add up to zero. Check the signs, or leave one amount empty. |
+| Balance failed | A balance check doesn't match. Find the missing or wrong transaction; see [Reconciliation](./reconciliation.md#when-a-check-fails). |
+
+### "File not found"
+
+The plugin reads `ledger.beancount` in your ledger folder. **Settings → File organization → Main ledger file path** shows which file it expects. If you moved or renamed the folder outside Obsidian, set **Folder name** to match, or run **Beancount Ledger: Run setup/onboarding** again.
 
 ---
 
-## 📉 Data Display
+## Numbers look wrong
 
-### Liabilities Show as Positive Numbers?
-*   **This is intentional!** Beancount stores Liabilities as negative numbers internally. The plugin uses `neg()` in its BQL query to flip the sign, so outstanding debt displays as a positive number (normal debt) and a credit or overpayment displays as negative.
+### Investments or foreign cash are missing from Total Balance
 
-### Missing Charts
-*   **Requirement**: Charts require at least 2 data points (typically 2 months of history) to render a line.
-*   **Solution**: Ensure your ledger has transactions spanning multiple months.
+Only holdings with a price in your operating currency can be counted. Check the [Commodities tab](./dashboards/commodities.md): anything showing **No data** or an old date needs a price. See [Prices](./adding-data/adding-price-metadata.md).
+
+### Liabilities show as positive numbers
+
+That's intentional. Beancount stores what you owe as negative numbers, and the plugin flips them so a debt reads as a positive amount owed. A negative liability means you've overpaid, e.g. a credit on your card. See [Beancount basics](./getting-started/beancount-basics.md#3-plus-and-minus-signs).
+
+### Income Statement totals look too big
+
+They cover your whole ledger, not this month. For one period, use the [Overview tab](./dashboards/overview.md)'s Period menu.
+
+### A chart is empty
+
+Trend charts need at least two months (or weeks) of transactions to draw a line.
 
 ---
 
-## 🛠 Debug Mode
+## Queries in notes
 
-For detailed troubleshooting:
-1.  **Enable Debug Mode**: **Settings → General → Debug Mode** (toggle on).
-2.  **Open Console**: Press `Ctrl+Shift+I` (Windows/Linux) or `Cmd+Option+I` (macOS).
-3.  **Filter Logs**: Search for `[Beancount]` in the console.
+### A query shows an error
+
+- **Dates** must be written `2026-01-01`. `date >= 01/01/2026` fails.
+- **Matching part of a name** needs `~`: `account ~ '^Assets'`. Using `=` with a pattern runs but returns nothing, because `=` looks for an exact name.
+- Start simple, e.g. `SELECT account GROUP BY account`, and build up from there.
+
+### A query returns nothing
+
+- Check account names. With `=`, the name must match exactly, capitals included. `~` ignores case.
+- Check the date range covers your transactions.
+
+### convert() shows shares instead of money
+
+`convert(sum(position), 'USD')` leaves anything without a price as it is, e.g. `2 AAPL`. Add a price for it; see [Prices](./adding-data/adding-price-metadata.md).
+
+### Queries are slow
+
+On very large ledgers, narrow queries with a date range (`WHERE date >= 2026-01-01`) and more specific conditions. For the dashboard, lower **Max transaction results** in **Settings → Performance**.
 
 ---
 
-## 🆘 Getting Help
+## Getting help
 
-If you're still stuck:
-1.  **Check Documentation**: Review the [Installation Guide](./getting-started/installation.md) and [Settings](./settings.md) docs.
-2.  **GitHub Issues**: Search existing issues at [GitHub Issues](https://github.com/mkshp-dev/obsidian-finance-plugin/issues).
-3.  **Create Issue**: Include your OS, Python version, Beancount version, and debug console logs.
+1. **Turn on debug logs:** **Settings → General → Debug mode**. Open the developer console (`Ctrl+Shift+I`, or `Cmd+Option+I` on macOS) and look for lines starting with `[Beancount]`.
+2. **Search existing issues** on [GitHub](https://github.com/mkshp-dev/obsidian-finance-plugin/issues), or ask in [Discussions](https://github.com/mkshp-dev/obsidian-finance-plugin/discussions).
+3. **Open a new issue** with:
+   - your operating system
+   - your Beancount and beanquery versions (`bean-query --version`)
+   - the error message
+   - the debug log
+
+   Remove any personal amounts or account names first.

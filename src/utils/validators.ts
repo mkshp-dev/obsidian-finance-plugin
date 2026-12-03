@@ -11,7 +11,7 @@ import { splitCommandLine } from './execSafe';
  * Validates a price source by executing bean-price command.
  *
  * @param {BeancountPlugin} plugin         - The plugin instance (for settings).
- * @param {string}          priceMetadata  - Price source string (e.g. "yahoo/AAPL").
+ * @param {string}          priceMetadata  - Price source string, CCY:module/SYMBOL (e.g. "USD:yahoo/AAPL").
  */
 export async function validatePriceSource(
     plugin: BeancountPlugin,
@@ -33,10 +33,12 @@ export async function validatePriceSource(
     }
 
     const source = priceMetadata.trim();
-    // Sanitize source input to prevent shell/command injection
-    const sourceRegex = /^[a-zA-Z0-9_\-/.:]+$/;
+    // Sanitize source input to prevent shell/command injection. '=' appears in Yahoo FX
+    // tickers (USD:yahoo/EURUSD=X) and '^' marks an inverted rate in bean-price's syntax;
+    // both are safe because the command is spawned without a shell.
+    const sourceRegex = /^[a-zA-Z0-9_\-/.:=^]+$/;
     if (!sourceRegex.test(source)) {
-        return { success: false, error: 'Invalid characters in price metadata. Price metadata must only contain alphanumeric characters, underscores, hyphens, slashes, dots, and colons.' };
+        return { success: false, error: 'Invalid characters in price metadata. Price metadata must only contain letters, digits, and _ - / . : = ^' };
     }
     const [command, ...baseArgs] = splitCommandLine(beanPriceCommand);
 

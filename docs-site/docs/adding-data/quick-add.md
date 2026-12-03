@@ -1,12 +1,13 @@
 ---
 sidebar_position: 2
+title: Quick add
 ---
 
-# Quick Add (Frequent Transactions)
+# Quick add
 
 For things you record over and over (coffee, rent, a bus fare, your salary), **Quick add** lets you pick one from a list and write it to your ledger, dated today, in a couple of keystrokes.
 
-The list is your [transaction snippets](./editing-files.md#-user-defined-transaction-snippets), so it lives in a plain Beancount file you can edit.
+The list is your [transaction snippets](./editing-files.md#your-own-templates), so it lives in a plain Beancount file you can edit.
 
 ---
 
@@ -42,6 +43,8 @@ The date in the file doesn't matter; it is replaced when the snippet is used. Th
 ---
 
 ## Using the picker
+
+![The Quick add picker](/img/quick-add-picker.png)
 
 Type to search by name. Each entry shows the payee and the first amount, so you can tell what it will add.
 

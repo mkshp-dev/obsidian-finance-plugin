@@ -28,3 +28,25 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* "Where to start" cards on the landing page (docs/intro.md). */
+.path-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-bottom: var(--ifm-leading);
+}
+
+.path-card {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-card-border-radius);
+  padding: 1rem 1.25rem;
+}
+
+.path-card h3 {
+  margin-top: 0;
+}
+
+.path-card p:last-child {
+  margin-bottom: 0;
+}

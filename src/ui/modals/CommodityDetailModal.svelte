@@ -272,11 +272,11 @@
 							type="text"
 							bind:value={priceInput}
 							bind:this={priceInputRef}
-							placeholder="e.g. yahoo/BTC-USD or crypto:coingecko/bitcoin"
+							placeholder="e.g. USD:yahoo/AAPL or USD:coinbase/BTC-USD"
 						/>
 						<span class="edit-hint"
-							>Format: provider/symbol — e.g. <code>yahoo/AAPL</code>
-							or <code>crypto:coingecko/bitcoin</code></span
+							>Format: CURRENCY:source/TICKER — e.g. <code>USD:yahoo/AAPL</code>
+							or <code>USD:coinbase/BTC-USD</code></span
 						>
 						<div class="edit-buttons">
 							<button class="btn btn-primary" on:click={saveMetadata}

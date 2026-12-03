@@ -1,55 +1,79 @@
 ---
 sidebar_position: 7
+title: Upcoming transactions
 ---
 
-# Upcoming Transactions
+# Upcoming transactions
 
-The **Upcoming** tab — toggled against **Key Metrics** at the top of the [Snapshot sidebar](./snapshot-view.md) — lets you define transactions that repeat automatically or fire once in the future, and process the ones that have come due, without leaving the sidebar.
+The **Upcoming** tab in the [Snapshot sidebar](./snapshot-view.md) handles transactions that repeat, like rent, salary and subscriptions, plus one-off future payments you don't want to forget. You set each one up once. When it's due, the plugin asks before adding it.
 
----
+Nothing is ever added to your ledger without your say-so.
 
-## How It Works
+![The Upcoming tab in the Snapshot sidebar](/img/snapshot-upcoming.png)
 
-Each schedule is stored as an `event "Recurring"` directive in your `events.beancount` file — plain text, just like everything else in your ledger. Nothing is ever added to your ledger automatically: a schedule only produces a real transaction when you explicitly confirm it via the process-dues flow below.
-
----
-
-## Adding a Schedule
-
-Click the **＋** button in the Upcoming tab to open the **Add Scheduled Transaction** modal:
-
-*   **Frequency** — `One-time`, `Weekly`, `Monthly`, `Quarterly`, or `Yearly`.
-*   **Start Date** — the first (or only, for `One-time`) occurrence.
-*   **Payee / Narration** — optional, same as a regular transaction.
-*   **Postings** — add as many as you need. Leave one posting's amount blank to have Beancount auto-balance it, exactly like a manually-entered transaction.
-*   **Tags & Links** — optional, same as a regular transaction. Carried into every occurrence the schedule generates, so it's a convenient way to tag a whole recurring series (e.g. `#subscription`) for later BQL reporting.
-
-Each row in the list shows the schedule's name, amount, frequency, and next due date, with an orange indicator when something is due.
+For a worked example, see [Track subscriptions and bills](./workflows/tracking-subscriptions.md).
 
 ---
 
-## Processing Due Occurrences
+## Set up a recurring transaction
 
-Click **Process dues** to check for due occurrences. If a schedule has fallen behind by more than one cycle, **every** missed occurrence is surfaced at once — not just the next one — grouped under that schedule in a confirmation dialog. For each occurrence you choose one of:
+1. In the Snapshot sidebar, switch the top toggle to **Upcoming** and click **＋**.
+2. Fill in **Add Scheduled Transaction**:
+   - **Name:** how it appears in the list, e.g. `Rent`
+   - **Frequency:** One-time, Weekly, Monthly, Quarterly or Yearly
+   - **Start Date:** the first time it's due (just **Date** for one-time entries)
+   - **Payee**, **Narration** and **postings**, as in the [Add form](./adding-data/using-plus-button.md). You can leave one amount empty.
+3. Click **Save Schedule**.
 
-*   ✅ **Insert** — materialize it into the ledger and advance to the next occurrence.
-*   ⏭ **Skip** — dismiss this occurrence without adding it, and still advance past it.
-*   ⏸ **Hold** — do nothing; it stays due and you'll be asked again next time you process dues.
+:::tip From an existing transaction
+On the [Journal tab](./dashboards/journal.md), click **🔁** on a transaction, such as last month's rent. The form opens filled in, starting one cycle later.
+:::
 
-> **Note:** `nextDate` advances as a single cursor, so a Hold on an earlier occurrence blocks later occurrences of the *same* schedule from being resolved in that batch — they're simply re-offered next time instead of being processed out of order.
+Tags you add here go on every transaction the schedule creates. That makes it easy to report on a whole series later, e.g. everything tagged `subscription`.
 
-Every transaction created this way is tagged with `scheduled: "<name>"` metadata, linking it back to the schedule that produced it. This also gives the plugin a way to detect and skip an accidental duplicate insert (e.g. if the confirmation dialog is submitted twice).
+## Add what's due
+
+When something is due, it turns orange and a count appears on the **Upcoming** toggle.
+
+1. Click **Process dues**. The **Transactions due** dialog lists every due occurrence, grouped by schedule. If you've fallen behind, each missed one is listed.
+2. For each occurrence:
+   - **Ticked:** it will be added. Change the date if it went out on a different day.
+   - **Skip:** it didn't happen this time, e.g. a cancelled payment. It won't be asked again.
+   - **Unticked:** it stays **On hold** and you'll be asked again next time.
+3. Click **Confirm**.
+
+![The Transactions due dialog](/img/due-transactions-dialog.png)
+
+The transactions go into your ledger like any other. You can edit them afterwards in the Journal, for example if the actual amount was different.
+
+:::note Hold blocks later ones
+Occurrences of one schedule are handled in date order. If you hold an earlier one, the later ones in that schedule show **Blocked by hold above** until you deal with it.
+:::
+
+## Change or remove a schedule
+
+Hover a schedule and click **✏️** to edit it or **❌** to delete it. Transactions it already added stay in your ledger.
 
 ---
 
-## Editing & Deleting
+## Reference
 
-Hover a schedule row to reveal ✏️ (edit) and ❌ (delete) icons. Editing reopens the same form pre-filled with the schedule's current details; deleting removes the `event` directive from `events.beancount` after a confirmation prompt.
+| Control | What it does |
+|---|---|
+| **Period filter** | Shows what's due **Today**, **This Week**, **This Month**, or **All**. Overdue items always show. |
+| **＋** | Adds a scheduled transaction. |
+| **Process dues** | Opens the dialog for everything that's due. |
+| **✏️ / ❌** | Edits or deletes a schedule. |
+
+### How schedules are stored
+
+Each schedule is saved as an `event "Recurring"` entry in `events.beancount`. It's plain text like the rest of your ledger, but it isn't a transaction, so it doesn't affect your balances.
+
+Each transaction a schedule adds gets a `scheduled: "<name>"` line, which links it back to its schedule. The plugin also uses this to avoid adding the same occurrence twice.
 
 ---
 
-## 💡 Usage Tips
+## Related
 
-*   **Bill tracking** — Set up recurring rent, subscriptions, and insurance payments once, then just click **Process dues** whenever you're catching up on bookkeeping.
-*   **One-time reminders** — A `One-time` schedule works well for a single future transaction you don't want to forget (e.g. a large purchase or a tax payment), without cluttering your ledger with a future-dated entry ahead of time.
-*   If a schedule has fallen behind by several cycles, resolve the oldest occurrences first — remember a **Hold** on an earlier one blocks later ones in the same batch.
+- [Track subscriptions and bills](./workflows/tracking-subscriptions.md): a step-by-step example.
+- [Quick add](./adding-data/quick-add.md): for frequent transactions that don't fall on fixed dates.

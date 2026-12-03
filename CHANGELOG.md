@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
+- **Docs: easier to get started** — The documentation has a new landing page, a 10-minute Quickstart, a Beancount basics page and a sidebar grouped by task; the Add form, Transactions and Overview pages were rewritten and corrected.
+
+- **Fixed: Transactions help tip** — The tip no longer says filters need Refresh; they apply as you type.
+
+- **Fixed: price source hints** — The commodity forms now show the format bean-price accepts (`USD:yahoo/AAPL`), and **Test** no longer rejects `=` in tickers such as `USD:yahoo/EURUSD=X`.
+
 ## 2.7.0 - 2026-12-03
 
 - **Quick add for frequent transactions** — A new ⚡ ribbon icon and "Quick add transaction" command open a searchable list of your transaction snippets: Enter adds one dated today, Shift+Enter opens it in the form to review first, and the API gains `addTransaction`, `listSnippets` and `addSnippetTransaction` ([#296](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/296)).
