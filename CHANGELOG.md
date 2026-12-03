@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
+## 2.7.0 - 2026-12-03
+
 - **Quick add for frequent transactions** — A new ⚡ ribbon icon and "Quick add transaction" command open a searchable list of your transaction snippets: Enter adds one dated today, Shift+Enter opens it in the form to review first, and the API gains `addTransaction`, `listSnippets` and `addSnippetTransaction` ([#296](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/296)).
 
 - **Fixed: snippet dates** — Snippets inserted by autocomplete now use today's date even when Obsidian has been open since an earlier day.
@@ -14,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fixed: transactions filed in the wrong period west of UTC** — A transaction dated on the 1st could be written to the previous month's (or year's) file in timezones behind UTC; the file is now chosen from the date as written.
 
 - **Import: formula suggestions** — Formula fields on the mapping page now suggest column names, functions, keywords and (in account fields) accounts as you type; Ctrl+Space shows all that fit.
+
 
 ## 2.6.0 - 2026-11-05
 
