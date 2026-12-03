@@ -34,7 +34,7 @@ This mirrors the real Beancount reconciliation workflow: you check the real-worl
 Each account row has three buttons:
 
 ### Edit
-Opens the **Account details** modal: view open/close dates, currencies, and reconciliation status, and change the account's `reconcile` interval (or clear it) without hand-editing the `.beancount` file. Also reachable by right-clicking an account row in the [Accounts & Balances](./dashboards/accounts-balances.md#account-details) tab.
+Opens the **Account details** modal: view open/close dates, currencies, and reconciliation status, and change the account's `reconcile` interval (or clear it) without hand-editing the `.beancount` file. Also reachable by right-clicking an account row in the [Accounts & Balances](./dashboards/accounts-balances.md#see-whats-in-an-account) tab.
 
 ### Balance
 Opens the Add Transaction modal directly on its Balance tab with the account pre-filled — the everyday "check the real balance, record it" step of reconciling.
