@@ -34,7 +34,7 @@ Pick a cadence — monthly, right before you'd consider "closing the books" for 
 ## 3. For each overdue account
 
 1. Pull up the real-world balance (your bank's app or statement).
-2. Click **Balance** on that row — it opens **+ → Balance tab** pre-filled with the account. Enter the real balance and save.
+2. Click **Balance** on that row — it opens **+ → Balance tab** pre-filled with the account. Enter the real balance and click **Add Balance**.
 3. If it passes, you're done with that account. If it shows **Failing**, something in your ledger doesn't match reality — time to investigate.
 
 ---

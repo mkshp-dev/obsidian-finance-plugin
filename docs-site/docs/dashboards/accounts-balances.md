@@ -19,6 +19,8 @@ This tab lists every account with its current balance, grouped into Assets, Liab
   - **Metadata:** opening and closing dates, allowed currencies and reconciliation status. You can set how often to reconcile here.
   - **Balance History:** the account's balance over time as a chart or a table, monthly or weekly.
 
+![Account details, opened by right-clicking an account](/img/account-details-modal.png)
+
 ## Track your net worth
 
 ![Net worth trend](/img/AccountsTab-NetWorthTrend.png)
@@ -46,6 +48,8 @@ The valuation menu changes how holdings that aren't in your operating currency a
 If something shows up only in the **Other Currencies** column under Market Value, there's no price for it in your operating currency yet. See [Prices](../adding-data/adding-price-metadata.md).
 
 ## Open an account
+
+![The Open Account form](/img/open-account-modal.png)
 
 1. Click **Open Account** at the top.
 2. Enter the **Account name**. Pick a type and add the rest, e.g. `Assets:Savings:Vacation`.

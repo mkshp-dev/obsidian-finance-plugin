@@ -23,7 +23,7 @@ The Add form lets you record a transaction, a balance check, a note or a saved q
 2. Type the **Payee** (who you paid) and **Narration** (what it was for). Both suggest names you've used before.
 3. On the first line, choose the account the money went **to**, such as `Expenses:Food:Groceries`, and type the amount: `82.40`.
 4. On the second line, choose the account the money came **from**, such as `Liabilities:CreditCard`. Leave the amount empty.
-5. Click **Save**.
+5. Click **Add Transaction**.
 
 The empty amount is filled in for you so the transaction adds up to zero, here `-82.40`. The entry goes into the file for its year in `transactions/`, or for its month if you chose monthly files during setup.
 
@@ -47,9 +47,11 @@ These work the same way. Only the accounts change:
 
 Use the **⚖️ Balance** tab when you have a bank statement in front of you:
 
+![The Balance tab of the Add form](/img/Add-Balance.png)
+
 1. Choose the **Account**, such as `Assets:Checking`.
 2. Set the **Date** to the statement date and type the closing **Amount**.
-3. Click **Save**.
+3. Click **Add Balance**.
 
 If your ledger doesn't come to exactly that amount on that date, Beancount reports an error, and the [Snapshot sidebar](../snapshot-view.md) shows it so you can find the missing transaction. See [Reconcile your accounts](../workflows/periodic-reconciliation.md) for the full routine.
 

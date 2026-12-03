@@ -50,11 +50,13 @@ When you enable the plugin, a setup wizard opens. If it doesn't, open the comman
 2. **Organize.** Choose **Start with Demo Data**. Leave the folder name as `Finances` and the currency as `USD`. Click **Set Up**.
 3. **Ready.** Click **Open Dashboard**.
 
+![Setup wizard, Organize step, with Start with Demo Data selected](/img/wizard-organize-demo.png)
+
 The demo creates a `Finances/` folder in your vault with a few months of made-up activity: a salary, rent, groceries, a credit card, savings and some shares. It doesn't touch any other notes. You can delete the folder when you're done.
 
 ## 4. Look around the dashboard
 
-![Net worth trend](/img/AccountsTab-NetWorthTrend.png)
+![The Overview tab with demo data](/img/dashboard-overview.png)
 
 The dashboard has six tabs. Try these three first:
 
@@ -62,7 +64,9 @@ The dashboard has six tabs. Try these three first:
 - **Accounts & Balances**: every account, with a net worth chart.
 - **Income Statement**: where the money came from and where it went.
 
-You can open the dashboard any time from the **dashboard icon** in the left ribbon.
+You can open the dashboard any time from the **dashboard icon** in the left ribbon. The **+** icon above it adds transactions:
+
+![The plugin's icons in Obsidian's left ribbon](/img/ribbon-icons.png)
 
 ## 5. Add your first transaction
 
@@ -72,7 +76,9 @@ You can open the dashboard any time from the **dashboard icon** in the left ribb
    - **Narration:** `Morning coffee`
    - First line: account `Expenses:Food:Dining`, amount `4.50`
    - Second line: account `Liabilities:CreditCard`, leave the amount empty
-3. Click **Save**.
+3. Click **Add Transaction**.
+
+![The Add form filled in for a coffee purchase](/img/quickstart-first-transaction.png)
 
 Leaving one amount empty tells Beancount to work it out: here it becomes `-4.50`, because the money came off your credit card. Refresh the dashboard and the coffee shows up under this month's expenses.
 
@@ -91,6 +97,8 @@ SELECT account, sum(position) WHERE account ~ '^Expenses' GROUP BY account
 ````
 
 Switch to reading view. The first line shows your checking balance in the sentence. The block below it becomes a table of spending by category. Both update when your ledger changes.
+
+![A note in reading view with a live balance and a spending table](/img/quickstart-bql-note.png)
 
 ---
 

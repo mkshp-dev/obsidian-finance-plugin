@@ -7,6 +7,8 @@ title: Reconciliation
 
 Reconciling means checking that an account in your ledger matches the real account at your bank. The **Reconciliation** tab in the [Snapshot sidebar](./snapshot-view.md) reminds you which accounts are due a check and helps you record it.
 
+![The Reconciliation tab in the Snapshot sidebar](/img/snapshot-reconciliation.png)
+
 For a regular routine using this tab, see [Reconcile your accounts](./workflows/periodic-reconciliation.md).
 
 ---
@@ -30,7 +32,7 @@ Set it in any of these places:
 
 1. Find an account marked **Overdue** or **Never reconciled**.
 2. Get its balance from your bank app or statement, along with the date.
-3. Click **Balance** on its row. The [Add form](./adding-data/using-plus-button.md#check-a-balance-against-your-bank) opens with the account filled in. Enter the date and amount, and save.
+3. Click **Balance** on its row. The [Add form](./adding-data/using-plus-button.md#check-a-balance-against-your-bank) opens with the account filled in. Enter the date and amount, then click **Add Balance**.
 4. Click **Refresh** at the top of the sidebar.
 
 If your ledger matches, the account turns ✅ **Up to date** until its interval runs out again.

@@ -33,6 +33,9 @@ Run **"Beancount Ledger: Manage account aliases"** from the Command Palette (`Ct
 
 The **Account aliases** window lists every open account with its aliases:
 
+![The Account aliases window](/img/account-aliases-window.png)
+
+
 *   **Search** finds accounts by name or alias; **Only accounts with aliases** hides the rest.
 *   **Add** an alias by typing it in the account's **+ alias** box and pressing `Enter`.
 *   **Remove** an alias with the **×** on its chip.

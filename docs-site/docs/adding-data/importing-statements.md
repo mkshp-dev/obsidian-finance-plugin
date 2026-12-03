@@ -36,6 +36,9 @@ Date,Description,Amount,Balance
    | Posting 2 amount | leave empty |
 
    Posting 2 uses [aliases](./account-aliases.md) to choose the account: if `Expenses:Transport` has the alias `Uber`, the first row goes there. Anything without a matching alias lands in `Expenses:Uncategorized` for you to sort out. Open that account first if you don't have it.
+
+   ![The mapping page, with formulas and a preview](/img/import-mapping.png)
+
 4. **Click Apply mapping.** This also saves the mapping as a profile for next time.
 5. **Review.** Click any row to fix it, untick anything you don't want, then click **Import N transactions**.
 
@@ -145,6 +148,8 @@ The preview shows one transaction at a time; use the ‹ › arrows to step thro
 ---
 
 ## 4. Review
+
+![The review page, listing each row with its status](/img/import-review.png)
 
 The review lists every row with its date, description, amount, account and a **Status**:
 

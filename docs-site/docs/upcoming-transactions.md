@@ -9,6 +9,8 @@ The **Upcoming** tab in the [Snapshot sidebar](./snapshot-view.md) handles trans
 
 Nothing is ever added to your ledger without your say-so.
 
+![The Upcoming tab in the Snapshot sidebar](/img/snapshot-upcoming.png)
+
 For a worked example, see [Track subscriptions and bills](./workflows/tracking-subscriptions.md).
 
 ---
@@ -39,6 +41,8 @@ When something is due, it turns orange and a count appears on the **Upcoming** t
    - **Skip:** it didn't happen this time, e.g. a cancelled payment. It won't be asked again.
    - **Unticked:** it stays **On hold** and you'll be asked again next time.
 3. Click **Confirm**.
+
+![The Transactions due dialog](/img/due-transactions-dialog.png)
 
 The transactions go into your ledger like any other. You can edit them afterwards in the Journal, for example if the actual amount was different.
 

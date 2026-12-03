@@ -42,6 +42,8 @@ You can also fetch prices any time with the command **Beancount Ledger: Fetch co
 
 How the plugin reaches Beancount on your computer.
 
+![Settings, Connection page](/img/settings-connection.png)
+
 | Setting | What it does |
 |---|---|
 | **Bean Query Command** | The command used to read your ledger. Usually `bean-query`, a full path to it, or `wsl bean-query` on Windows with WSL. Click **Edit** to change it and **Verify** to test it. Required. |

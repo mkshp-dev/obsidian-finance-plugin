@@ -45,6 +45,8 @@ A budget sets a spending limit for a period, such as $500 a month on groceries.
 
 The budget appears as a card with a progress bar:
 
+![Budget cards on the Overview tab](/img/Overview-Indicators.png)
+
 - **Green:** on track
 - **Orange:** 75% or more used
 - **Red:** over budget

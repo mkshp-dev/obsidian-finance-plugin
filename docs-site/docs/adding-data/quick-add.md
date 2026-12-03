@@ -44,6 +44,8 @@ The date in the file doesn't matter; it is replaced when the snippet is used. Th
 
 ## Using the picker
 
+![The Quick add picker](/img/quick-add-picker.png)
+
 Type to search by name. Each entry shows the payee and the first amount, so you can tell what it will add.
 
 | Action | What happens |

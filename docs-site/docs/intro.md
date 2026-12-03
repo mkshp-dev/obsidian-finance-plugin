@@ -8,7 +8,7 @@ title: Welcome
 
 **Track your money in plain text files, right inside Obsidian.** See your net worth, spending and budgets on a dashboard. Add transactions from a form, import bank statements, and drop live numbers into your notes.
 
-![Net worth trend on the Accounts & Balances tab](/img/AccountsTab-NetWorthTrend.png)
+![The dashboard's Overview tab: net worth, income, spending and budgets](/img/dashboard-overview.png)
 
 :::note Desktop only
 The plugin uses [Beancount](https://beancount.github.io/), a free accounting tool that runs on Python. You need Obsidian on Windows, macOS or Linux. It doesn't work on Obsidian mobile.
