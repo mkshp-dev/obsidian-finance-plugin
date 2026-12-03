@@ -1,31 +1,28 @@
 ---
 sidebar_position: 1
+title: Requirements
 ---
 
 # Requirements
 
-Before you can use Beancount Ledger, you need to set up the underlying Python and Beancount dependencies on your machine. This guide covers the required software and how to install them on any major operating system.
+The plugin works through Beancount, a free accounting program that runs on Python. You install these once, before or after installing the plugin. It takes about five minutes.
 
 :::important Desktop only
-Beancount Ledger requires a local Python installation and is not available on Obsidian mobile (iOS/Android).
+Beancount runs on your computer, so the plugin works on Windows, macOS and Linux, but not on Obsidian mobile (iOS/Android).
 :::
 
----
+## What you need
 
-## 📋 System Prerequisites
+| Software | Needed? | What it does |
+|---|---|---|
+| **Python 3.9 or newer** | Required | Runs Beancount. |
+| **Beancount 3** (`beancount`) | Required | The accounting engine. |
+| **bean-query** (`beanquery`) | Required | Reads your ledger for the dashboard and queries. Since Beancount 3, it's a separate package. |
+| **bean-price** (`beanprice`) | Optional | Fetches share, crypto and currency prices. |
 
-The plugin requires the following command-line tools to be available:
+One command installs all three Beancount packages: `pip install beancount beanquery beanprice`. Pick your system below for the details.
 
-1. **Python 3.8 or newer**: The runtime environment for executing Beancount.
-2. **Beancount v3 or newer**: The main plain-text accounting engine.
-3. **bean-query** (via `beanquery`): **Required**. The query tool for BQL execution. Starting with Beancount v3, `beanquery` is distributed as a separate package and must be installed explicitly.
-4. **bean-price** (via `beanprice`): *(Optional)*. The automated price-fetching tool.
-
----
-
-## 💻 OS-Specific Installation Guide
-
-Select the instructions corresponding to your operating system below:
+## Install on your system
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -207,3 +204,9 @@ Ensure your vault files are accessible from WSL (e.g. located under `/mnt/c/User
 
   </TabItem>
 </Tabs>
+
+---
+
+## Next step
+
+With `bean-query --version` working, [install the plugin](./installation.md), or follow the [Quickstart](./quickstart.md) for a guided first run.

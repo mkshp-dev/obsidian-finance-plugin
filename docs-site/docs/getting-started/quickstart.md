@@ -15,7 +15,7 @@ This gets you from nothing to a working dashboard with sample data in about 10 m
 
 The plugin reads your finances using `bean-query`, a small command-line tool from the Beancount project.
 
-1. Install **Python 3.8 or newer** from [python.org](https://www.python.org/downloads/). On Windows, tick **"Add Python.exe to PATH"** in the installer.
+1. Install **Python 3.9 or newer** from [python.org](https://www.python.org/downloads/). On Windows, tick **"Add Python.exe to PATH"** in the installer.
 2. Open a terminal (PowerShell on Windows, Terminal on macOS) and run:
 
    ```bash

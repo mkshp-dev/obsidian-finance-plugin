@@ -1,56 +1,50 @@
 ---
 sidebar_position: 2
+title: Installation
 ---
 
 # Installation
 
-This guide covers how to install the **Beancount Ledger** plugin in your Obsidian vault. 
-
-:::note
-Before running the plugin, ensure you have set up Python and Beancount on your machine. See the [Requirements](./requirements.md) guide for details.
+:::note Install Beancount first
+The plugin needs Python and Beancount on your computer. If you haven't installed them yet, see [Requirements](./requirements.md).
 :::
 
----
+## From Obsidian (recommended)
 
-## 📦 Installation Methods
+1. In Obsidian, open **Settings → Community plugins**.
+2. Turn off **Restricted mode** if it's on.
+3. Click **Browse** and search for **Beancount Ledger**.
+4. Click **Install**, then **Enable**.
 
-You can install the plugin using one of the three methods below.
+The [setup wizard](./first-time-setup.md) opens straight away.
 
-### Method 1: Obsidian Community Plugins (Recommended)
-The plugin is listed in the official Obsidian community plugin store — this is the easiest method:
-1.  Open Obsidian and go to **Settings** → **Community Plugins**.
-2.  Turn off **Restricted mode** if it is enabled.
-3.  Click **Browse** and search for **"Beancount Ledger"**.
-4.  Click **Install**, and then click **Enable**.
+Updates appear in **Settings → Community plugins → Check for updates**, like any other plugin.
 
 ---
 
-### Method 2: BRAT (Beta Testing / Latest Features)
-If you want to test the absolute latest development versions or pre-releases, you can use the **Obsidian42 - BRAT** plugin:
-1.  Install the **BRAT** plugin from Obsidian's Community Plugins directory.
-2.  Enable BRAT in your settings.
-3.  Open the Command Palette (`Ctrl/Cmd + P`) and run `BRAT: Add a beta plugin for testing`.
-4.  Enter the repository URL: `mkshp-dev/obsidian-finance-plugin`
-5.  Click **Add Plugin**. BRAT will download and enable the plugin.
-6.  *Optional*: In BRAT settings, you can choose to track the `dev` branch to test experimental changes before they are released.
+## Other ways to install
+
+### Method 2: BRAT (beta testing / latest features)
+
+To try new features before they're released, use the **BRAT** plugin:
+
+1. Install and enable **Obsidian42 - BRAT** from Community plugins.
+2. Run **BRAT: Add a beta plugin for testing** from the command palette (`Ctrl/Cmd + P`).
+3. Enter `mkshp-dev/obsidian-finance-plugin` and click **Add Plugin**.
+
+Beta versions can have rough edges. Keep your vault backed up, and please [report anything odd](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/new).
+
+### Method 3: Manual install
+
+For computers without internet access, or to install a specific version:
+
+1. From the [GitHub releases page](https://github.com/mkshp-dev/obsidian-finance-plugin/releases), download `main.js`, `manifest.json` and `styles.css` from the release you want.
+2. In your vault, open the `.obsidian/plugins/` folder. It's hidden, so you may need to show hidden files.
+3. Create a folder named `beancount-finance` and put the three files in it.
+4. Restart Obsidian, then enable **Beancount Ledger** in **Settings → Community plugins**.
 
 ---
 
-### Method 3: Manual Installation (GitHub Releases)
-If you need to install the plugin manually or without internet access:
-1.  Go to the [GitHub Releases](https://github.com/mkshp-dev/obsidian-finance-plugin/releases) page.
-2.  Download the latest release zip or files: `main.js`, `manifest.json`, and `styles.css`.
-3.  Navigate to your Obsidian vault folder.
-4.  Go to the hidden plugins directory: `<VaultFolder>/.obsidian/plugins/` (you may need to show hidden files in your OS file explorer).
-5.  Create a new folder named `beancount-finance`.
-6.  Place the downloaded `main.js`, `manifest.json`, and `styles.css` files into this folder.
-7.  Reload Obsidian or restart the app.
-8.  Go to **Settings** → **Community Plugins** and enable **Beancount Ledger**.
+## Next step
 
----
-
-## ⚙️ Next Steps
-
-Once the plugin is installed and enabled, it will detect if you have a ledger configured. If you don't, it will automatically launch the onboarding setup wizard to guide you through connecting Python and creating your first Beancount files.
-
-See the [First-Time Setup](./first-time-setup.md) guide to proceed.
+The [setup wizard](./first-time-setup.md) connects the plugin to Beancount and creates your ledger folder. For a guided first run with sample data, follow the [Quickstart](./quickstart.md).

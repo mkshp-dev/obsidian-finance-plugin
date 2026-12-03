@@ -35,7 +35,7 @@ You have Beancount 2, whose built-in `bean-query` doesn't work with the plugin.
 
 ### Python not found
 
-Install Python 3.8 or newer from [python.org](https://www.python.org/downloads/) or your system's package manager. On Windows, tick **Add Python.exe to PATH** in the installer. Restart Obsidian afterwards.
+Install Python 3.9 or newer from [python.org](https://www.python.org/downloads/) or your system's package manager. On Windows, tick **Add Python.exe to PATH** in the installer. Restart Obsidian afterwards.
 
 ### Works on Windows, but files fail with WSL
 

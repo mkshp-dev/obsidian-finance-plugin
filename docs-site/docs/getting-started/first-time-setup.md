@@ -1,159 +1,88 @@
 ---
 sidebar_position: 3
+title: Setup wizard
 ---
 
-# First-Time Setup
+# Setup wizard
 
-This page explains each screen of the **3-step setup wizard** that opens when you first enable the plugin. Want the short version? See the [Quickstart](./quickstart.md).
+The setup wizard connects the plugin to Beancount and creates your ledger folder. It opens by itself the first time you enable the plugin. This page explains each step. For the short version, see the [Quickstart](./quickstart.md).
 
-## 🚀 Launching the Onboarding
-
-The **Onboarding Modal** appears automatically when:
-- You enable the plugin for the first time
-- No Beancount file is configured in settings
-
-**Manual Launch:**
-Open Command Palette (`Ctrl/Cmd + P`) → **"Beancount Ledger: Run setup/onboarding"**
+**To open it again later,** run **Beancount Ledger: Run setup/onboarding** from the command palette (`Ctrl/Cmd + P`).
 
 ---
 
-## Step 1: Connect 🔌
+## Step 1: Connect
 
-The plugin uses **`bean-query`** (a command-line tool from the Beancount ecosystem) to query your financial data. Obsidian must be able to detect and execute it.
+![Connect step](/img/Onboarding-checkingPreRequisites.png)
 
-![Connect Onboarding Step](/img/Onboarding-checkingPreRequisites.png)
+The wizard looks for the Beancount tools on your computer:
 
-### Required & Optional Components
+- **bean-query** (required): reads your ledger for the dashboard and queries. A green dot and a version number mean it was found.
+- **bean-price** (optional): fetches share, crypto and currency prices. You can set this up later in **Settings → Connection**.
 
-- **`bean-query` (Required):** Status indicator (green dot when detected with version badge e.g. `v0.2.0`), absolute executable path, and an **Edit** button to customize the command.
-- **`bean-price` (Optional):** Used for automatic commodity price fetching (`Not detected. Install with pip install beanprice to enable automatic price fetching. You can set this up later in Settings.`).
+**If bean-query isn't found:**
 
-### Detection & Manual Verification
+1. Install it: see [Requirements](./requirements.md).
+2. Click **Re-detect**.
+3. If it's still not found, click **Edit**, type the command or full path (e.g. `bean-query`, `/usr/local/bin/bean-query` or `wsl bean-query`) and verify it.
 
-1. **Automatic Detection:** Upon opening Step 1, the plugin automatically scans your system environment for `bean-query` and `bean-price`.
-2. **Manual Entry:** Click **Edit** or enter your exact executable command or absolute file path into the command input box.
-   - *Common Command Values:* `bean-query`, `wsl bean-query`, `C:\Users\<user>\AppData\Roaming\Python\Python313\Scripts\bean-query.exe`, `/usr/local/bin/bean-query`
+If you see **Beancount 2 detected — Beancount 3 is required**, follow [How to upgrade](../troubleshooting.md#beancount-v2).
 
-### Step Controls
+**Skip for now** moves on without bean-query, but you'll need it for the next step: both the demo and an existing ledger are set up using bean-query. If you skip, connect it in **Settings → Connection** and run the wizard again.
 
-- **Re-detect:** Re-scans your system environment for `bean-query` and `bean-price`.
-- **Skip for now:** Bypasses CLI verification so you can proceed with setting up your ledger folder (*Note: Dashboard features require `bean-query` to be configured later in Settings → Connection*).
-- **Next: Organize →:** Advances to Step 2.
+## Step 2: Organize
 
-### Installation Instructions & Prerequisites
+![Organize step with demo data selected](/img/wizard-organize-demo.png)
 
-If `bean-query` or `bean-price` is not yet installed on your machine, see the complete OS-specific installation guides for Windows, macOS, Linux, Flatpak, and WSL in the [System Requirements & Installation Guide](./requirements.md).
+Choose where your data comes from:
 
----
+- **Start with Demo Data:** a few months of made-up activity, so you can try everything safely. The best choice if you're new.
+- **Use My Existing Ledger:** pick a `.beancount` file already in your vault. The plugin copies its entries into the new folder. Your original file isn't changed, but comments and custom formatting aren't carried over.
 
-## Step 2: Organize 📁
+Then set:
 
-Choose how to start and configure your structured ledger folder layout. All your finance files will be organized inside a single folder in your vault.
+| Field | What it means |
+|---|---|
+| **Folder name** | The vault folder for your ledger. Default `Finances`. It must not exist yet. |
+| **Transaction file period** | **Yearly:** one file per year, `2026.beancount`. **Monthly:** one per month, `2026/2026-07.beancount`. Yearly suits most people. |
+| **Operating currency** | Your main currency, e.g. `USD`. Totals are shown in it. You can change it later in [Settings](../settings.md). |
 
-![File Setup Section](/img/Onboarding-FileSetup_topPart.png)
+Click **Set Up**.
 
-### Data Choice Options
+## Step 3: Ready
 
-#### 📊 Option 1: Start with Demo Data (Recommended for beginners)
-- A complete sample ledger with realistic accounts, commodities, and transactions.
-- Allows you to explore the dashboard immediately without existing files.
-- Includes sample checking, savings, credit card, investment, income, and expense entries.
+![Ready step](/img/Onboarding-verification_topPart.png)
 
-#### 📁 Option 2: Use My Existing Ledger
-- Select an existing `.beancount` file in your vault (or enter a path manually) to migrate it into the structured folder layout.
-
-### Layout & Currency Configuration Options
-
-1. **Folder name:** Specifies the vault folder where organized finance files live (default: `Finances`).
-2. **Transaction file period:** Choose how transaction files are grouped inside `transactions/`:
-   - **Yearly (e.g. 2026.beancount):** Group entries by calendar year.
-   - **Monthly:** Group entries by year and month directory.
-3. **Operating currency:** Primary currency for your records (e.g. `USD`, `EUR`, `GBP`).
-   - *Note:* Demo data uses USD by default. You can change the operating currency later in Settings.
+You'll see a summary of what was set up: bean-query, bean-price, folder, data source, currency and transaction files. Click **Open Dashboard** to start, or **Close** to finish without opening it.
 
 ---
 
-## Step 3: Ready 🎉
+## What gets created
 
-After configuring your folder and options, Step 3 displays a success screen (**"🎉 You're all set!"**) with a configuration summary and recommended next steps:
-
-![Verification Summary](/img/Onboarding-verification_topPart.png)
-
-### Configuration Summary
-
-- **bean-query**: Command path & detected version badge (e.g. `v0.2.0`).
-- **bean-price**: Connection status (`Not configured (optional)` or verified path).
-- **Folder**: Location in vault (e.g. `Finances/`).
-- **Data source**: Selected mode (`Demo Data` or `Existing Ledger`).
-- **Currency**: Primary operating currency (e.g. `USD`).
-- **Transactions**: Grouping scheme (`Yearly files`).
-
-### 🚀 Next Steps Checklist
-
-1. Open the **Finance Dashboard** to explore your financial data.
-2. Browse the 6 main tabs: Overview, Transactions, Journal, Accounts & Balances, Income Statement, Commodities.
-3. Try BQL queries in your Markdown notes using ` ```bql ` code blocks.
-4. Manage commands anytime in **Settings → Connection**.
-
----
-
-## Structured Layout
-
-Both options create a **structured folder layout** by default. This modern organization approach keeps your ledger maintainable as it grows.
-
-**Why Structured Layout?**
-- **Organized**: Directives grouped by type
-- **Scalable**: Works well for ledgers of any size
-- **Navigable**: Easy to find specific entries
-- **Version Control**: Better git diffs and merge handling
-- **Collaborative**: Multiple people can work on different files
-
-**Folder Structure Created:**
 ```
-Finances/                      # Your chosen folder name
-├── ledger.beancount          # Main file (includes all others)
-├── accounts.beancount        # Account opening directives
-├── commodities.beancount     # Commodity declarations
-├── prices.beancount          # Price directives
-├── balances.beancount        # Balance assertions
-├── pads.beancount           # Pad directives
-├── notes.beancount          # Note directives
-├── events.beancount         # Event directives
-└── transactions/            # Transaction files by period
-    ├── 2024.beancount
-    ├── 2025.beancount
-    └── 2026.beancount
+Finances/
+├── ledger.beancount        # main file: includes all the others
+├── accounts.beancount      # account open and close entries
+├── commodities.beancount   # currencies, shares, crypto
+├── prices.beancount        # prices
+├── balances.beancount      # balance checks
+├── pads.beancount          # automatic balance adjustments
+├── notes.beancount         # notes on accounts
+├── events.beancount        # budgets and scheduled transactions
+├── queries.beancount       # saved queries
+└── transactions/
+    └── 2026.beancount      # one file per year (or per month)
 ```
 
-## 🔄 Re-running Onboarding
+The plugin writes each new entry to the right file. Point other Beancount tools, such as Fava, at `ledger.beancount`.
 
-You can run the onboarding wizard anytime:
+## Run it again
 
-1. Open Command Palette (`Ctrl/Cmd + P`)
-2. Type **"Beancount Ledger: Run setup/onboarding"**
-3. Follow the wizard to reconfigure or start fresh
+Running the wizard again is useful for:
 
-**Use Cases:**
-- Switching from demo data to real data
-- Changing folder names or organization
-- Importing a different ledger file
-- Re-detecting or updating `bean-query` / `bean-price` commands
-
-## ⚙️ Post-Setup Configuration
-
-After onboarding completes:
-
-### Verify Connection
-1. Open **Settings → Beancount Ledger → Connection**
-2. Check for green checkmarks on all tests
-3. If any tests fail, review the [Troubleshooting Guide](../troubleshooting.md)
-
-### Configure Preferences
-- **Operating Currency**: Set your default currency (USD, EUR, etc.)
-- **Automatic Price Fetching**: If `bean-price` was detected, enable this in **Settings → General** to keep commodity prices up to date automatically
-- **Performance**: Adjust limits based on your ledger size
-- **BQL**: Configure query display preferences
-- **Backups**: Enable automatic backups (recommended)
+- **moving from the demo to your own data:** delete `Finances/` first, or choose a different folder name
+- **importing a different existing ledger**
+- **re-detecting** bean-query or bean-price after installing or moving them
 
 ---
 
