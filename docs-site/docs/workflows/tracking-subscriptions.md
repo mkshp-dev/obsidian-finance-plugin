@@ -55,4 +55,4 @@ If you tagged your subscriptions in step 2, a single query gives you the total, 
 SELECT payee, sum(position) WHERE 'subscription' IN tags GROUP BY payee ORDER BY sum(position) DESC
 ```
 
-You can drop this in a `bql` code block in any note — see [BQL Queries](../queries/bql.md) — or build it as a [Budget](../dashboards/overview.md#budgets) against `Expenses:Subscriptions` if you want an at-a-glance progress bar on the Overview tab instead.
+You can drop this in a `bql` code block in any note — see [BQL Queries](../queries/bql.md) — or build it as a [Budget](../dashboards/overview.md#set-a-budget) against `Expenses:Subscriptions` if you want an at-a-glance progress bar on the Overview tab instead.

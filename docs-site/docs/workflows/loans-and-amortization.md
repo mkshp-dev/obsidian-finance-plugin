@@ -33,7 +33,7 @@ Use **+ → Transaction tab** to enter this — see [Using the + Button](../addi
 
 ## 3. Record each payment, split by principal and interest
 
-Every payment reduces the liability (principal) *and* records an expense (interest). A useful trick: fill in the two amounts you know for certain — the total payment leaving your checking account, and the interest amount from your statement — and **leave the liability posting's amount blank**. The plugin's auto-balance feature (see [Postings](../adding-data/using-plus-button.md#1-transaction-tab)) computes the exact principal portion for you:
+Every payment reduces the liability (principal) *and* records an expense (interest). A useful trick: fill in the two amounts you know for certain — the total payment leaving your checking account, and the interest amount from your statement — and **leave the liability posting's amount blank**. The plugin's auto-balance feature (see [Record a purchase](../adding-data/using-plus-button.md#record-a-purchase)) computes the exact principal portion for you:
 
 ```beancount
 2026-02-01 * "Car loan payment"

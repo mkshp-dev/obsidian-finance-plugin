@@ -1,62 +1,95 @@
 ---
 sidebar_position: 1
+title: Overview tab
 ---
 
-# Overview Tab
+# Overview tab
 
-The **Overview Tab** is the landing page of the Unified Dashboard. It answers the question: *"How am I doing financially right now?"*
+The Overview tab is the first thing you see when you open the dashboard. It answers "How am I doing?": what you're worth, what came in and went out this period, and whether you're keeping to your budgets.
+
+![Summary cards on the Overview tab](/img/Overview-KPI.png)
 
 ---
 
-## 📊 Visual Analytics
+## Read the summary cards
 
-### Key Performance Indicators (KPIs)
+| Card | What it shows |
+|---|---|
+| **Total Balance** | Everything you own minus everything you owe, today, in your operating currency. |
+| **Income** | Money earned during the selected period. |
+| **Expenses** | Money spent during the selected period. |
+| **Savings Rate** | The share of income you kept: (income − expenses) ÷ income. Shows **N/A** when there's no income in the period. |
 
-![Key Performance Indicators](/img/Overview-KPI.png)
+**Click a card** to see the transactions behind it in the [Transactions tab](./transactions.md). Clicking **Expenses**, for example, lists this period's spending. Ctrl/Cmd + click opens them in the Journal instead.
 
-At-a-glance metrics displayed at the top (all clickable — see [Inter-Tab Navigation](../advanced/inter-tab-navigation.md)):
-*   **Total Balance**: Your total wealth (Assets minus Liabilities) in your Operating Currency.
-*   **Income**: Total income accrued in the current period.
-*   **Expenses**: Total expenses incurred in the current period.
-*   **Savings Rate**: Your savings efficiency percentage: `Savings / Income × 100`.
+:::note Investments and other currencies
+Total Balance only counts holdings that have a price in your operating currency. If shares or foreign cash seem to be missing, add prices for them. See [Prices](../adding-data/adding-price-metadata.md) and [Automatic price fetching](../advanced/bean-price-support.md).
+:::
+
+## Change the period
+
+Use the **Period** menu at the top right: **This Month**, **Last Month**, **This Year**, **Last Year**, or **Custom Month** / **Custom Year** to pick any month or year. The Income, Expenses and Savings Rate cards follow the period. Total Balance is always today's figure.
+
+To choose which period the dashboard opens on, change **Default dashboard period** in [Settings](../settings.md).
+
+## Set a budget
+
+A budget sets a spending limit for a period, such as $500 a month on groceries.
+
+![Add Budget form](/img/Overview-AddBudgetModal.png)
+
+1. Under **Financial Indicators**, make sure the menu is set to **Budgets**, then click **Add Budget**.
+2. Enter a **Name** (`Groceries`) and choose an **Expense Account** (`Expenses:Food:Groceries`).
+3. Choose the **Period** (`Monthly`) and enter the **Target**: the most you want to spend (`500`).
+4. Click **Save Budget**.
+
+The budget appears as a card with a progress bar:
+
+- **Green:** on track
+- **Orange:** 75% or more used
+- **Red:** over budget
+
+Click **→ View** on the card to see the spending behind it.
+
+**To cover several categories with one budget**, click **+ Add another account**, e.g. groceries and dining under one "Food" budget. Choosing a parent account such as `Expenses:Food` also includes everything under it.
+
+**To carry unspent money forward**, turn on **Roll over** and pick a **Start Date**. If you budget $120 a month and spend $110, next month you'll have $130.
+
+## Set a savings goal
+
+A target tracks progress toward an amount you want to build up, such as a $5,000 emergency fund.
+
+1. Under **Financial Indicators**, switch the menu to **Targets**, then click **Add Target**.
+2. Enter a **Name** (`Emergency fund`), choose an **Asset Account** (`Assets:Savings`) and enter the **Target Amount** (`5000`).
+3. Click **Save Target**.
+
+The card shows the goal, how much you've saved so far and how much is still needed.
+
+## Change or remove a budget or target
+
+Use the **✏️** (edit) and **❌** (delete) buttons on its card.
+
 ---
 
-## 🎯 Financial Indicators
+## Reference
 
-![Financial Indicators](/img/Overview-Indicators.png)
+### Budget and target fields
 
-Below the KPI cards, the **Financial Indicators** section lets you define and track Budgets and Savings Targets backed by live BQL data.
+| Field | What it does |
+|---|---|
+| **Name** | The label on the card. |
+| **Account** | An `Expenses` account for budgets, an `Assets` account for targets. Add more with **+ Add another account**. Sub-accounts are included. |
+| **Period** | Weekly, Monthly, Quarterly or Yearly. |
+| **Target** | The spending limit (budgets) or goal amount (targets). |
+| **Currency** | Defaults to your operating currency. |
+| **Roll over** | Carries unused amounts into the next period. |
+| **Start Date** | When roll-over counting begins. Only shown with Roll over on. |
+| **Tag** | Optional. **Has tag** counts only transactions with that tag, e.g. a `vacation` budget. **Does not have tag** leaves them out. |
 
-### Budgets
-A Budget tracks spending against a periodic limit for an expense account.
-Each budget card shows:
-*   **Name** and expense account.
-*   **Progress bar** — colored green (on track), orange (≥75%), or red (over budget).
-*   **`$spent of $available`** label with percentage.
-*   **Status pill** — `On Track`, `Warning`, or `Over Budget`.
-*   **Stats row**: Base Target · Rollover amount (if enabled) · Available (= Base + Rollover).
+### Where budgets are stored
 
-**Rollover budgets** accumulate unspent amounts across cycles. For example, if you budget $120/month and only spend $110, the extra $10 rolls forward and the next month's available budget becomes $130.
+Budgets and targets are saved as `event` entries in `events.beancount` in your ledger folder, so they're plain text like the rest of your data:
 
-#### Adding a Budget
-
-![Add Budget Modal](/img/Overview-AddBudgetModal.png)
-
-Click **+ Add Budget** and fill in:
-
-| Field | Description |
-|:---|:---|
-| Name | Display label (e.g. `Groceries`) |
-| Expense Account | The `Expenses:*` account to track (autocomplete) |
-| Period | `Weekly`, `Monthly`, `Quarterly`, or `Yearly` |
-| Target Amount | Spending limit per cycle |
-| Currency | Tracking currency (defaults to Operating Currency) |
-| Enable Rollover | Roll unspent budget into next cycle |
-| Start Date | Anchor date for rollover cycles (only shown when rollover is enabled) |
-| Tag | Optional tag to filter transactions (e.g. `dining` or `vacation`) |
-| Tag Mode | Match strategy: `has` (must contain tag) or `not_has` (must exclude tag) |
-
-This writes an `event "Indicator" "Budget"` directive to `events.beancount`:
 ```beancount
 2026-01-01 event "Indicator" "Budget"
   name: "Groceries"
@@ -69,14 +102,10 @@ This writes an `event "Indicator" "Budget"` directive to `events.beancount`:
   tagMode: "has"
 ```
 
-### Targets
-A Target tracks progress toward a savings or accumulation goal for an asset account.
-Each target card shows:
-*   **Name** and asset account.
-*   **Progress bar** colored by completion percentage.
-*   **Stats row**: Goal · Saved so far · Still needed.
+---
 
-#### Adding a Target
-Click **+ Add Target** and fill in the same fields as a budget (including optional Tag filters), but select an `Assets:*` account. This writes an `event "Indicator" "Target"` directive to `events.beancount`.
+## Related
 
-
+- [Accounts & Balances](./accounts-balances.md): each account's balance and your net worth over time.
+- [Income Statement](./income-statement.md): income and spending by category.
+- [Jumping between tabs](../advanced/inter-tab-navigation.md): how clicks carry filters from one tab to another.
