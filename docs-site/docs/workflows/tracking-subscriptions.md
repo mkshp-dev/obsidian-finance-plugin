@@ -1,8 +1,9 @@
 ---
 sidebar_position: 3
+title: Track subscriptions and bills
 ---
 
-# Keeping Track of Subscriptions
+# Track subscriptions and bills
 
 Subscriptions (streaming, software, gym memberships, insurance) are the textbook use case for [Upcoming Transactions](../upcoming-transactions.md) — fixed amount, fixed cadence, easy to forget. This page covers a simple setup for tracking them and reporting on them later.
 
@@ -31,7 +32,7 @@ Repeat for each subscription. See [Upcoming Transactions](../upcoming-transactio
 
 ## 3. Process dues as they come up
 
-Whenever you're catching up on bookkeeping, click **Process dues** in the Upcoming tab. For each subscription that's come due, choose **Insert** (record it as-is), **Skip** (dismiss without recording — e.g. a free trial month), or **Hold** (deal with it later). See [Add what's due](../upcoming-transactions.md#add-whats-due) for the full behavior, including what happens if you've fallen behind by more than one cycle.
+Whenever you're catching up on bookkeeping, click **Process dues** in the Upcoming tab. For each subscription that's come due, leave it **ticked** to record it, click **Skip** to dismiss it without recording (e.g. a free trial month), or **untick** it to hold it for later. See [Add what's due](../upcoming-transactions.md#add-whats-due) for the full behavior, including what happens if you've fallen behind by more than one cycle.
 
 ---
 
@@ -43,7 +44,7 @@ Don't delete and recreate the schedule — hover the row and click **✏️ Edit
 
 ## 5. When you cancel
 
-**Hold** or **Skip** any occurrence that's still pending for the cancelled service, then click **❌ Delete** on the schedule row so it stops appearing. Past transactions it already generated stay in your ledger untouched.
+**Skip** any occurrence that's still pending for the cancelled service, then click **❌ Delete** on the schedule row so it stops appearing. Past transactions it already generated stay in your ledger untouched.
 
 ---
 

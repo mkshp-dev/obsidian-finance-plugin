@@ -45,7 +45,7 @@ The plugin fetches the latest price for every commodity that has a source and ad
 ![Commodity details](/img/CommoditiesTab-CommodityDetailsModal.png)
 
 1. Click a commodity's card to open its details.
-2. In the price source field, enter where to fetch it from, e.g. `yahoo/AAPL` for Apple shares or `yahoo/BTC-USD` for Bitcoin in dollars.
+2. In the price source field, enter the currency you want the price in, a colon, then where to fetch it from. For example, `USD:yahoo/AAPL` for Apple shares, or `USD:coinbase/BTC-USD` for Bitcoin. More examples are in [Prices](../adding-data/adding-price-metadata.md#set-a-price-source).
 3. Click **Test** to check that a price can actually be fetched.
 4. Click **Done**.
 

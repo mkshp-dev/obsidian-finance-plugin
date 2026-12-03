@@ -1,8 +1,9 @@
 ---
 sidebar_position: 4
+title: Reconcile your accounts
 ---
 
-# Periodic Reconciliation
+# Reconcile your accounts
 
 Reconciliation is the habit that keeps your ledger trustworthy — regularly checking that what Beancount thinks an account holds matches what your bank (or wallet, or brokerage) actually says. This page is the practical, "do this every month" version; for the full mechanics of the feature, see [Reconciliation](../reconciliation.md).
 

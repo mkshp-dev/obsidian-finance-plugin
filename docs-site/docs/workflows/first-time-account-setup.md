@@ -1,8 +1,9 @@
 ---
 sidebar_position: 1
+title: Set up your accounts
 ---
 
-# Set Up Your Accounts for the First Time
+# Set up your accounts
 
 This walks through going from a blank ledger (or the onboarding demo data) to a chart of accounts that actually reflects your finances, with correct opening balances.
 

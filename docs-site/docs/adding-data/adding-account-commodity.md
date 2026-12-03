@@ -1,80 +1,60 @@
 ---
 sidebar_position: 3
+title: Accounts and commodities
 ---
 
-# Adding Accounts and Commodities
+# Accounts and commodities
 
-To keep your ledger organized, you must explicitly declare the accounts and commodities (currencies, stocks, crypto) that you use in your transactions.
+Before you can use an account in a transaction, Beancount needs to know it exists. Commodities (currencies, shares, crypto) don't have to be declared, but declaring them lets you add a price source, a name and a logo.
+
+This page covers how they're written in your files and the extra details the plugin understands. For the buttons, see:
+
+- **Open or close an account:** [Accounts & Balances tab](../dashboards/accounts-balances.md#open-an-account)
+- **Add a commodity:** [Commodities tab](../dashboards/commodities.md#add-a-commodity)
 
 ---
 
-## 🏦 Managing Accounts
+## Accounts
 
-Beancount requires you to open an account before you can post transactions to it. If you try to write a transaction using an undeclared account, Beancount will raise an error.
-
-### Account Types
-Beancount supports five root account types:
-*   `Assets`: Money you own (e.g. `Assets:Checking`, `Assets:Brokerage`).
-*   `Liabilities`: Money you owe (e.g. `Liabilities:CreditCard`, `Liabilities:CarLoan`).
-*   `Equity`: Represents net worth initialization (e.g. `Equity:OpeningBalances`).
-*   `Income`: Revenue sources (e.g. `Income:Salary`, `Income:Interest`).
-*   `Expenses`: Outflows (e.g. `Expenses:Food:Groceries`, `Expenses:Housing:Rent`).
-
-### Open and Close Directives
-To declare an account, use the `open` directive with a date. You can also specify the currencies the account is allowed to hold:
+Accounts live in `accounts.beancount`. Each one starts with an `open` line:
 
 ```beancount
-2020-01-01 open Assets:Checking USD, EUR
+2020-01-01 open Assets:Checking USD
 ```
 
-To close an account (preventing future transactions on it), use the `close` directive:
+That is: the date it starts, `open`, the account name, and optionally the currencies it may hold. Leave the currencies off to allow any. Separate several with commas: `USD, EUR`.
 
-```2026-05-30 close Assets:Checking```
+The name must start with one of the five types: `Assets`, `Liabilities`, `Equity`, `Income` or `Expenses`. See [Beancount basics](../getting-started/beancount-basics.md#1-everything-is-an-account).
+
+To retire an account, add a `close` line. After that date, it can't be used in new transactions:
+
+```beancount
+2026-05-30 close Assets:Checking
+```
+
+### Extra details the plugin uses
+
+Put these on indented lines under the `open` line:
+
+```beancount
+2020-01-01 open Assets:Checking USD
+  reconcile: 30
+  aliases: "CHASE CHK|Chase Checking"
+```
+
+| Key | What it does |
+|---|---|
+| `reconcile` | Days between checks against your bank. Shows the account on the [Reconciliation](../reconciliation.md) tab. |
+| `aliases` | Words from bank statements that mean this account, separated by `\|`. Used by [CSV import](./importing-statements.md). See [Account aliases](./account-aliases.md). |
+
+You can set both without editing the file: `reconcile` from **Account details**, and `aliases` with the **Manage account aliases** command.
 
 ---
 
-### Managing Accounts via UI
+## Commodities
 
-You don't have to write these directives manually. You can manage accounts directly from the dashboard:
+Commodities live in `commodities.beancount`:
 
-1.  Open the **Unified Dashboard** and navigate to the **Accounts & Balances** tab.
-2.  In the top right header controls, click:
-    *   **➕ Open Account**: Launches a modal where you enter the new account name (with autocomplete prefixes), select the opening date, list allowed currencies, and optionally set a reconciliation interval (in days).
-    *   **❌ Close Account**: Launches a modal where you select an active account and the closing date.
-3.  The plugin appends the appropriate directive to `accounts.beancount` in your structured layout folder.
-4.  The dashboard refreshes automatically, updating your account lists.
-
-### Account Aliases
-An account's `open` directive can carry `aliases` metadata: words from your bank statements that point to it, used when [importing statements](./importing-statements.md) to pick each row's account.
-
-```beancount
-2020-01-01 open Expenses:Transport
-  aliases: "Uber|Ola"
-```
-
-Run **"Manage account aliases"** from the Command Palette to see and edit every account's aliases in one place. See [Account Aliases](./account-aliases.md).
-
----
-
-## 🪙 Declaring Commodities
-
-A **commodity** is any unit of currency or asset tracked in your ledger (e.g., USD, EUR, AAPL, BTC). While Beancount can use currencies without explicit declaration, declaring them allows you to attach useful metadata.
-
-### Commodity Syntax
-Declare a commodity with the `commodity` directive:
-
-```beancount
-2020-01-01 commodity AAPL
-```
-
-### Metadata Annotations
-Our plugin recognizes specific metadata key-value pairs indented under the commodity directive to customize the dashboard display:
-
-*   `name`: The full display name of the commodity (e.g., `"Apple Inc."`).
-*   `logo`: A URL to an icon/image of the commodity (displays as an avatar in the Commodities tab).
-*   `price`: The automated price source for the commodity (see [Adding Price Metadata](./adding-price-metadata.md)).
-
-#### Example:
 ```beancount
 2020-01-01 commodity BTC
   name: "Bitcoin"
@@ -82,30 +62,18 @@ Our plugin recognizes specific metadata key-value pairs indented under the commo
   price: "USD:coinbase/BTC-USD"
 ```
 
-#### Sourcing Logo URLs
+Symbols are written in capitals and can include digits and `. _ - '`, e.g. `AAPL`, `BTC`, `VWRL.L`.
 
-If you want to add logos to your commodities but aren't sure where to host or find them, you can use several free public services and CDNs:
+| Key | What it does |
+|---|---|
+| `name` | Full name shown on the [Commodities tab](../dashboards/commodities.md). There's no form field for this; add it in the file. |
+| `logo` | Image URL shown on the commodity's card. |
+| `price` | Where to fetch prices from. See [Prices](./adding-price-metadata.md#set-a-price-source). |
 
-*   **Stocks / Companies:** Use [Logo.dev](https://www.logo.dev/), which replaced the now-discontinued Clearbit Logo API. It provides logo images by company domain; check their site for the current URL format and free public token.
-*   **Fiat Currencies:** Use [Flagpedia](https://flagpedia.net/download/api) or [Flagcdn](https://flagcdn.com/). They provide flag images based on country codes (e.g., `https://flagcdn.com/w40/us.png` for USD).
-*   **Cryptocurrencies:** Use public repositories like [TrustWallet Assets](https://github.com/trustwallet/assets) or search on sites like [CryptoLogos](https://cryptologos.cc/).
+### Finding logo URLs
 
-Simply copy the image link from these sources and paste it into the `logo` metadata field!
+- **Companies:** [Logo.dev](https://www.logo.dev/) serves logos by company website. Check their site for the URL format and free token.
+- **Currencies:** [Flagcdn](https://flagcdn.com/) serves country flags, e.g. `https://flagcdn.com/w40/us.png` for USD.
+- **Crypto:** [TrustWallet Assets](https://github.com/trustwallet/assets) or [CryptoLogos](https://cryptologos.cc/).
 
-
----
-
-### Declaring Commodities via UI
-
-You can configure and declare commodities directly from the dashboard:
-
-1.  Open the **Unified Dashboard** and navigate to the **Commodities** tab.
-2.  Click the **+ Add Commodity** button in the header to create a new one. Fill in:
-    *   **Symbol**: The ticker/currency symbol (e.g., `AAPL`, `EUR`).
-    *   **Date**: When the commodity was first introduced.
-    *   **Price Source** *(optional)*: The automated price source (see [Adding Price Metadata](./adding-price-metadata.md)) — has a **Test** button to verify it resolves before saving.
-    *   **Logo URL** *(optional)*: Image link for the icon — also has a **Test** button that previews the image.
-3.  Click on an existing commodity's row to open its detail view, where you can edit its **Price Source** or **Logo** in place and see its price history.
-4.  The plugin writes the commodity directive and any price/logo metadata to `commodities.beancount` in your structured layout.
-
-*Note:* the `name` metadata key (display name) is read and shown by the dashboard if present, but there's currently no UI field to set it — add it by editing the commodity directive directly, as shown in the example above.
+Paste the image link into the commodity's logo field, then click **Test** to preview it.

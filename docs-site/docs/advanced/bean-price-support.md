@@ -1,42 +1,72 @@
 ---
 sidebar_position: 3
+title: Automatic price fetching
 ---
 
-# Bean Price Support
+# Automatic price fetching
 
-## Overview
+The plugin can look up current prices for your shares, funds, crypto and currencies online, and add them to your ledger. That keeps your net worth up to date without typing prices by hand. It uses [bean-price](https://github.com/beancount/beanprice), a free tool from the Beancount project.
 
-Our plugin supports [bean-price](https://github.com/beancount/beanprice), a tool that fetches market data prices from various sources on the internet and renders them in plain text accounting price syntax.
+---
 
-This feature allows you to keep your Beancount ledger updated with the latest market values for commodities, currencies, and cryptocurrencies.
+## Set it up
 
-## Configuration
+1. **Install bean-price** if you didn't during setup:
 
-To fetch the latest prices for your commodities, you need to ensure that they have the appropriate `price` metadata attached to their Beancount directive.
+   ```bash
+   pip install beanprice
+   ```
 
-The syntax for the `price` metadata is generally `<CURRENCY>:<module>/<ticker>`.
+2. **Connect it.** In **Settings → Connection**, check that **Bean Price Command** shows `bean-price` (or the full path to it), and click **Verify**.
+3. **Give each commodity a price source,** e.g. `USD:yahoo/AAPL`. See [Prices: set a price source](../adding-data/adding-price-metadata.md#set-a-price-source).
 
-**Example:**
+## Fetch prices now
 
-```beancount
-2000-01-01 commodity AAPL
-  price: "USD:yahoo/AAPL"
-```
+Use either of these:
 
-## Supported Standard Sources
+- Click **Update Prices** on the [Commodities tab](../dashboards/commodities.md).
+- Run **Beancount Ledger: Fetch commodity prices** from the command palette.
 
-The plugin supports all the standard price sources provided by `bean-price`. Below is a list of the available modules and what they provide:
+A notice tells you how many new prices were saved.
 
-| Name                    | Module                    | Provides prices for                                  | Base currency                                | Latest price | Historical price |
-|-------------------------|---------------------------|------------------------------------------------------|----------------------------------------------|--------------|------------------|
-| [Alphavantage](https://www.alphavantage.co/) | `beanprice.alphavantage`  | Stocks, FX, Crypto                                   | Many currencies                              | ✓            | ✕                |
-| [Coinbase](https://www.coinbase.com/)     | `beanprice.coinbase`      | Most common (crypto)currencies                       | Many currencies                              | ✓            | ✓                |
-| [Coincap](https://coincap.io/)       | `beanprice.coincap`       | Most common (crypto)currencies                       | USD                                          | ✓            | ✓                |
-| [Coinmarketcap](https://coinmarketcap.com/) | `beanprice.coinmarketcap` | Most common (crypto)currencies                       | Many Currencies                              | ✓            | ✕                |
-| [European Central Bank API](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) | `beanprice.ecbrates`      | Many currencies                                      | Many currencies (Derived from EUR rates)     | ✓            | ✓                |
-| [OANDA](https://www.oanda.com/)         | `beanprice.oanda`         | Many currencies                                      | Many currencies                              | ✓            | ✓                |
-| [Quandl](https://data.nasdaq.com/)        | `beanprice.quandl`        | Various datasets                                     | Various datasets                             | ✓            | ✓                |
-| [Rates API](https://ratesapi.io/)     | `beanprice.ratesapi`      | Many currencies                                      | Many currencies                              | ✓            | ✓                |
-| [Thrift Savings Plan](https://www.tsp.gov/) | `beanprice.tsp`           | TSP Funds                                            | USD                                          | ✓            | ✓                |
-| [Yahoo](https://finance.yahoo.com/)         | `beanprice.yahoo`         | Many currencies                                      | Many currencies                              | ✓            | ✓                |
-| [EastMoneyFund(天天基金)](http://fund.eastmoney.com/) | `beanprice.eastmoneyfund` | Chinese Funds                                        | CNY                                          | ✓            | ✓                |
+## Fetch prices on a schedule
+
+1. In **Settings → General**, turn on **Enable automatic price fetching**.
+2. Set **Fetch interval (hours)**. The default, `24`, means once a day.
+
+Fetching runs in the background while Obsidian is open. **Last automatic fetch** in Settings shows when it last ran.
+
+## How it works
+
+The plugin runs `bean-price` on your main ledger file. `bean-price` finds every commodity with a `price:` source and fetches today's price for each. The plugin then adds the results to `prices.beancount`, skipping any it already has, so running it often is safe.
+
+If a price doesn't arrive, test that commodity's source with **Test** in its details on the Commodities tab. The error from `bean-price` usually says what's wrong, such as an unknown ticker or no connection.
+
+---
+
+## Price sources
+
+These are the sources `bean-price` includes. In a price source, use the name in the first column, e.g. `USD:coinbase/BTC-USD`.
+
+| Name | Prices for | Notes |
+|---|---|---|
+| `yahoo` | Shares, funds, ETFs, indices, currencies | The most widely used. Add the exchange suffix for non-US shares, e.g. `RELIANCE.NS`. |
+| `coinbase` | Crypto | Many quote currencies. |
+| `coincap` | Crypto | USD only. |
+| `coinmarketcap` | Crypto | Needs an API key. |
+| `alphavantage` | Shares, currencies, crypto | Needs an API key. Latest prices only. |
+| `ecbrates` | Currencies | European Central Bank reference rates. |
+| `oanda` | Currencies | |
+| `quandl` | Various datasets | Needs an API key. |
+| `tsp` | US Thrift Savings Plan funds | USD. |
+| `eastmoneyfund` | Chinese funds | CNY. |
+
+For ticker formats and API keys, see the [bean-price documentation](https://github.com/beancount/beanprice). Online services change over time, so if one stops working, check there first.
+
+---
+
+## Related
+
+- [Prices](../adding-data/adding-price-metadata.md): price sources, and adding prices by hand.
+- [Commodities tab](../dashboards/commodities.md): see which prices are missing or out of date.
+- [Settings](../settings.md#general): the price fetching settings.

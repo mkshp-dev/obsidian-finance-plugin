@@ -1,12 +1,15 @@
 ---
 sidebar_position: 1
+title: BQL queries
 ---
 
-# BQL Queries
+# BQL queries
 
 ![BQL Queries and Inline Results](/img/Query.png)
 
-The plugin brings the full power of **Beancount Query Language (BQL)** directly into Obsidian. You can execute SQL-like queries against your financial data and display the results in your notes.
+BQL (Beancount Query Language) lets you ask questions of your ledger from inside a note: "What did I spend by category this year?", "What's my checking balance?" The answer appears in the note and stays up to date as your ledger changes.
+
+If you've used SQL, BQL will look familiar. If not, start with the examples below and change the account names to yours. The [Query recipes](../advanced/advanced-queries.md) page has many more.
 
 The plugin supports two distinct modes:
 1.  **Code Blocks**: For detailed analysis and tables.

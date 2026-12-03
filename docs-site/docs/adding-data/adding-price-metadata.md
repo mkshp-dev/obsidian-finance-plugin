@@ -1,92 +1,70 @@
 ---
 sidebar_position: 4
+title: Prices
 ---
 
-# Adding Price Metadata
+# Prices
 
-To keep your assets (like stocks, ETFs, mutual funds, or cryptocurrencies) valued at their current market price in your dashboards, you need price data. This guide covers how to record prices and set up automated price fetching.
+A price says what one unit of something was worth on a date, e.g. one Apple share was 182.30 USD on 28 May. The dashboard uses the latest price to value your shares, crypto and foreign cash in your operating currency.
+
+Without a price, a holding is left out of Total Balance and net worth. The [Commodities tab](../dashboards/commodities.md) shows which prices are missing or old.
+
+You can add prices by hand, or have them fetched for you.
 
 ---
 
-## 📈 Price Directives Syntax
+## Add a price by hand
 
-In Beancount, a price directive records the historical value of a commodity in a specific currency on a particular date:
+Open `prices.beancount` in the [File editor](./editing-files.md), type `price` at the start of a line, and pick the template. Then fill in the symbol, amount and currency:
 
-```beancount
-YYYY-MM-DD price SYMBOL PRICE_AMOUNT QUOTE_CURRENCY
-```
-
-### Examples:
 ```beancount
 2026-05-28 price AAPL 182.30 USD
-2026-05-28 price BTC 67450.00 USD
+2026-05-28 price EUR 1.08 USD
 ```
 
-These directives are typically stored in `prices.beancount` in your structured layout folder.
+Read the first line as *on 28 May 2026, one AAPL was worth 182.30 USD*.
 
----
+Adding a price by hand is useful for things no online source covers, like a house, a private fund or a pension valuation. Add a new price whenever you get a new valuation.
 
-## 🪙 Price Sources in Commodity Metadata
+## Set a price source
 
-The command-line tool **`bean-price`** can fetch these price directives from the internet automatically. To do this, you must annotate each commodity with a `price:` metadata entry specifying where to download the data.
+A price source tells `bean-price` where to look up a commodity's price online. It's written as:
 
-The format for the price metadata value is:
 ```
-"QUOTE_CURRENCY:SOURCE/TICKER"
+CURRENCY:source/TICKER
 ```
 
-### Common Price Sources:
+- **CURRENCY:** the currency you want the price in.
+- **source:** the website to ask.
+- **TICKER:** that site's symbol for it.
 
-1.  **Yahoo Finance** (Best for global stocks, ETFs, and indices):
-    *   US Stocks: `"USD:yahoo/AAPL"`
-    *   US Mutual Funds / ETFs: `"USD:yahoo/VTSAX"`
-    *   Foreign Tickers (include suffix): `"INR:yahoo/RELIANCE.NS"` (NSE India), `"CAD:yahoo/SHOP.TO"` (TSX Canada)
-2.  **Coinbase** (Best for cryptocurrencies):
-    *   Bitcoin: `"USD:coinbase/BTC-USD"`
-    *   Ethereum: `"USD:coinbase/ETH-USD"`
+| For | Price source |
+|---|---|
+| US shares and ETFs | `USD:yahoo/AAPL`, `USD:yahoo/VTI` |
+| Shares on other exchanges | add the exchange suffix, e.g. `INR:yahoo/RELIANCE.NS`, `CAD:yahoo/SHOP.TO` |
+| Crypto | `USD:coinbase/BTC-USD`, `USD:coinbase/ETH-USD` |
 
-#### Example Commodity Declaration:
+The full list of sources is in [Automatic price fetching](../advanced/bean-price-support.md#price-sources).
+
+**To set it:**
+
+1. Click the commodity's card on the [Commodities tab](../dashboards/commodities.md).
+2. Type the price source.
+3. Click **Test**. You'll see the fetched price, or the error from `bean-price`.
+
+Or write it in `commodities.beancount`:
+
 ```beancount
 2020-01-01 commodity AAPL
   name: "Apple Inc."
   price: "USD:yahoo/AAPL"
 ```
 
----
-
-## 🧪 Configuring and Testing Price Sources
-
-You can add and test price sources directly through the plugin UI:
-
-1.  Go to the **Unified Dashboard** → **Commodities** tab.
-2.  Click on a commodity row to open its detailed view modal.
-3.  In the **Price Source** field, enter the format (e.g., `USD:yahoo/AAPL`).
-4.  Click the **Test** button:
-    *   The plugin validates the format.
-    *   It runs a live command (`bean-price -e ...`) in the background to fetch a quote.
-    *   If successful, it displays the retrieved price in green. If it fails, it displays the error from `bean-price`.
-5.  Click **Save** to write the configuration to your `commodities.beancount` file.
+Then fetch prices with **Update Prices**, or turn on automatic fetching. See [Automatic price fetching](../advanced/bean-price-support.md).
 
 ---
 
-## 🔄 Automated Price Fetching
+## Related
 
-Once your commodities are annotated with price sources, you can let the plugin fetch daily prices automatically.
-
-### How It Works:
-1.  The plugin schedules a background execution of `bean-price <main_ledger>`.
-2.  `bean-price` reads the ledger, detects all commodities with `price:` metadata, and contacts the online sources.
-3.  The plugin receives the output, filters and deduplicates the price lines against your existing entries in `prices.beancount`, and appends only *new* price lines.
-4.  Your historical price log grows over time without manual intervention.
-
-### Enabling Scheduled Fetching:
-1.  Go to **Settings → Beancount Ledger → General**.
-2.  Toggle **"Enable automatic price fetching"** to **On**.
-3.  Set the **Fetch interval (hours)** (e.g., `24` hours).
-4.  The scheduled fetch starts running immediately.
-
-### Manual Price Fetch:
-To run a price fetch immediately, open the Command Palette (`Ctrl/Cmd + P`) and execute:
-**"Fetch commodity prices"**
-
-A desktop notification will report how many new price directives were appended to your `prices.beancount` file.
+- [Commodities tab](../dashboards/commodities.md): see how current your prices are.
+- [Accounts & Balances tab](../dashboards/accounts-balances.md#value-investments-and-foreign-currency): Market Value, At Cost and Units.
