@@ -82,7 +82,7 @@ const config: Config = {
       title: 'Beancount ledger',
       logo: {
         alt: 'Beancount ledger Logo',
-        src: 'img/logo.png',
+        src: 'img/favicon.png',
       },
       items: [
         {
