@@ -120,19 +120,9 @@ The promise rejects if snippets are turned off, no snippet has that name, the da
 
 ## Examples
 
-### Add a frequent transaction from a button in a note
+### Buttons and hotkeys in your vault
 
-With the [Buttons](https://github.com/shabegom/buttons) plugin, or any plugin that runs JavaScript:
-
-```javascript
-const api = app.plugins.plugins['beancount-finance']?.api;
-try {
-  await api.addSnippetTransaction('Coffee');
-  new Notice('Coffee added');
-} catch (e) {
-  new Notice(e.message);
-}
-```
+For copy-paste recipes that add transactions from Dataview, Datacore, JS Engine, Meta Bind, Templater, QuickAdd, Buttons or Commander, see [Add transactions from other plugins](./adding-data/quick-add-recipes.md).
 
 ### Add a transaction from text
 

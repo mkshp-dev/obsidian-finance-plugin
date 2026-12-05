@@ -1,7 +1,5 @@
 # Beancount Ledger
 
-![Plugin Logo](logo.png)
-
 [![CI Check](https://github.com/mkshp-dev/obsidian-finance-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/mkshp-dev/obsidian-finance-plugin/actions/workflows/ci.yml)
 [![Docs Portal](https://img.shields.io/badge/docs-docusaurus-blue.svg)](https://docs.mkshp.dev/obsidian-finance-plugin/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

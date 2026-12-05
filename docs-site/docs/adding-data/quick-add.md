@@ -73,4 +73,4 @@ A snippet with fill-in fields always opens the form, with the field's default (`
 
 *   **Undoing an add**: the transaction is a normal ledger entry. Delete or edit it from the [Journal](../dashboards/journal.md).
 *   **Recurring on a fixed date?** Use [Upcoming Transactions](../upcoming-transactions.md) instead, which reminds you when each one is due.
-*   **Buttons in your notes**: other plugins (Buttons, QuickAdd, Templater, Commander) can add a specific snippet directly through the [Plugin API](../plugin-api.md#apiaddsnippettransactionname-options), e.g. a "Coffee" button in your daily note.
+*   **Buttons and hotkeys elsewhere**: other plugins (Dataview, Templater, QuickAdd, Meta Bind and more) can add a specific snippet in one click. See [Add transactions from other plugins](./quick-add-recipes.md).

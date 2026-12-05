@@ -34,6 +34,7 @@ const sidebars: SidebarsConfig = {
       items: [
         doc('workflows/first-time-account-setup', 'Set up your accounts'),
         doc('adding-data/importing-statements', 'Import a bank statement'),
+        doc('adding-data/quick-add-recipes', 'Add transactions from other plugins'),
         doc('workflows/periodic-reconciliation', 'Reconcile your accounts'),
         doc('workflows/tracking-subscriptions', 'Track subscriptions and bills'),
         doc('workflows/loans-and-amortization', 'Track a loan'),
