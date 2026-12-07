@@ -12,6 +12,7 @@
 	export let folderNameError = '';
 	export let isFolderNameValid = true;
 	export let isSubmitting = false;
+	export let setupError = '';
 
 	export let onSelectDataChoice: (choice: 'demo' | 'existing') => void;
 	export let onBack: () => void;
@@ -149,6 +150,12 @@
 	</div>
 {/if}
 
+{#if setupError}
+	<div class="setup-error" role="alert">
+		<strong>Setup failed:</strong> {setupError}
+	</div>
+{/if}
+
 <!-- Action buttons -->
 <div class="action-row">
 	<button on:click={onBack}>← Back</button>
@@ -170,6 +177,18 @@
 		font-size: var(--font-ui-small);
 		margin: 0 0 var(--size-4-4) 0;
 		line-height: var(--line-height-normal);
+	}
+
+	.setup-error {
+		background: rgba(var(--color-red-rgb), 0.1);
+		border-left: 4px solid var(--text-error);
+		padding: var(--size-4-3);
+		border-radius: var(--radius-s);
+		margin-top: var(--size-4-4);
+		font-size: var(--font-ui-small);
+		color: var(--text-normal);
+		line-height: var(--line-height-normal);
+		overflow-wrap: anywhere;
 	}
 
 	.onboarding-warning-callout {

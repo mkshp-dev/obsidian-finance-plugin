@@ -43,7 +43,7 @@ Then set:
 
 | Field | What it means |
 |---|---|
-| **Folder name** | The vault folder for your ledger. Default `Finances`. It must not exist yet. |
+| **Folder name** | The vault folder for your ledger. Default `Finances`. It must not exist yet; the wizard warns you if it does. |
 | **Transaction file period** | **Yearly:** one file per year, `2026.beancount`. **Monthly:** one per month, `2026/2026-07.beancount`. Yearly suits most people. |
 | **Operating currency** | Your main currency, e.g. `USD`. Totals are shown in it. You can change it later in [Settings](../settings.md). |
 
