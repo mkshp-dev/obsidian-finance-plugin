@@ -12,6 +12,7 @@
 	export let folderNameError = '';
 	export let isFolderNameValid = true;
 	export let isSubmitting = false;
+	export let setupError = '';
 
 	export let onSelectDataChoice: (choice: 'demo' | 'existing') => void;
 	export let onBack: () => void;
@@ -25,8 +26,8 @@
 
 {#if !beanQueryValid}
 	<div class="onboarding-warning-callout">
-		<strong>⚠️ bean-query not configured</strong> — Dashboard features won't work until it's set up in Settings → Connection.
-		You can still create the folder structure with demo data now.
+		<strong>⚠️ bean-query not configured</strong> — Setting up your ledger needs bean-query, for demo data too.
+		Go back to connect it, or set it up later in Settings → Connection and run the setup wizard again.
 	</div>
 {/if}
 
@@ -149,6 +150,12 @@
 	</div>
 {/if}
 
+{#if setupError}
+	<div class="setup-error" role="alert">
+		<strong>Setup failed:</strong> {setupError}
+	</div>
+{/if}
+
 <!-- Action buttons -->
 <div class="action-row">
 	<button on:click={onBack}>← Back</button>
@@ -170,6 +177,18 @@
 		font-size: var(--font-ui-small);
 		margin: 0 0 var(--size-4-4) 0;
 		line-height: var(--line-height-normal);
+	}
+
+	.setup-error {
+		background: rgba(var(--color-red-rgb), 0.1);
+		border: 1px solid rgba(var(--color-red-rgb), 0.4);
+		padding: var(--size-4-3);
+		border-radius: var(--radius-s);
+		margin-top: var(--size-4-4);
+		font-size: var(--font-ui-small);
+		color: var(--text-normal);
+		line-height: var(--line-height-normal);
+		overflow-wrap: anywhere;
 	}
 
 	.onboarding-warning-callout {

@@ -41,6 +41,49 @@ export function formatSignificantAmount(amount: number, minDecimals = 2, maxDeci
     return amount.toLocaleString(undefined, { minimumFractionDigits: minDecimals, maximumFractionDigits: maxDecimals });
 }
 
+// --- BQL CELL CLEANUP ---
+
+const POSITION_RE = /^-?\d[\d.]*\s[A-Z][A-Z0-9'._-]*(\s\{[^}]*\})?$/;
+
+/**
+ * Tidies a position or inventory cell from bean-query's CSV output.
+ *
+ * bean-query lines inventories up in columns: each currency gets its own
+ * comma-separated slot, padded with spaces, and slots are left blank on rows
+ * that don't hold that currency. Read raw, that shows stray commas, e.g.
+ * "           , 9000.00 USD" or " 450.00 CAD,            ", and padding such as
+ * "10    AAPL  {   187.00 USD}".
+ *
+ * This drops the blank slots and the padding: "9000.00 USD", "450.00 CAD",
+ * "10 AAPL {187.00 USD}", "7 AAPL {187.00 USD}, 688.45 USD". Cells that aren't
+ * made only of positions are returned unchanged, so text with commas is safe.
+ */
+export function tidyInventoryCell(cell: string): string {
+    // Split on commas outside {...}: a cost can hold a comma, e.g. {150 USD, 2026-01-02}.
+    const parts: string[] = [];
+    let depth = 0;
+    let current = '';
+    for (const char of cell) {
+        if (char === '{') depth++;
+        else if (char === '}') depth = Math.max(0, depth - 1);
+        if (char === ',' && depth === 0) {
+            parts.push(current);
+            current = '';
+        } else {
+            current += char;
+        }
+    }
+    parts.push(current);
+
+    const positions = parts
+        .map(p => p.replace(/\s+/g, ' ').replace(/\{ /g, '{').replace(/ \}/g, '}').trim())
+        .filter(p => p !== '');
+
+    if (positions.length === 0) return parts.length > 1 ? '' : cell;
+    if (!positions.every(p => POSITION_RE.test(p))) return cell;
+    return positions.join(', ');
+}
+
 // --- METADATA PARSER ---
 
 /**

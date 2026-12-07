@@ -57,10 +57,11 @@
 			<label for="posting-currency-{index}">Currency</label>
 			<input
 				id="posting-currency-{index}"
+				type="text"
 				bind:value={posting.currency}
 				list="currencies-list"
 				placeholder={operatingCurrency}
-				maxlength="3"
+				maxlength="24"
 			/>
 		</div>
 
@@ -135,7 +136,7 @@
 						bind:value={posting.cost.currency}
 						list="currencies-list"
 						placeholder={operatingCurrency}
-						maxlength="3"
+						maxlength="24"
 					/>
 				</div>
 
@@ -192,10 +193,11 @@
 					<label for="price-currency-{index}">Currency</label>
 					<input
 						id="price-currency-{index}"
+						type="text"
 						bind:value={posting.price.currency}
 						list="currencies-list"
 						placeholder={operatingCurrency}
-						maxlength="3"
+						maxlength="24"
 					/>
 				</div>
 

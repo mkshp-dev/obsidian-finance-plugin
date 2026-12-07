@@ -23,6 +23,7 @@ function cleanOtherCurrencies(bqlOtherCurrencies: string): string {
 		.join('\n');
 }
 import { Logger } from '../utils/logger';
+import { buildAccountHierarchy, sumAccountTotals, type AccountRow } from '../utils/accountHierarchy';
 
 /**
  * Interface representing a node in the balance sheet hierarchy.
@@ -44,6 +45,10 @@ export interface AccountItem {
 	isCategory: boolean;
 	/** Child accounts/categories. */
 	children?: AccountItem[];
+	/** Balance posted to this account itself, not counting subaccounts. */
+	ownAmountNumber?: number;
+	/** Other currencies held by this account itself, not counting subaccounts. */
+	ownOtherCurrencies?: string;
 }
 
 /**
@@ -121,100 +126,15 @@ export class BalanceSheetController {
 		});
 	}
 
-	/**
-	 * Builds a hierarchical structure from flat account entries.
-	 * @param {[string, number, string][]} accounts - List of [accountName, amountNumber, otherCurrencies] tuples.
-	 * @returns {AccountItem[]} The list of root account items.
-	 */
-	private buildAccountHierarchy(accounts: [string, number, string][]): AccountItem[] {
-		const reportingCurrency = this.plugin.settings.operatingCurrency;
-		const decimals = this.plugin.currencyPrecisionService.getDecimals(reportingCurrency);
-		const accountMap = new Map<string, AccountItem>();
-		const rootAccounts: AccountItem[] = [];
-
-		// Group accounts by their hierarchy levels
-		for (const [fullAccount, amountNumber, otherCurrencies] of accounts) {
-			const convertedAmount = `${amountNumber.toFixed(decimals)} ${reportingCurrency}`;
-
-			const parts = fullAccount.split(':');
-			let currentPath = '';
-
-			// Build hierarchy from root to leaf
-			for (let i = 0; i < parts.length; i++) {
-				const part = parts[i];
-				const parentPath = currentPath;
-				currentPath = currentPath ? `${currentPath}:${part}` : part;
-				
-				if (!accountMap.has(currentPath)) {
-					// Always use reporting currency for all valuation methods
-					const item: AccountItem = {
-						account: currentPath,
-						displayName: part,
-						level: i,
-						amount: i === parts.length - 1 ? convertedAmount : `0.00 ${reportingCurrency}`,
-						amountNumber: i === parts.length - 1 ? amountNumber : 0,
-						otherCurrencies: i === parts.length - 1 ? otherCurrencies : '',
-						isCategory: i < parts.length - 1,
-						children: []
-					};
-
-					accountMap.set(currentPath, item);
-
-					// Add to parent's children or root
-					if (parentPath && accountMap.has(parentPath)) {
-						accountMap.get(parentPath)!.children!.push(item);
-					} else if (i === 0) {
-						rootAccounts.push(item);
-					}
-				} else if (i === parts.length - 1) {
-					// Update leaf account amount and other currencies
-					const existing = accountMap.get(currentPath)!;
-					existing.amount = convertedAmount;
-					existing.amountNumber = amountNumber;
-					existing.otherCurrencies = otherCurrencies;
-				}
-			}
-		}
-
-		// Calculate category totals (bottom-up)
-		// Always use reporting currency for all valuation methods
-		this.calculateCategoryTotals(rootAccounts, reportingCurrency);
-
-		return rootAccounts;
+	/** Builds the account tree with each parent's total (own balance + subaccounts). */
+	private buildAccountHierarchy(accounts: AccountRow[]): AccountItem[] {
+		const currency = this.plugin.settings.operatingCurrency;
+		return buildAccountHierarchy(accounts, currency, this.plugin.currencyPrecisionService.getDecimals(currency));
 	}
 
-	/**
-	 * Recursively calculates totals for category nodes based on children.
-	 * @param {AccountItem[]} accounts - The account nodes to process.
-	 * @param {string} currency - The reporting currency.
-	 * @returns {number} The sum of amounts.
-	 */
+	/** Sums the totals of the given top-level nodes (recomputing their totals). */
 	private calculateCategoryTotals(accounts: AccountItem[], currency: string): number {
-		let total = 0;
-		const decimals = this.plugin.currencyPrecisionService.getDecimals(currency);
-		for (const account of accounts) {
-			if (account.children && account.children.length > 0) {
-				const childTotal = this.calculateCategoryTotals(account.children, currency);
-				account.amountNumber = childTotal;
-
-				// Always show amount with reporting currency
-				account.amount = `${childTotal.toFixed(decimals)} ${currency}`;
-				
-				// Aggregate other currencies from children - collect unique currencies
-				const childOtherCurrencies = account.children
-					.map(child => child.otherCurrencies)
-					.filter(curr => curr && curr.trim() !== '')
-					.flatMap(curr => curr.split(/[,\n]/).map(c => c.trim()))
-					.filter((curr, index, arr) => arr.indexOf(curr) === index && curr !== '') // Remove duplicates and empty strings
-					.join('\n'); // Use newlines for better multi-line display
-				account.otherCurrencies = childOtherCurrencies;
-				
-				total += childTotal;
-			} else {
-				total += account.amountNumber;
-			}
-		}
-		return total;
+		return sumAccountTotals(accounts, currency, this.plugin.currencyPrecisionService.getDecimals(currency));
 	}
 
 	/**

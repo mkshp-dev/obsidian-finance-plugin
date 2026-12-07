@@ -52,6 +52,8 @@
 	let operatingCurrency = plugin.settings.operatingCurrency || 'USD';
 	let beancountFiles: string[] = [];
 	let isSubmitting = false;
+	/** Error from the last Set Up attempt, shown in the wizard (not only as a notice). */
+	let setupError = '';
 
 	// ── Folder name validation ──
 	const INVALID_FOLDER_CHARS = /[/\\:*?"<>|]/;
@@ -59,8 +61,12 @@
 		? 'Folder name cannot be empty'
 		: INVALID_FOLDER_CHARS.test(structuredFolderName)
 			? 'Folder name contains invalid characters ( / \\ : * ? " < > | )'
-			: '';
+			: app.vault.getAbstractFileByPath(structuredFolderName.trim())
+				? `"${structuredFolderName.trim()}" already exists in your vault. Choose another folder name.`
+				: '';
 	$: isFolderNameValid = !folderNameError;
+	// A changed name or choice clears the last setup error.
+	$: structuredFolderName, dataChoice, existingFilePath, (setupError = '');
 
 	onMount(async () => {
 		// Detect platform for install tab defaults
@@ -230,6 +236,7 @@
 		}
 
 		isSubmitting = true;
+		setupError = '';
 
 		try {
 			if (dataChoice === 'demo') {
@@ -250,6 +257,7 @@
 		} catch (error: any) {
 			Logger.error('[Onboarding] Setup failed', error);
 			const msg = error?.message || 'Setup failed. See console for details.';
+			setupError = msg;
 			new Notice(`Setup failed: ${msg}`, 8000);
 		} finally {
 			isSubmitting = false;
@@ -281,15 +289,18 @@
 		// @ts-ignore
 		const tempAbsolutePath = adapter.getFullPath(tempFile.path);
 
-		const result = await migrateToStructuredLayout(plugin, structuredFolderName, tempAbsolutePath);
-		if (!result.success) {
-			throw new Error(`Migration failed: ${result.error}`);
-		}
-
 		try {
-			await app.vault.delete(tempFile);
-		} catch (cleanupErr) {
-			Logger.warn('Onboarding: Failed to clean up temp file', cleanupErr);
+			const result = await migrateToStructuredLayout(plugin, structuredFolderName.trim(), tempAbsolutePath);
+			if (!result.success) {
+				throw new Error(result.error);
+			}
+		} finally {
+			// Remove the temp file whether setup worked or not.
+			try {
+				await app.vault.delete(tempFile);
+			} catch (cleanupErr) {
+				Logger.warn('Onboarding: Failed to clean up temp file', cleanupErr);
+			}
 		}
 	}
 
@@ -307,9 +318,9 @@
 			}
 		}
 
-		const result = await migrateToStructuredLayout(plugin, structuredFolderName, sourcePath);
+		const result = await migrateToStructuredLayout(plugin, structuredFolderName.trim(), sourcePath);
 		if (!result.success) {
-			throw new Error(`Migration failed: ${result.error}`);
+			throw new Error(result.error);
 		}
 	}
 
@@ -328,7 +339,7 @@
 <div class="onboarding-container">
 	<!-- Header -->
 	<div class="onboarding-header">
-		<h2>Welcome to Obsidian Finance</h2>
+		<h2>Welcome to Beancount Ledger</h2>
 		<!-- Step progress bar -->
 		<div class="step-bar">
 			<button
@@ -399,6 +410,7 @@
 				{folderNameError}
 				{isFolderNameValid}
 				{isSubmitting}
+				{setupError}
 				onSelectDataChoice={selectDataChoice}
 				onBack={() => currentStep = 'connect'}
 				onCancel={() => modal.close()}

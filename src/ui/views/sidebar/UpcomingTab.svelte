@@ -93,12 +93,44 @@
 		}
 	}
 
+	/** Reloads the schedule list (called by the sidebar's Refresh button). */
+	export function reload() {
+		return loadAll();
+	}
+
+	/** True for a .beancount file inside the ledger folder, where schedules live. */
+	function isLedgerFile(path: string): boolean {
+		const folder = plugin.settings?.structuredFolderName || 'Finances';
+		return path.endsWith('.beancount') && path.startsWith(`${folder}/`);
+	}
+
 	onMount(() => {
 		if (!plugin) return;
 		loadAll();
 		// Reload when a schedule is saved from anywhere (e.g. Journal → Make recurring).
 		const ref = plugin.app.workspace.on(SCHEDULES_CHANGED_EVENT, () => loadAll());
-		return () => plugin.app.workspace.offref(ref);
+
+		// Reload when a ledger file changes outside the plugin (e.g. events.beancount
+		// edited by hand or synced). Debounced so a burst of writes reloads once.
+		let timer: number | undefined;
+		const scheduleReload = (path: string, oldPath?: string) => {
+			if (!isLedgerFile(path) && !(oldPath && isLedgerFile(oldPath))) return;
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => loadAll(), 500);
+		};
+		const vault = plugin.app.vault;
+		const vaultRefs = [
+			vault.on('modify', (f: { path: string }) => scheduleReload(f.path)),
+			vault.on('create', (f: { path: string }) => scheduleReload(f.path)),
+			vault.on('delete', (f: { path: string }) => scheduleReload(f.path)),
+			vault.on('rename', (f: { path: string }, oldPath: string) => scheduleReload(f.path, oldPath)),
+		];
+
+		return () => {
+			plugin.app.workspace.offref(ref);
+			vaultRefs.forEach((r) => vault.offref(r));
+			window.clearTimeout(timer);
+		};
 	});
 
 	function handleAdd() {

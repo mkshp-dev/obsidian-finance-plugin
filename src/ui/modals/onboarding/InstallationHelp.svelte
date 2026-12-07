@@ -17,7 +17,7 @@
 	<div class="install-content">
 		{#if activeInstallTab === 'windows'}
 			<ol>
-				<li>Install <a href="https://www.python.org/downloads/" target="_blank">Python 3.8+</a> (check "Add to PATH" during install)</li>
+				<li>Install <a href="https://www.python.org/downloads/" target="_blank">Python 3.9+</a> (check "Add to PATH" during install)</li>
 				<li>Open PowerShell and run:
 					<pre><code>pip install beancount beanquery beanprice</code></pre>
 				</li>

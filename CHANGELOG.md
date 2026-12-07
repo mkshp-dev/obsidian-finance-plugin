@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
+- **Docs: easier to get started** — The documentation has a new landing page, a 10-minute Quickstart, a Beancount basics page and a sidebar grouped by task; the Add form, Transactions and Overview pages were rewritten and corrected.
+
+- **Fixed: Transactions help tip** — The tip no longer says filters need Refresh; they apply as you type.
+
+- **Fixed: price source hints** — The commodity forms now show the format bean-price accepts (`USD:yahoo/AAPL`), and **Test** no longer rejects `=` in tickers such as `USD:yahoo/EURUSD=X`.
+
+- **Fixed: stray commas in query results** — Amounts from `sum(position)` and similar queries no longer show stray commas or extra spaces in note tables, inline values and the Query tab's test preview, e.g. `9000.00 USD` instead of `, 9000.00 USD`.
+
+- **Fixed: small text and styling issues** — The due dialog no longer repeats its heading, "Failing — off by" has its space back, Snapshot errors wrap between words, and the Add form's Currency fields match the other fields and accept tickers longer than 3 letters (such as `AAPL`).
+- **Fixed: stale Upcoming list** — The Snapshot's Upcoming list now reloads when a ledger file such as `events.beancount` changes outside the plugin, and when you click the Snapshot's Refresh button.
+- **Fixed: setup wizard and existing folders** — The wizard now says right away when the folder name you chose already exists, and shows setup errors in the wizard instead of only in a brief notice.
+- **Fixed: parent account balances** — On the Accounts & Balances and Income Statement tabs, a parent account that holds money itself now counts that balance in its total, not only its subaccounts'.
+- **Fixed: connection command hints** — Settings → Connection and command detection now suggest `python3 -m beanquery` and `python3 -m beanprice.price` instead of the old Beancount 2 module paths.
+- **Fixed: setup wizard name** — The wizard now says "Welcome to Beancount Ledger", and its last step lists the dashboard's six current tabs.
+
+## 2.7.0 - 2026-12-03
+
 - **Quick add for frequent transactions** — A new ⚡ ribbon icon and "Quick add transaction" command open a searchable list of your transaction snippets: Enter adds one dated today, Shift+Enter opens it in the form to review first, and the API gains `addTransaction`, `listSnippets` and `addSnippetTransaction` ([#296](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/296)).
 
 - **Fixed: snippet dates** — Snippets inserted by autocomplete now use today's date even when Obsidian has been open since an earlier day.
@@ -14,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fixed: transactions filed in the wrong period west of UTC** — A transaction dated on the 1st could be written to the previous month's (or year's) file in timezones behind UTC; the file is now chosen from the date as written.
 
 - **Import: formula suggestions** — Formula fields on the mapping page now suggest column names, functions, keywords and (in account fields) accounts as you type; Ctrl+Space shows all that fit.
+
 
 ## 2.6.0 - 2026-11-05
 
