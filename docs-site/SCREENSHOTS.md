@@ -11,19 +11,9 @@ The images the documentation uses live in `static/img/`. **To update one, save t
 - For "filled in" shots, use the example values from the page, so the image matches the text.
 - Show `bean-query` or a short path such as `~/miniconda3/bin/bean-query`, never your full home folder.
 
-## Still to retake
+## Keeping images current
 
-| File | Used on | Retake when |
-|---|---|---|
-| `AccountsTab-BalanceSheet.png`, `AccountsTab-PieChart.png` | Accounts & Balances tab | Now: a parent account's own balance is counted (`Assets:Savings` should show 15,891.00, not 819.00). The pie chart can now also be shown as an Icicle. |
-| `quickstart-bql-note.png` | Quickstart | Now: the stray commas (`, 8700.00 USD`) are fixed. |
-| `wizard-organize-demo.png`, `Onboarding-checkingPreRequisites.png`, `Onboarding-verification_topPart.png` | Quickstart, Setup wizard | Now: the heading reads "Welcome to Beancount Ledger", and the Ready step lists the 6 dashboard tabs. |
-| `settings-connection.png` | Settings | Now: the hints suggest `python3 -m beanquery` and `python3 -m beanprice.price`. |
-| `Snapshot.png`, `snapshot-reconciliation.png` | Snapshot | Now: error text wraps between words, and "Failing — off by" has its space. |
-| `due-transactions-dialog.png` | Upcoming | Now: the "Transactions due" heading shows once. |
-| `Add-Transaction.png` | Adding data | Now: the Currency fields match the other fields. |
-
-Other images go out of date when the screen they show changes. If you change a screen, search `docs/` for its image and retake it.
+Images go out of date when the screen they show changes. If you change a screen, search `docs/` for its image and retake it.
 
 `Onboarding-FileSetup_topPart.png` and `Onboarding-FileSetup_lowerPart.png` are only used by released doc versions. Leave them as they are.
 
