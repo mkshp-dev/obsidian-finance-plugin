@@ -405,21 +405,21 @@ export class SystemDetector {
 
         // Python module execution
         if (systemInfo.pythonExecutable) {
-            suggestions.push(`${systemInfo.pythonExecutable} -m beancount.query`);
+            suggestions.push(`${systemInfo.pythonExecutable} -m beanquery`);
         }
 
         // WSL-specific suggestions
         if (systemInfo.platform === 'win32') {
             suggestions.push('wsl bean-query');
             if (systemInfo.pythonExecutable) {
-                suggestions.push(`wsl ${systemInfo.pythonExecutable} -m beancount.query`);
+                suggestions.push(`wsl ${systemInfo.pythonExecutable} -m beanquery`);
             }
         }
 
         // Fallback suggestions
         suggestions.push('bean-query');
-        suggestions.push('python -m beancount.query');
-        suggestions.push('python3 -m beancount.query');
+        suggestions.push('python -m beanquery');
+        suggestions.push('python3 -m beanquery');
 
         return suggestions;
     }
@@ -543,13 +543,14 @@ export class SystemDetector {
             : null;
 
         // Define bean-query commands to test in order of preference.
-        // Include standalone beanquery package module path (python3 -m beanquery)
-        // in addition to old bundled beancount.query module path.
+        // The beancount.query module paths are Beancount 2 only. They stay last
+        // so an old install is still found and the upgrade warning can show.
         let beanQueryCommands: string[] = [
             ...(beanQueryAbsPath ? [beanQueryAbsPath] : []),
             'bean-query',
             'python3 -m beanquery',
             'python -m beanquery',
+            'py -m beanquery',
             'python3 -m beancount.query',
             'python -m beancount.query',
             'py -m beancount.query'
@@ -651,9 +652,9 @@ export class SystemDetector {
         // Define bean-price commands to test in order of preference
         let beanPriceCommands = [
             'bean-price',
-            'python3 -m beancount.scripts.price',
-            'python -m beancount.scripts.price',
-            'py -m beancount.scripts.price'
+            'python3 -m beanprice.price',
+            'python -m beanprice.price',
+            'py -m beanprice.price'
         ];
         
         // Add WSL prefix if needed
@@ -758,24 +759,24 @@ export class SystemDetector {
             ],
             beanQuery: [
                 'bean-query',
-                'python3 -m beancount.query',
-                'python -m beancount.query',
-                'py -m beancount.query',
+                'python3 -m beanquery',
+                'python -m beanquery',
+                'py -m beanquery',
                 ...(systemInfo.platform === 'win32' ? [
                     'wsl bean-query',
-                    'wsl python3 -m beancount.query',
-                    'wsl python -m beancount.query'
+                    'wsl python3 -m beanquery',
+                    'wsl python -m beanquery'
                 ] : [])
             ],
             beanPrice: [
                 'bean-price',
-                'python3 -m beancount.scripts.price',
-                'python -m beancount.scripts.price',
-                'py -m beancount.scripts.price',
+                'python3 -m beanprice.price',
+                'python -m beanprice.price',
+                'py -m beanprice.price',
                 ...(systemInfo.platform === 'win32' ? [
                     'wsl bean-price',
-                    'wsl python3 -m beancount.scripts.price',
-                    'wsl python -m beancount.scripts.price'
+                    'wsl python3 -m beanprice.price',
+                    'wsl python -m beanprice.price'
                 ] : [])
             ]
         };
