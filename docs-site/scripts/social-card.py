@@ -1,5 +1,5 @@
 # Builds static/img/social-card.jpg. Run from docs-site/ (needs Pillow; uses Windows fonts):
-#   python scripts/social-card.py static/img/logo.png static/img/AccountsTab-NetWorthTrend.png static/img/social-card.jpg
+#   python scripts/social-card.py static/img/favicon.png static/img/AccountsTab-NetWorthTrend.png static/img/social-card.jpg
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 logo_p, shot_p, out_p = sys.argv[1:4]
@@ -17,10 +17,20 @@ d.rectangle([0, 0, W, 10], fill=(124, 77, 255))
 
 # logo
 logo = Image.open(logo_p).convert('RGBA')
-for c in [(0,0),(logo.width-1,0),(0,logo.height-1),(logo.width-1,logo.height-1)]:
-    ImageDraw.floodfill(logo, c, (255,255,255,0), thresh=40)
-lw = 150; logo = logo.resize((lw, int(logo.height*lw/logo.width)), Image.LANCZOS)
-card.paste(logo, (70, 80), logo)
+# Make every pixel close to the background colour (sampled from the corners)
+# transparent, fading out near the edge so the outline stays smooth.
+corners = [logo.getpixel(c)[:3] for c in [(0,0),(logo.width-1,0),(0,logo.height-1),(logo.width-1,logo.height-1)]]
+bg_c = tuple(sum(ch)//4 for ch in zip(*corners))
+px = logo.load()
+for y in range(logo.height):
+    for x in range(logo.width):
+        r, g, b, a = px[x, y]
+        dist = ((r-bg_c[0])**2 + (g-bg_c[1])**2 + (b-bg_c[2])**2) ** 0.5
+        if dist < 30: px[x, y] = (r, g, b, 0)
+        elif dist < 60: px[x, y] = (r, g, b, int(a * (dist-30) / 30))
+logo = logo.crop(logo.getchannel('A').point(lambda v: 255 if v > 200 else 0).getbbox())  # trim to the solid shape
+lw = 220; logo = logo.resize((lw, int(logo.height*lw/logo.width)), Image.LANCZOS)
+card.paste(logo, (62, 225 - logo.height), logo)  # sits just above the title
 
 # text
 x = 70
