@@ -237,7 +237,7 @@
 					<span class="kv-value">
 						{#if detail.isFailing}
 							<span class="badge badge-error"
-								>Failing{#if detail.failingDiscrepancy} — off by {detail.failingDiscrepancy}{/if}{#if detail.failingDate} as of {detail.failingDate}{/if}</span
+								>Failing{#if detail.failingDiscrepancy}{` — off by ${detail.failingDiscrepancy}`}{/if}{#if detail.failingDate}{` as of ${detail.failingDate}`}{/if}</span
 							>
 						{:else if !detail.reconcileDays}
 							<span class="text-muted">No interval set</span>

@@ -304,7 +304,7 @@
 							<div class="recon-detail-row">
 								{#if acct.isFailing}
 									<span class="recon-detail recon-failing"
-										>Failing{#if acct.failingDiscrepancy} — off by {acct.failingDiscrepancy}{/if}</span
+										>Failing{#if acct.failingDiscrepancy}{` — off by ${acct.failingDiscrepancy}`}{/if}</span
 									>
 								{:else if acct.lastBalanceDate}
 									<span class="recon-detail">
@@ -497,7 +497,7 @@
 		border-radius: var(--radius-m);
 		border: 1px solid var(--background-modifier-border);
 		grid-column: 1 / -1;
-		word-break: break-all;
+		overflow-wrap: anywhere;
 		white-space: pre-wrap;
 	}
 
@@ -612,7 +612,7 @@
 		font-size: var(--font-ui-small);
 		color: var(--text-normal);
 		line-height: 1.4;
-		word-break: break-all;
+		overflow-wrap: anywhere;
 		font-family: var(--font-monospace);
 	}
 

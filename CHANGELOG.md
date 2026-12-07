@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Fixed: stray commas in query results** — Amounts from `sum(position)` and similar queries no longer show stray commas or extra spaces in note tables, inline values and the Query tab's test preview, e.g. `9000.00 USD` instead of `, 9000.00 USD`.
 
+- **Fixed: small text and styling issues** — The due dialog no longer repeats its heading, "Failing — off by" has its space back, Snapshot errors wrap between words, and the Add form's Currency fields match the other fields and accept tickers longer than 3 letters (such as `AAPL`).
 - **Fixed: stale Upcoming list** — The Snapshot's Upcoming list now reloads when a ledger file such as `events.beancount` changes outside the plugin, and when you click the Snapshot's Refresh button.
 - **Fixed: setup wizard and existing folders** — The wizard now says right away when the folder name you chose already exists, and shows setup errors in the wizard instead of only in a brief notice.
 - **Fixed: parent account balances** — On the Accounts & Balances and Income Statement tabs, a parent account that holds money itself now counts that balance in its total, not only its subaccounts'.

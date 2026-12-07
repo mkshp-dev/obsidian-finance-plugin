@@ -104,7 +104,6 @@
 </script>
 
 <div class="confirm-modal">
-	<h2>Transactions due</h2>
 	<p class="subtitle">
 		Review each occurrence: <strong>Insert</strong> adds it to the ledger,
 		<strong>Skip</strong> dismisses it without adding, and leaving it
@@ -184,11 +183,6 @@
 		overflow-y: auto;
 	}
 
-	.confirm-modal h2 {
-		margin: 0 0 var(--size-4-2);
-		font-size: var(--font-ui-larger);
-		color: var(--text-normal);
-	}
 
 	.subtitle {
 		margin: 0 0 var(--size-4-4);

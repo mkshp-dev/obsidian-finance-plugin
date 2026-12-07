@@ -52,7 +52,7 @@
 			bind:value={balanceCurrency}
 			list="currencies-list"
 			placeholder="INR"
-			maxlength="3"
+			maxlength="24"
 			required
 		/>
 	</div>
