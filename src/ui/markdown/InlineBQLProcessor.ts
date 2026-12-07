@@ -3,6 +3,7 @@
 import type { MarkdownPostProcessorContext } from 'obsidian';
 import type BeancountPlugin from '../../main';
 import { getQueryDirectives } from '../../utils/index';
+import { tidyInventoryCell } from '../../utils/formatters';
 
 interface InlineBQLHTMLElement extends HTMLElement {
 	_bqlQuery?: string;
@@ -149,7 +150,10 @@ export class InlineBQLProcessor {
 			val = val.substring(1, val.length - 1);
 		}
 		
-		val = val.replace(/^[({[]/g, '').replace(/[)}\]]/g, '').trim();
+		// Strip brackets around the whole value only, so a cost such as
+		// "7 AAPL {187.00 USD}" keeps its braces.
+		val = val.trim().replace(/^\((.*)\)$/, '$1').replace(/^\[(.*)\]$/, '$1').replace(/^\{(.*)\}$/, '$1');
+		val = tidyInventoryCell(val).trim();
 		return val || '0 USD';
 	}
 

@@ -3,6 +3,7 @@
 import type { MarkdownPostProcessorContext } from 'obsidian';
 import type BeancountPlugin from '../../main';
 import type { BQLFormat } from '../../utils/queryRunner';
+import { tidyInventoryCell } from '../../utils/formatters';
 
 interface BQLHTMLElement extends HTMLElement {
 	_bqlSource?: string;
@@ -330,7 +331,7 @@ export class BQLCodeBlockProcessor {
 				const tr = tbody.createEl('tr');
 				row.forEach((cell, index) => {
 					const td = tr.createEl('td');
-					const cellText = cell.replace(/"/g, ''); // Remove quotes
+					const cellText = tidyInventoryCell(cell.replace(/"/g, '')); // Remove quotes and inventory padding
 					
 					// Format numbers and currencies for better display
 					if (index > 0 && this.isNumeric(cellText)) {
