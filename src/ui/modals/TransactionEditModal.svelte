@@ -8,6 +8,7 @@
 		JournalNote,
 	} from "../../models/journal";
 	import { runQuery } from "../../utils/queryRunner";
+	import { tidyInventoryCell } from "../../utils/formatters";
 	import { getQueryDirectives } from "../../utils";
 	import { nativeDatePicker } from "../actions/nativeDatePicker";
 	import TabBar from "../common/TabBar.svelte";
@@ -140,7 +141,7 @@
 					else { current += ch; }
 				}
 				cells.push(current.trim());
-				return cells;
+				return cells.map(tidyInventoryCell);
 			});
 		} catch (e: any) {
 			queryTestError = e.message || String(e);
