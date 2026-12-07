@@ -115,8 +115,9 @@
 		x1:         number,
 		depth:      number,
 		parentPath: string,
+		parentValue = 0, // a parent's total; children leave room for its own balance
 	): IcicleNode[] {
-		const total = items.reduce((s, i) => s + Math.abs(i.amountNumber), 0);
+		const total = Math.max(items.reduce((s, i) => s + Math.abs(i.amountNumber), 0), parentValue);
 		if (total < 0.001 || x1 <= x0) return [];
 
 		let x = x0;
@@ -143,7 +144,7 @@
 				negative:    isNeg,
 				sourceItem:  item,
 				children:    item.children?.length
-					? buildNodes(item.children, section, x, x + w, depth + 1, p)
+					? buildNodes(item.children, section, x, x + w, depth + 1, p, Math.abs(item.amountNumber))
 					: [],
 			};
 			result.push(node);
@@ -194,7 +195,7 @@
 				negative:   value < 0,
 				sourceItem: roots[0] ?? null,
 				children:   childItems.length
-					? buildNodes(childItems, section, x0, x1, 1, label)
+					? buildNodes(childItems, section, x0, x1, 1, label, Math.abs(value))
 					: [],
 			};
 		}

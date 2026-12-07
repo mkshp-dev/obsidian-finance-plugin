@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Fixed: stray commas in query results** — Amounts from `sum(position)` and similar queries no longer show stray commas or extra spaces in note tables, inline values and the Query tab's test preview, e.g. `9000.00 USD` instead of `, 9000.00 USD`.
 
+- **Fixed: parent account balances** — On the Accounts & Balances and Income Statement tabs, a parent account that holds money itself now counts that balance in its total, not only its subaccounts'.
 - **Fixed: connection command hints** — Settings → Connection and command detection now suggest `python3 -m beanquery` and `python3 -m beanprice.price` instead of the old Beancount 2 module paths.
 - **Fixed: setup wizard name** — The wizard now says "Welcome to Beancount Ledger", and its last step lists the dashboard's six current tabs.
 

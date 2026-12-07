@@ -106,8 +106,9 @@
 		ea:         number,
 		depth:      number,
 		parentPath: string,
+		parentValue = 0, // a parent's total; children leave room for its own balance
 	): SunburstNode[] {
-		const total = items.reduce((s, i) => s + Math.abs(i.amountNumber), 0);
+		const total = Math.max(items.reduce((s, i) => s + Math.abs(i.amountNumber), 0), parentValue);
 		if (total < 0.001 || ea <= sa) return [];
 
 		let angle  = sa;
@@ -134,7 +135,7 @@
 				negative:    isNeg,
 				sourceItem:  item,
 				children:    item.children?.length
-					? buildNodes(item.children, section, angle, angle + slice, depth + 1, p)
+					? buildNodes(item.children, section, angle, angle + slice, depth + 1, p, Math.abs(item.amountNumber))
 					: [],
 			};
 			result.push(node);
@@ -191,7 +192,7 @@
 				negative:   value < 0,
 				sourceItem: roots[0] ?? null,
 				children:   ring1Items.length
-					? buildNodes(ring1Items, section, sa, ea, 1, label)
+					? buildNodes(ring1Items, section, sa, ea, 1, label, Math.abs(value))
 					: [],
 			};
 		}
