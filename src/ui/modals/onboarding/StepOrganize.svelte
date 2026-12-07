@@ -181,7 +181,7 @@
 
 	.setup-error {
 		background: rgba(var(--color-red-rgb), 0.1);
-		border-left: 4px solid var(--text-error);
+		border: 1px solid rgba(var(--color-red-rgb), 0.4);
 		padding: var(--size-4-3);
 		border-radius: var(--radius-s);
 		margin-top: var(--size-4-4);
