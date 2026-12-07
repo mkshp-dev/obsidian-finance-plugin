@@ -29,7 +29,7 @@ Other images go out of date when the screen they show changes. If you change a s
 
 ## Social card
 
-`social-card.jpg` (1200×630) is shown when a docs link is shared. It's made from `logo.png` and `AccountsTab-NetWorthTrend.png`. It hasn't been regenerated since the new net worth screenshot. Regenerate it whenever the logo or that screenshot changes:
+`social-card.jpg` (1200×630) is shown when a docs link is shared. It's made from `logo.png` and `AccountsTab-NetWorthTrend.png`. Regenerate it whenever the logo or that screenshot changes:
 
 ```
 python scripts/social-card.py static/img/logo.png static/img/AccountsTab-NetWorthTrend.png static/img/social-card.jpg
