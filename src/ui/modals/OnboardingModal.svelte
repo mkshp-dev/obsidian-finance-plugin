@@ -328,7 +328,7 @@
 <div class="onboarding-container">
 	<!-- Header -->
 	<div class="onboarding-header">
-		<h2>Welcome to Obsidian Finance</h2>
+		<h2>Welcome to Beancount Ledger</h2>
 		<!-- Step progress bar -->
 		<div class="step-bar">
 			<button

@@ -51,11 +51,11 @@
 <div class="next-steps">
 	<h4>🚀 Next steps</h4>
 	<ol>
-		<li>Open the <strong>Finance Dashboard</strong> to explore your data</li>
-		<li>Browse the 5 tabs: Overview, Transactions, Journal, Balance Sheet, Commodities</li>
+		<li>Open the <strong>Beancount dashboard</strong> to explore your data</li>
+		<li>Browse the 6 tabs: Overview, Transactions, Journal, Accounts &amp; Balances, Income Statement, Commodities</li>
 		<li>Try BQL queries in your Markdown notes using <code>```bql</code> code blocks</li>
 		{#if beanPriceValid}
-			<li>Enable <strong>Automatic Price Fetching</strong> in Settings → General</li>
+			<li>Turn on <strong>Enable automatic price fetching</strong> in Settings → General</li>
 		{/if}
 		<li>Manage commands anytime in <strong>Settings → Connection</strong></li>
 	</ol>

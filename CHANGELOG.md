@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Fixed: stray commas in query results** — Amounts from `sum(position)` and similar queries no longer show stray commas or extra spaces in note tables, inline values and the Query tab's test preview, e.g. `9000.00 USD` instead of `, 9000.00 USD`.
 
+- **Fixed: setup wizard name** — The wizard now says "Welcome to Beancount Ledger", and its last step lists the dashboard's six current tabs.
+
 ## 2.7.0 - 2026-12-03
 
 - **Quick add for frequent transactions** — A new ⚡ ribbon icon and "Quick add transaction" command open a searchable list of your transaction snippets: Enter adds one dated today, Shift+Enter opens it in the form to review first, and the API gains `addTransaction`, `listSnippets` and `addSnippetTransaction` ([#296](https://github.com/mkshp-dev/obsidian-finance-plugin/issues/296)).
