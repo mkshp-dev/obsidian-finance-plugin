@@ -549,7 +549,7 @@
 							type="text"
 							class="command-input editing"
 							bind:value={editedBeanQueryCommand}
-							placeholder="bean-query or python3 -m beancount.query"
+							placeholder="bean-query or python3 -m beanquery"
 						/>
 					{:else}
 						<input
@@ -557,7 +557,7 @@
 							class="command-input"
 							value={plugin.settings.beancountCommand}
 							disabled
-							placeholder="bean-query or python3 -m beancount.query"
+							placeholder="bean-query or python3 -m beanquery"
 						/>
 					{/if}
 
@@ -617,7 +617,7 @@
 						Executes BQL queries against your Beancount file. Common
 						values: <code>bean-query</code>,
 						<code>wsl bean-query</code>, or
-						<code>python3 -m beancount.query</code>
+						<code>python3 -m beanquery</code>
 					</p>
 				</div>
 			</div>
@@ -646,7 +646,7 @@
 							type="text"
 							class="command-input editing"
 							bind:value={editedBeanPriceCommand}
-							placeholder="bean-price or python3 -m beancount.scripts.price"
+							placeholder="bean-price or python3 -m beanprice.price"
 						/>
 					{:else}
 						<input
@@ -713,7 +713,7 @@
 						Used for automated commodity price fetching. Install
 						with <code>pip install beanprice</code>. Common values:
 						<code>bean-price</code>, <code>wsl bean-price</code>, or
-						<code>python3 -m beancount.scripts.price</code>
+						<code>python3 -m beanprice.price</code>
 					</p>
 				</div>
 			</div>
