@@ -44,8 +44,11 @@
 
 	const dispatch = createEventDispatcher();
 
+	let upcomingTab: UpcomingTab | undefined;
+
 	function handleRefresh() {
 		dispatch('refresh');
+		void upcomingTab?.reload();
 	}
 
 	function handleStatusClick() {
@@ -191,7 +194,7 @@
 <!-- Always mounted (not #if-destroyed) so its due-count badge above stays
      live even while Key Metrics is the visible upper tab. -->
 <div class="upper-tab-content" class:hidden={activeUpperTab !== 'upcoming'}>
-	<UpcomingTab {plugin} on:due-count={handleUpcomingDueCount} />
+	<UpcomingTab bind:this={upcomingTab} {plugin} on:due-count={handleUpcomingDueCount} />
 </div>
 
 <!-- Tabbed bottom section -->
