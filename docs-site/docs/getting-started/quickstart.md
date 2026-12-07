@@ -64,7 +64,7 @@ The dashboard has six tabs. Try these three first:
 - **Accounts & Balances**: every account, with a net worth chart.
 - **Income Statement**: where the money came from and where it went.
 
-You can open the dashboard any time from the **dashboard icon** in the left ribbon. The **+** icon above it adds transactions:
+The plugin adds three icons, one under the other, to Obsidian's left ribbon: **+** adds a transaction, **⚡** opens [Quick add](../adding-data/quick-add.md), and the one below opens the dashboard. Obsidian's own Canvas icon looks the same as the dashboard icon, so use the one just below **⚡**.
 
 ![The plugin's icons in Obsidian's left ribbon](/img/ribbon-icons.png)
 
