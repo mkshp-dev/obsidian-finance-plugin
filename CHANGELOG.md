@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
+## 2.7.1 - 2026-12-07
+
 - **Docs: easier to get started** — The documentation has a new landing page, a 10-minute Quickstart, a Beancount basics page and a sidebar grouped by task; the Add form, Transactions and Overview pages were rewritten and corrected.
 
 - **Fixed: Transactions help tip** — The tip no longer says filters need Refresh; they apply as you type.
@@ -21,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Fixed: parent account balances** — On the Accounts & Balances and Income Statement tabs, a parent account that holds money itself now counts that balance in its total, not only its subaccounts'.
 - **Fixed: connection command hints** — Settings → Connection and command detection now suggest `python3 -m beanquery` and `python3 -m beanprice.price` instead of the old Beancount 2 module paths.
 - **Fixed: setup wizard name** — The wizard now says "Welcome to Beancount Ledger", and its last step lists the dashboard's six current tabs.
+
 
 ## 2.7.0 - 2026-12-03
 
