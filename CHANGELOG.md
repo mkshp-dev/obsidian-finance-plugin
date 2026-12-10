@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
+- **Docs: dashboards in your notes** — A new guide, *Build dashboards in your notes*, has three copy-and-paste dashboards built with Dataview and Datacore: trip budgets with an Add expense button, a monthly review, and a daily-note strip with bills due and Quick add buttons.
+
 ## 2.7.1 - 2026-12-07
 
 - **Docs: easier to get started** — The documentation has a new landing page, a 10-minute Quickstart, a Beancount basics page and a sidebar grouped by task; the Add form, Transactions and Overview pages were rewritten and corrected.
