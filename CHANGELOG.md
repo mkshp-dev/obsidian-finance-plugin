@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
+- **Cash-flow forecast** — A new section on the Overview tab projects your bank, cash and credit card balances 30 days, 90 days or 6 months ahead from your scheduled transactions. It shows each account's lowest point and end balance, warns when an account would go below zero and on which date, and lists every scheduled transaction with the balance after it. Occurrences already due but not yet added count as happening today.
+
 - **Docs: dashboards in your notes** — A new guide, *Build dashboards in your notes*, has three copy-and-paste dashboards built with Dataview and Datacore: trip budgets with an Add expense button, a monthly review, and a daily-note strip with bills due and Quick add buttons.
 
 ## 2.7.1 - 2026-12-07

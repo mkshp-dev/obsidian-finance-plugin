@@ -3,6 +3,7 @@
 	import { createEventDispatcher } from 'svelte';
 	import CardComponent from '../../common/CardComponent.svelte';
 	import IndicatorsSection from './IndicatorsSection.svelte';
+	import ForecastSection from './ForecastSection.svelte';
 	import SkeletonLoader from '../../common/SkeletonLoader.svelte';
 	import ErrorBanner from '../../common/ErrorBanner.svelte';
 	import type { OverviewController } from '../../../controllers/OverviewController';
@@ -192,6 +193,8 @@
 			on:add-budget={handleAddBudget}
 			on:add-target={handleAddTarget}
 		/>
+
+		<ForecastSection {plugin} {navigate} on:navigate />
 	{/if}
 </div>
 

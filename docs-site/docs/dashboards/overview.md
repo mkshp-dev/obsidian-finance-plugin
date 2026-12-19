@@ -67,6 +67,25 @@ A target tracks progress toward an amount you want to build up, such as a $5,000
 
 The card shows the goal, how much you've saved so far and how much is still needed.
 
+## See where your balances are heading
+
+The **Cash-flow Forecast** section, below your budgets, uses your [scheduled transactions](../upcoming-transactions.md) to project each bank, cash and credit card balance forward. Pick **Next 30 days**, **Next 90 days** or **Next 6 months**.
+
+| Column | What it shows |
+|---|---|
+| **Today** | The account's balance now. |
+| **Change** | How much your schedules add or take away over the period. |
+| **Lowest** | The lowest the balance gets, and when. |
+| **On *date*** | The balance at the end of the period. |
+
+An account that would go below zero is marked in red and named in a warning at the top, with the date it would happen. Click a row to see each scheduled transaction and the balance after it. Click the account name to open its transactions.
+
+Occurrences that are already due but not added yet are marked **due** and counted as happening today. Schedules that touch only income or expense accounts don't appear.
+
+:::note Only what you've scheduled
+The forecast only knows about your schedules, so day-to-day spending you haven't scheduled isn't included. Balances are shown per currency, without conversion.
+:::
+
 ## Change or remove a budget or target
 
 Use the **✏️** (edit) and **❌** (delete) buttons on its card.

@@ -201,6 +201,12 @@ export function getScheduleListQuery(): string {
 	return `SELECT date AS _startDateCol, description AS _name, meta('frequency') AS _frequency, meta('startDate') AS _startDate, meta('nextDate') AS _nextDate, meta('lastGenerated') AS _lastGenerated, bool(meta('active')) AS _active, meta('payee') AS _payee, meta('narration') AS _narration, meta('flag') AS _flag, meta('tags') AS _tags, meta('links') AS _links, meta('txnMeta') AS _txnMeta, meta('displayAmount') AS _displayAmount, meta('displayCurrency') AS _displayCurrency, meta('postingCount') AS _postingCount, ${postingCols.join(', ')}, meta('filename') AS _filename, meta('lineno') AS _lineno FROM events WHERE type='Recurring'`;
 }
 
+/** Current balance of every Assets and Liabilities account, one row per currency
+ * (units, unconverted) — the starting point for the cash-flow forecast. */
+export function getForecastBalancesQuery(): string {
+	return `SELECT account, currency, sum(number) AS balance FROM postings WHERE account ~ '^(Assets|Liabilities)(:|$)' GROUP BY account, currency ORDER BY account, currency`;
+}
+
 /**
  * Dedupe check used before materializing a due occurrence: does a
  * transaction already exist tagged `scheduled: "<name>"` on this exact date?

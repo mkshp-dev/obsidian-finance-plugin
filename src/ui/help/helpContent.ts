@@ -95,6 +95,21 @@ export const HELP_TOPICS = {
 		],
 		tip: 'Roll-over budgets carry unused amounts into the next period.',
 	},
+	forecast: {
+		title: 'Cash-flow Forecast',
+		summary: 'Where your Assets and Liabilities balances are heading, worked out from the scheduled transactions in the Upcoming tab.',
+		steps: [
+			'Add your recurring bills and income as schedules in the Snapshot sidebar\'s Upcoming tab.',
+			'Pick how far ahead to look: 30 days, 90 days or 6 months.',
+			'Check the Lowest column. An account that would go below zero is marked in red and listed at the top.',
+			'Click a row to see each scheduled transaction and the balance after it.',
+		],
+		items: [
+			{ label: 'Account name', text: 'Opens the account in Transactions. Ctrl/Cmd+click opens the Journal.' },
+			{ label: 'due', text: 'An occurrence that is already due but not inserted yet. It is counted as happening today.' },
+		],
+		tip: 'Only scheduled transactions are counted, so day-to-day spending you haven\'t scheduled will make real balances lower.',
+	},
 	transactions: {
 		title: 'Transactions',
 		summary: 'A sortable table of transactions filtered by account, date range, payee and tag.',

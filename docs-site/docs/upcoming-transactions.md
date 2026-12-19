@@ -76,4 +76,5 @@ Each transaction a schedule adds gets a `scheduled: "<name>"` line, which links 
 ## Related
 
 - [Track subscriptions and bills](./workflows/tracking-subscriptions.md): a step-by-step example.
+- [Cash-flow forecast](./dashboards/overview.md#see-where-your-balances-are-heading): see where your balances are heading based on your schedules.
 - [Quick add](./adding-data/quick-add.md): for frequent transactions that don't fall on fixed dates.
