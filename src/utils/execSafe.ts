@@ -1,4 +1,4 @@
-import { spawn } from 'child_process';
+import { nodeModule, nodePlatform } from './platform';
 
 /**
  * Splits a command line string into an executable and its arguments,
@@ -74,16 +74,21 @@ export function execSafe(
 
         // On Windows, executing a batch or cmd file requires a shell.
         // For standard native executables, shell: false is much safer.
-        const isWindows = process.platform === 'win32';
+        const isWindows = nodePlatform() === 'win32';
         const isShellRequired = isWindows && (
             command.toLowerCase().endsWith('.cmd') || 
             command.toLowerCase().endsWith('.bat')
         );
 
-        const child = spawn(command, args, {
-            windowsHide: true,
-            shell: isShellRequired,
-        });
+        let child: import('child_process').ChildProcessWithoutNullStreams;
+        try {
+            child = nodeModule('child_process').spawn(command, args, {
+                windowsHide: true,
+                shell: isShellRequired,
+            });
+        } catch (err) {
+            return reject(err instanceof Error ? err : new Error(String(err)));
+        }
 
         let stdout = '';
         let stderr = '';

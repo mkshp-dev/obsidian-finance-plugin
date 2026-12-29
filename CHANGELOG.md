@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## In-progress
 
+- **Mobile support and a built-in engine** — The plugin now runs on Obsidian mobile and on computers without Python, using a built-in rustledger engine; desktop keeps bean-query when it is set up (Settings → Connection → Query engine). Price fetching still needs bean-price on desktop.
 - **Docs: dashboards in your notes** — A new guide, *Build dashboards in your notes*, has three copy-and-paste dashboards built with Dataview and Datacore: trip budgets with an Add expense button, a monthly review, and a daily-note strip with bills due and Quick add buttons.
 
 ## 2.7.1 - 2026-12-07

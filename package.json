@@ -46,8 +46,10 @@
 		"vitest": "^1.6.0"
 	},
 	"dependencies": {
+		"@rustledger/wasm": "0.25.0",
 		"chart.js": "^4.5.1",
-		"csv-parse": "^7.0.2"
+		"csv-parse": "^7.0.2",
+		"fflate": "0.8.4"
 	},
 	"overrides": {
 		"obsidian": {

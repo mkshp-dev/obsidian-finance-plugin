@@ -32,9 +32,9 @@ See the [Documentation Portal](https://docs.mkshp.dev/obsidian-finance-plugin/) 
 
 ## 🔧 Requirements
 
-> **Desktop only:** This plugin is not available on Obsidian mobile. It shells out to a local Python installation to run Beancount, which mobile platforms don't support.
+> **Mobile and no-Python use:** The plugin has a built-in Beancount engine (rustledger), so it works on Obsidian mobile and on computers without Python. On desktop it uses your Python Beancount tools when they are set up. Automatic price fetching still needs bean-price on desktop. See [Mobile and the built-in engine](https://docs.mkshp.dev/obsidian-finance-plugin/getting-started/mobile).
 
-This plugin integrates with your existing Beancount setup:
+On desktop, the plugin integrates with your existing Beancount setup:
 
 1. **Python 3.9+**
 2. **Beancount v3+**: Install via `pip install beancount`
@@ -90,7 +90,7 @@ Beancount Ledger is a local-first plugin. It does not send ledger data, account 
 |---|---|---|
 | Vault file access | Reads/writes Beancount files stored inside the current Obsidian vault, including generated `prices.beancount` output. | All file reads and writes (including backups and migration) go through the Obsidian Vault API. |
 | Filesystem access (`fs`) | None. | The plugin does not use the Node.js `fs` module. |
-| Shell execution (`child_process`) | Runs local Beancount tools such as `bean-query`, `bean-check`, and `bean-price`. | Required to run the local Python packages (`beancount`, `beanquery`, `beanprice`). These CLI commands are executed safely via parameterized `spawn` calls bypassing the shell, and all user input is strictly whitelisted and sanitized to eliminate shell injection vulnerabilities. |
+| Shell execution (`child_process`) | Desktop only. Runs local Beancount tools such as `bean-query`, `bean-check`, and `bean-price` when they are set up. Never used on mobile. | Required to run the local Python packages (`beancount`, `beanquery`, `beanprice`). These CLI commands are executed safely via parameterized `spawn` calls bypassing the shell, and all user input is strictly whitelisted and sanitized to eliminate shell injection vulnerabilities. |
 | Vault enumeration | Finds configured BQL/template files in the vault. | Required for plugin features. |
 | Clipboard access | Copies query results or transaction text when the user clicks a copy action. | User-initiated only. |
 
@@ -100,7 +100,7 @@ For compatibility with Obsidian community plugin reviews and security standards,
 
 ### Security and Command Execution
 
-Beancount is a Python library with no native JavaScript/WebAssembly counterpart. Therefore, to compute balances, render interactive charts, validate ledger files, and fetch prices, this plugin must interface with your local Python installation via `child_process.spawn`.
+The plugin reads your ledger with either your local Python Beancount tools (through `child_process.spawn`, desktop only) or its built-in rustledger engine, which runs as WebAssembly inside Obsidian and starts no processes. Price fetching always goes through bean-price on desktop.
 
 To ensure maximum security and privacy:
 - **No shell parsing:** Commands are executed directly as process spawns without spawning shell instances (`shell: false`), which prevents shell-injection exploits.
@@ -135,7 +135,7 @@ npm run build
 
 ## 📝 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. The bundled rustledger engine has its own terms, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Support
 If this project helps your workflow, consider supporting its development with a ☕

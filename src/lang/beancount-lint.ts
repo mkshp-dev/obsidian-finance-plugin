@@ -148,7 +148,7 @@ export function beancountLinter(
         if (!filePath) return []; // file not yet loaded
 
         // Ensure the plugin is configured (has a beancountCommand and folder set up)
-        if (!plugin.settings.beancountCommand || !plugin.settings.structuredFolderName) {
+        if (!plugin.queryEngines.canQuery() || !plugin.settings.structuredFolderName) {
             return [];
         }
 

@@ -22,8 +22,13 @@
 	<h4>Configuration Summary</h4>
 	<div class="summary-grid">
 		<div class="summary-row">
-			<span class="summary-label">bean-query</span>
-			<span class="summary-value"><code>{beanQueryCommand}</code> {#if beanQueryVersion}<span class="version-text">v{beanQueryVersion}</span>{/if}</span>
+			{#if beanQueryCommand}
+				<span class="summary-label">bean-query</span>
+				<span class="summary-value"><code>{beanQueryCommand}</code> {#if beanQueryVersion}<span class="version-text">v{beanQueryVersion}</span>{/if}</span>
+			{:else}
+				<span class="summary-label">Query engine</span>
+				<span class="summary-value">rustledger (built in)</span>
+			{/if}
 		</div>
 		<div class="summary-row">
 			<span class="summary-label">bean-price</span>

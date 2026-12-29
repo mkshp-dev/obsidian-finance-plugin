@@ -202,6 +202,18 @@ export class BeancountView extends ItemView {
 		Logger.log('[runBeanCheck] Command base:', commandBase);
 		
 		if (!filePath) return { status: "error", message: "File path not set.", errorCount: 0, errorList: [] };
+
+		// The built-in engine reports errors without a bean-query process.
+		if (this.plugin.queryEngines.activeId() === 'rustledger') {
+			try {
+				const errorLines = this.parseErrorsFromFormattedOutput(await runQuery(this.plugin, '.errors', undefined, 'text'));
+				return errorLines.length > 0
+					? { status: "error", message: `Found ${errorLines.length} validation error(s)`, errorCount: errorLines.length, errorList: errorLines }
+					: { status: "ok", message: "File OK", errorCount: 0, errorList: [] };
+			} catch (error) {
+				return { status: "error", message: `Failed to run validation: ${error instanceof Error ? error.message : String(error)}`, errorCount: 0, errorList: [] };
+			}
+		}
 		if (!commandBase) return { status: "error", message: "Command not set.", errorCount: 0, errorList: [] };
 
 		// Convert Windows path to WSL path if using WSL

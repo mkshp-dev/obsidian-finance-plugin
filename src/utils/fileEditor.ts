@@ -1,30 +1,13 @@
 import { Logger } from './logger';
 import type BeancountPlugin from '../main';
-import { resolve } from 'path';
+import { getVaultBasePath, relativeToVault } from './vaultPath';
 
 /**
  * Converts an absolute path to a vault-relative path if it's within the vault.
  * Normalized path uses forward slashes as required by Obsidian's adapter.
  */
 export function getVaultRelativePath(plugin: BeancountPlugin, filePath: string): string {
-    const adapter = plugin.app.vault.adapter;
-    // @ts-ignore
-    if (typeof adapter.getBasePath === 'function') {
-        // @ts-ignore
-        const basePath = adapter.getBasePath();
-        const normalizedBase = resolve(basePath).replace(/\\/g, '/');
-        const normalizedFile = resolve(filePath).replace(/\\/g, '/');
-        
-        if (normalizedFile.startsWith(normalizedBase)) {
-            let relPath = normalizedFile.substring(normalizedBase.length);
-            if (relPath.startsWith('/')) {
-                relPath = relPath.substring(1);
-            }
-            return relPath;
-        }
-    }
-    // Fallback: if it's already a relative path, or we can't get the base path, return it normalized
-    return filePath.replace(/\\/g, '/');
+    return relativeToVault(getVaultBasePath(plugin), filePath);
 }
 
 /**
@@ -128,6 +111,8 @@ export async function atomicFileWrite(plugin: BeancountPlugin, filePath: string,
         }
     } finally {
         releaseLock();
+        // Adapter writes can reach the vault's change events late; tell the engine now.
+        plugin.queryEngines?.invalidate();
     }
 }
 

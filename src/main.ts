@@ -1,6 +1,6 @@
 // src/main.ts
 
-import { Plugin, Notice, TFile } from 'obsidian';
+import { Plugin, Notice, TFile, type TAbstractFile } from 'obsidian';
 import { BeancountSettingTab, type BeancountPluginSettings, DEFAULT_SETTINGS } from './settings';
 import type { Completion } from '@codemirror/autocomplete';
 import { snippetCompletionsFor } from './lang/beancount-snippets';
@@ -28,6 +28,8 @@ import { createJournalStore } from './stores/journal.store';
 import { Logger } from './utils/logger';
 import { SystemDetector } from './utils/SystemDetector';
 import { checkBeancountVersion, beancountV2Message, BEANCOUNT_UPGRADE_DOCS_URL } from './utils/beancountVersion';
+import { QueryEngines, isLedgerFile } from './engine';
+import { isDesktopApp } from './utils/platform';
 
 // --------------------------------------------------
 
@@ -54,6 +56,9 @@ export default class BeancountPlugin extends Plugin {
 	public currencyPrecisionService: CurrencyPrecisionService;
 	public journalStore: ReturnType<typeof createJournalStore>;
 
+	/** Picks bean-query or rustledger for each query (see src/engine). */
+	public queryEngines: QueryEngines;
+
 	/** Whether bean-query is currently reachable (runtime state, NOT persisted). */
 	public isConnectionReady = false;
 
@@ -63,6 +68,7 @@ export default class BeancountPlugin extends Plugin {
 	 */
 	async onload() {
 		await this.loadSettings();
+		this.queryEngines = new QueryEngines(this);
 
 		// Initialize Logger
 		Logger.setDebugMode(this.settings.debugMode);
@@ -87,7 +93,7 @@ export default class BeancountPlugin extends Plugin {
 		this.journalStore = createJournalStore(this.journalService);
 
 		// Non-blocking: infer per-currency display precision from the ledger.
-		if (this.settings.beancountCommand) {
+		if (this.queryEngines.canQuery() && this.settings.onboardingCompleted) {
 			void this.currencyPrecisionService.ensureLoaded();
 		}
 
@@ -100,7 +106,7 @@ export default class BeancountPlugin extends Plugin {
 		}
 
 		// Non-blocking runtime probe to check if bean-query is reachable
-		if (this.settings.beancountCommand) {
+		if (isDesktopApp() && this.settings.beancountCommand) {
 			void this.probeConnection();
 		}
 
@@ -206,6 +212,10 @@ export default class BeancountPlugin extends Plugin {
 			id: 'fetch-commodity-prices',
 			name: 'Fetch commodity prices',
 			callback: async () => {
+				if (!isDesktopApp()) {
+					new Notice('Fetching prices runs bean-price, which needs the desktop app. Prices fetched on desktop sync to this device.');
+					return;
+				}
 				// Find the unified dashboard view and call fetchPrices on commodities controller
 				const leaves = this.app.workspace.getLeavesOfType(UNIFIED_DASHBOARD_VIEW_TYPE);
 				for (const leaf of leaves) {
@@ -225,11 +235,18 @@ export default class BeancountPlugin extends Plugin {
 			}
 		});
 
-		// Setup automatic price fetching if enabled
-		if (this.settings.autoPriceFetch) {
+		// Setup automatic price fetching if enabled (bean-price is desktop only)
+		if (this.settings.autoPriceFetch && isDesktopApp()) {
 			this.setupAutomaticPriceFetching();
 		}
 
+
+		// The rustledger engine keeps the parsed ledger between queries; drop it when a ledger file changes.
+		const invalidateLedger = (file: TAbstractFile) => { if (isLedgerFile(file)) this.queryEngines.invalidate(); };
+		this.registerEvent(this.app.vault.on('modify', invalidateLedger));
+		this.registerEvent(this.app.vault.on('create', invalidateLedger));
+		this.registerEvent(this.app.vault.on('delete', invalidateLedger));
+		this.registerEvent(this.app.vault.on('rename', invalidateLedger));
 
 		// Register vault listeners for real-time snippets reloading
 		this.registerEvent(
@@ -323,7 +340,7 @@ export default class BeancountPlugin extends Plugin {
 	 * Sets the in-memory `isConnectionReady` flag without persisting it.
 	 */
 	public async probeConnection(): Promise<void> {
-		if (!this.settings.beancountCommand) {
+		if (!isDesktopApp() || !this.settings.beancountCommand) {
 			this.isConnectionReady = false;
 			return;
 		}
@@ -439,6 +456,7 @@ export default class BeancountPlugin extends Plugin {
 	 */
 	onunload() {
 		Logger.log('Plugin unloading...');
+		this.queryEngines?.dispose();
 		for (const doc of this.getOpenDocuments()) doc.body.removeClass('beancount-hide-help');
 		// Cleanup is handled automatically by registerInterval
 	}

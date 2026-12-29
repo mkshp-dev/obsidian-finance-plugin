@@ -7,6 +7,8 @@ import { updateOperatingCurrency } from './utils/index';
 import type { LintMode } from './lang/beancount-lint';
 import type { ImportProfile } from './models/import';
 import { Logger } from './utils/logger';
+import type { QueryEngineSetting } from './engine/types';
+import { isMobileApp } from './utils/platform';
 
 
 /**
@@ -20,6 +22,8 @@ export type DashboardDefaultPeriod = "this-month" | "last-month" | "this-year" |
 export interface BeancountPluginSettings {
     /** Command to run Beancount/Python (e.g. "bean-query", "python3"). */
     beancountCommand: string;
+    /** Query engine on desktop: auto (bean-query when configured, else rustledger), bean-query or rustledger. Mobile always uses rustledger. */
+    queryEngine: QueryEngineSetting;
     /** The primary currency for reporting and defaults. */
     operatingCurrency: string;
     /** Max transactions to fetch in the dashboard. */
@@ -73,6 +77,7 @@ export interface BeancountPluginSettings {
  */
 export const DEFAULT_SETTINGS: BeancountPluginSettings = {
     beancountCommand: '',
+    queryEngine: 'auto',
     operatingCurrency: 'USD',
     maxTransactionResults: 2000,
     maxJournalResults: 1000,
@@ -116,6 +121,7 @@ const TEXT = {
     accountAutocomplete: ['Editor autocomplete', 'Show context-aware completions in .beancount files: account names, payees, narrations, currencies/commodities, tags (#), and links (^). Reopen the file to apply changes.'],
     enableUserSnippets: ['User-defined snippets', 'Enable user-defined transaction snippets loaded from snippets.beancount. Start typing at the start of a line to autocomplete.'],
     formatOnSave: ['Format on save', 'Automatically format the Beancount file when saving: normalises indentation to 2 spaces, right-aligns amounts, and fixes @ price annotation spacing. Off by default.'],
+    queryEngine: ['Query engine', 'What runs your BQL queries on this computer. Auto uses bean-query when a command is set and the built-in rustledger engine otherwise. Rustledger runs inside Obsidian with no Python install, and is what the mobile app always uses.'],
     lintMode: ['Inline lint mode', 'Show Beancount validation errors as inline squiggly underlines using the existing bean-query connection. Reopen the file to apply changes.'],
     bqlShowTools: ['Show query tools', 'Display refresh, copy, and download buttons above BQL query results.'],
     bqlShowQuery: ['Show query text', 'Display the BQL query text above the results in a collapsible section.'],
@@ -134,6 +140,12 @@ const DASHBOARD_PERIOD_OPTIONS: Record<DashboardDefaultPeriod, string> = {
 const FILE_ORGANIZATION_OPTIONS: Record<FileOrganization, string> = {
     yearly: 'Yearly (e.g. Transactions/2025.beancount)',
     monthly: 'Monthly (e.g. Transactions/2025/2025-01.beancount)',
+};
+
+const QUERY_ENGINE_OPTIONS: Record<QueryEngineSetting, string> = {
+    'auto': 'Auto (bean-query if set up, else rustledger)',
+    'bean-query': 'bean-query (Python Beancount)',
+    'rustledger': 'rustledger (built in)',
 };
 
 const LINT_MODE_OPTIONS: Record<LintMode, string> = {
@@ -252,7 +264,27 @@ export class BeancountSettingTab extends PluginSettingTab {
                 items: [
                     {
                         type: 'group',
+                        heading: 'Query engine',
+                        items: [
+                            {
+                                name: TEXT.queryEngine[0],
+                                desc: TEXT.queryEngine[1],
+                                aliases: ['rustledger', 'engine', 'wasm', 'mobile'],
+                                visible: () => !isMobileApp(),
+                                control: { type: 'dropdown', key: 'queryEngine', defaultValue: 'auto', options: QUERY_ENGINE_OPTIONS },
+                            },
+                            {
+                                name: 'Query engine',
+                                desc: 'On mobile, queries run in the built-in rustledger engine. No setup is needed.',
+                                searchable: false,
+                                visible: () => isMobileApp(),
+                            },
+                        ],
+                    },
+                    {
+                        type: 'group',
                         heading: TEXT.connectionIntro[0],
+                        visible: () => !isMobileApp(),
                         items: [
                             {
                                 name: 'Beancount connection',
@@ -717,6 +749,22 @@ export class BeancountSettingTab extends PluginSettingTab {
     }
 
     private renderConnectionTab(containerEl: HTMLElement): void {
+        new Setting(containerEl).setName(TEXT.queryEngine[0]).setHeading();
+        if (isMobileApp()) {
+            containerEl.createDiv({
+                cls: 'setting-item-description beancount-settings-intro',
+                text: 'On mobile, queries run in the built-in rustledger engine. No setup is needed.',
+            });
+            return;
+        }
+        this.legacySetting(containerEl, TEXT.queryEngine)
+            .addDropdown(dropdown => dropdown
+                .addOptions(QUERY_ENGINE_OPTIONS)
+                .setValue(this.plugin.settings.queryEngine)
+                .onChange(async (value) => {
+                    await this.setControlValue('queryEngine', value);
+                }));
+
         new Setting(containerEl).setName(TEXT.connectionIntro[0]).setHeading();
 
         containerEl.createDiv({

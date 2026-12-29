@@ -9,6 +9,8 @@
 	import { SystemDetector } from '../../utils/SystemDetector';
 	import { checkBeancountVersion } from '../../utils/beancountVersion';
 	import { UNIFIED_DASHBOARD_VIEW_TYPE } from '../views/dashboard/unified-dashboard-view';
+	import { isMobileApp, nodePlatform } from '../../utils/platform';
+	import { toEnginePath } from '../../utils/vaultPath';
 
 	import StepConnect from './onboarding/StepConnect.svelte';
 	import StepOrganize from './onboarding/StepOrganize.svelte';
@@ -20,7 +22,9 @@
 	export let modal: any;
 
 	// ── Step state ──
-	let currentStep: 'connect' | 'organize' | 'ready' = 'connect';
+	/** On mobile there is no Python to find: queries run in the built-in rustledger engine. */
+	const mobile = isMobileApp();
+	let currentStep: 'connect' | 'organize' | 'ready' = mobile ? 'organize' : 'connect';
 
 	// ── Step 1: Connect state ──
 	let isDetecting = true;
@@ -65,6 +69,9 @@
 				? `"${structuredFolderName.trim()}" already exists in your vault. Choose another folder name.`
 				: '';
 	$: isFolderNameValid = !folderNameError;
+	/** Setup reads the ledger, so it needs bean-query or the built-in engine (anything but a bean-query-only setting). */
+	$: builtInEngine = mobile || plugin.settings.queryEngine !== 'bean-query';
+	$: canReadLedger = beanQueryValid || builtInEngine;
 	// A changed name or choice clears the last setup error.
 	$: structuredFolderName, dataChoice, existingFilePath, (setupError = '');
 
@@ -78,7 +85,8 @@
 			else if (systemInfo.platform === 'darwin') activeInstallTab = 'macos';
 			else activeInstallTab = 'linux-native';
 		} catch {
-			platformDisplay = process.platform === 'win32' ? 'Windows' : process.platform === 'darwin' ? 'macOS' : 'Linux';
+			const p = nodePlatform();
+			platformDisplay = p === 'win32' ? 'Windows' : p === 'darwin' ? 'macOS' : 'Linux';
 		}
 
 		// List .beancount files for Step 2
@@ -214,7 +222,7 @@
 	}
 
 	function selectDataChoice(choice: 'demo' | 'existing') {
-		if (choice === 'existing' && !beanQueryValid) return;
+		if (choice === 'existing' && !canReadLedger) return;
 		dataChoice = choice;
 		if (choice === 'demo') {
 			operatingCurrency = 'USD';
@@ -286,8 +294,7 @@
 			throw new Error('Failed to register temporary demo file in vault');
 		}
 
-		// @ts-ignore
-		const tempAbsolutePath = adapter.getFullPath(tempFile.path);
+		const tempAbsolutePath = toEnginePath(plugin, tempFile.path);
 
 		try {
 			const result = await migrateToStructuredLayout(plugin, structuredFolderName.trim(), tempAbsolutePath);
@@ -311,8 +318,7 @@
 		if (!sourcePath.match(/^[a-zA-Z]:[\\\/]/) && !sourcePath.startsWith('/')) {
 			const file = app.vault.getAbstractFileByPath(sourcePath);
 			if (file && file instanceof TFile) {
-				// @ts-ignore
-				sourcePath = app.vault.adapter.getFullPath(file.path);
+				sourcePath = toEnginePath(plugin, file.path);
 			} else {
 				throw new Error(`Could not find file in vault: ${sourcePath}`);
 			}
@@ -385,6 +391,7 @@
 				{beanPriceValid}
 				{beanPriceCommand}
 				{beanPriceVersion}
+				{builtInEngine}
 				bind:manualCommand
 				{isVerifying}
 				{verifyResult}
@@ -400,7 +407,7 @@
 			/>
 		{:else if currentStep === 'organize'}
 			<StepOrganize
-				{beanQueryValid}
+				beanQueryValid={canReadLedger}
 				{dataChoice}
 				{beancountFiles}
 				bind:existingFilePath
@@ -418,7 +425,7 @@
 			/>
 		{:else if currentStep === 'ready'}
 			<StepReady
-				{beanQueryCommand}
+				beanQueryCommand={beanQueryValid ? beanQueryCommand : null}
 				{beanQueryVersion}
 				{beanPriceValid}
 				{beanPriceCommand}

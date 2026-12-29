@@ -11,6 +11,8 @@
 	export let beanPriceValid = false;
 	export let beanPriceCommand: string | null = null;
 	export let beanPriceVersion: string | null = null;
+	/** True when queries can fall back to the built-in rustledger engine. */
+	export let builtInEngine = false;
 
 	export let manualCommand = '';
 	export let isVerifying = false;
@@ -128,6 +130,14 @@
 		</div>
 	</div>
 
+	{#if !beanQueryValid && builtInEngine}
+		<div class="builtin-engine-note">
+			<strong>No Python? You can still continue.</strong>
+			Without bean-query, the plugin runs your queries in its built-in rustledger engine, the same one the mobile app uses.
+			Price fetching still needs bean-price. You can connect bean-query later in Settings → Connection.
+		</div>
+	{/if}
+
 	<!-- ── Installation help ── -->
 	{#if !beanQueryValid}
 		<InstallationHelp bind:activeInstallTab />
@@ -156,6 +166,22 @@
 </div>
 
 <style>
+	.builtin-engine-note {
+		border: 1px solid var(--background-modifier-border);
+		border-left: 3px solid var(--interactive-accent);
+		border-radius: var(--radius-m);
+		padding: var(--size-4-2) var(--size-4-3);
+		margin: var(--size-4-3) 0;
+		color: var(--text-muted);
+		font-size: var(--font-ui-small);
+	}
+
+	.builtin-engine-note strong {
+		display: block;
+		color: var(--text-normal);
+		margin-bottom: var(--size-2-1);
+	}
+
 	.v2-warning {
 		border: 1px solid var(--text-warning);
 		border-radius: var(--radius-m);

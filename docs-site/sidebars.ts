@@ -23,6 +23,7 @@ const sidebars: SidebarsConfig = {
         'getting-started/quickstart',
         'getting-started/beancount-basics',
         'getting-started/requirements',
+        doc('getting-started/mobile', 'Mobile and the built-in engine'),
         'getting-started/installation',
         doc('getting-started/first-time-setup', 'Setup wizard'),
       ],

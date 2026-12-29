@@ -7,8 +7,8 @@ title: Requirements
 
 The plugin works through Beancount, a free accounting program that runs on Python. You install these once, before or after installing the plugin. It takes about five minutes.
 
-:::important Desktop only
-Beancount runs on your computer, so the plugin works on Windows, macOS and Linux, but not on Obsidian mobile (iOS/Android).
+:::tip No Python on mobile
+Python is only needed on desktop. On Obsidian mobile (iOS/Android), and on a computer without Python, the plugin uses its built-in rustledger engine instead. See [Mobile and the built-in engine](./mobile.md).
 :::
 
 ## What you need

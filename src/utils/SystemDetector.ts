@@ -1,7 +1,13 @@
-import { sep } from 'path';
-import { homedir, platform, arch, type, release } from 'os';
+import { nodeModule } from './platform';
 import { execSafe } from './execSafe';
 import { checkBeancountVersion } from './beancountVersion';
+
+// Node's os/path are loaded on first use, so importing this file is safe on mobile.
+const platform = (): NodeJS.Platform => nodeModule('os').platform();
+const arch = (): string => nodeModule('os').arch();
+const type = (): string => nodeModule('os').type();
+const release = (): string => nodeModule('os').release();
+const homedir = (): string => nodeModule('os').homedir();
 
 /**
  * Interface representing system information detected by the SystemDetector.
@@ -101,7 +107,7 @@ export class SystemDetector {
         const osTypeInfo = type();
         const osReleaseInfo = release();
         const homeDirInfo = homedir();
-        const pathSep = sep;
+        const pathSep = nodeModule('path').sep;
         const isWSLInfo = await this.detectWSL();
         const shellInfo = await this.detectShell();
         const pythonInfo = await this.detectPython();

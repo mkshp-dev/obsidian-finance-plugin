@@ -1,10 +1,11 @@
-import * as path from 'path';
 import { TFile } from 'obsidian';
 import type BeancountPlugin from '../main';
 import type { PriceFetchResult, PriceData } from '../types';
 import { getTargetFile, getMainLedgerPath } from '../utils/structuredLayout';
 import { execSafe } from '../utils';
 import { Logger } from '../utils/logger';
+import { getVaultRelativePath } from '../utils/fileEditor';
+import { isDesktopApp } from '../utils/platform';
 
 /**
  * PriceService
@@ -40,6 +41,10 @@ export class PriceService {
 	public async fetchAndSavePrices(): Promise<PriceFetchResult> {
 		Logger.log('[PriceService] fetchAndSavePrices — starting');
 
+		if (!isDesktopApp()) {
+			return this.failResult('Fetching prices runs bean-price, which needs the desktop app. Prices fetched on desktop sync to this device.');
+		}
+
 		// 1. Resolve the bean-price executable
 		const beanPriceCommand = this.resolveBeanPriceCommand();
 		if (!beanPriceCommand) {
@@ -52,10 +57,7 @@ export class PriceService {
 			return this.failResult(`Ledger file not found: ${ledgerPath}`);
 		}
 		// Ensure ledger exists inside the vault
-		// Convert absolute path to vault-relative path
-		// @ts-ignore adapter has getBasePath
-		const vaultRoot = this.plugin.app.vault.adapter.getBasePath();
-		const ledgerRel = path.relative(vaultRoot, ledgerPath).replace(/\\/g, '/');
+		const ledgerRel = getVaultRelativePath(this.plugin, ledgerPath);
 		const ledgerAbstract = this.plugin.app.vault.getAbstractFileByPath(ledgerRel);
 		const ledgerFile = ledgerAbstract instanceof TFile ? ledgerAbstract : null;
 		if (!ledgerFile) {
@@ -111,7 +113,7 @@ export class PriceService {
 
 		// 6. Deduplicate: skip any directive that is already in prices.beancount
 		// Convert prices file path to vault-relative path and read via vault API
-		const pricesRel = path.relative(vaultRoot, pricesFilePath).replace(/\\/g, '/');
+		const pricesRel = getVaultRelativePath(this.plugin, pricesFilePath);
 		const pricesAbstract = this.plugin.app.vault.getAbstractFileByPath(pricesRel);
 		const pricesFile = pricesAbstract instanceof TFile ? pricesAbstract : null;
 		const existingContent = pricesFile ? await this.plugin.app.vault.read(pricesFile) : '';

@@ -1,11 +1,11 @@
 // src/utils/validators.ts
 // Validation helpers: bean-price price-source validation and logo URL validation.
 
-import { spawn } from 'child_process';
 import { requestUrl } from 'obsidian';
 import type BeancountPlugin from '../main';
 import { SystemDetector } from './SystemDetector';
 import { splitCommandLine } from './execSafe';
+import { isDesktopApp, nodeModule } from './platform';
 
 /**
  * Validates a price source by executing bean-price command.
@@ -19,6 +19,9 @@ export async function validatePriceSource(
 ): Promise<{ success: boolean; output?: string; error?: string }> {
     if (!priceMetadata || typeof priceMetadata !== 'string' || priceMetadata.trim() === '') {
         return { success: false, error: 'Empty price metadata' };
+    }
+    if (!isDesktopApp()) {
+        return { success: false, error: 'Checking a price source runs bean-price, which needs the desktop app.' };
     }
 
     // Get bean-price command from settings or auto-detect
@@ -47,7 +50,7 @@ export async function validatePriceSource(
     }
 
     return new Promise((resolve) => {
-        const child = spawn(command, [...baseArgs, '-e', source], {
+        const child = nodeModule('child_process').spawn(command, [...baseArgs, '-e', source], {
             windowsHide: true,
             shell: false,
         });

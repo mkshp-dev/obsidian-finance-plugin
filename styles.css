@@ -1080,6 +1080,28 @@
 	width: 95vw;
 }
 
+/* Phones: plugin modals take the full screen width, and wide tables scroll sideways. */
+.is-phone .modal.beancount-modal-account-aliases,
+.is-phone .modal.beancount-modal-account-detail,
+.is-phone .modal.beancount-modal-add-budget,
+.is-phone .modal.beancount-modal-add-schedule,
+.is-phone .modal.beancount-modal-add-target,
+.is-phone .modal.beancount-modal-commodity-create,
+.is-phone .modal.beancount-modal-commodity-detail,
+.is-phone .modal.beancount-modal-confirm-due-schedules,
+.is-phone .modal.beancount-modal-import,
+.is-phone .modal.beancount-modal-onboarding,
+.is-phone .modal.beancount-modal-unified-transaction {
+	max-width: 100%;
+	width: 100%;
+}
+
+.is-phone .beancount-dashboard .tab-content,
+.is-phone .beancount-modal-import .modal-content {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
 .modal-button-container.beancount-modal-buttons {
 	display: flex;
 	justify-content: flex-end;

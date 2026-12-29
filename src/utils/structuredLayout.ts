@@ -4,7 +4,10 @@ import type BeancountPlugin from '../main';
 import { Notice, TFile } from 'obsidian';
 import { Logger } from './logger';
 import { runQuery } from './index';
-import * as path from 'path';
+import { joinPath, toEnginePath } from './vaultPath';
+
+// Vault-relative joins only: absolute paths come from toEnginePath(), which also works on mobile.
+const path = { join: joinPath };
 
 /**
  * File types in the structured layout.
@@ -45,10 +48,7 @@ export async function createStructuredFolder(
     folderName = 'Finances'
 ): Promise<string> {
     try {
-        const adapter = plugin.app.vault.adapter;
-        // @ts-ignore
-        const vaultRoot = adapter.getBasePath();
-        const folderPath = path.join(vaultRoot, folderName);
+        const folderPath = toEnginePath(plugin, folderName);
 
         Logger.log('[structuredLayout] Creating structured folder:', folderPath);
 
@@ -441,8 +441,6 @@ export function getTargetFile(
     date?: string
 ): string {
     const folderName = plugin.settings.structuredFolderName || 'Finances';
-    // @ts-ignore
-    const vaultRoot = plugin.app.vault.adapter.getBasePath();
 
     let relativePath: string;
 
@@ -484,7 +482,7 @@ export function getTargetFile(
             relativePath = path.join(folderName, STRUCTURED_FILES.ledger);
     }
 
-    return path.join(vaultRoot, relativePath);
+    return toEnginePath(plugin, relativePath);
 }
 
 /**
@@ -495,9 +493,7 @@ export function getTargetFile(
  */
 export function getMainLedgerPath(plugin: BeancountPlugin): string {
     const folderName = plugin.settings.structuredFolderName || 'Finances';
-    // @ts-ignore
-    const vaultRoot = plugin.app.vault.adapter.getBasePath();
-    return path.join(vaultRoot, folderName, STRUCTURED_FILES.ledger);
+    return toEnginePath(plugin, joinPath(folderName, STRUCTURED_FILES.ledger));
 }
 
 /**

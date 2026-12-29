@@ -48,6 +48,9 @@
 		if (tabValue === value) return;
 		value = tabValue;
 		dispatch('change', tabValue);
+		// When the bar scrolls (narrow screens), bring the chosen tab fully into view.
+		const index = tabs.findIndex((t) => t.value === tabValue);
+		buttonEls[index]?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
 	}
 
 	function handleKeydown(event: KeyboardEvent, index: number) {
@@ -105,6 +108,19 @@
 		border-radius: var(--radius-m, 8px);
 		padding: 3px;
 		gap: 2px;
+		/* On narrow screens the tabs scroll sideways instead of squashing their labels. */
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.tab-bar::-webkit-scrollbar {
+		display: none;
+	}
+
+	@media (max-width: 600px) {
+		.tab-bar-item {
+			flex: 0 0 auto;
+		}
 	}
 
 	.tab-bar.compact {
